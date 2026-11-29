@@ -126,6 +126,11 @@ def _embedding_config(params: Dict) -> EmbeddingConfig:
     kw = dict(mode=mode, d_embedding=params["d_embedding"])
     if mode == "periodic":
         kw.update(n_frequencies=params["n_frequencies"], sigma=params["sigma"])
+    elif mode == "tabpack":
+        # Opt-in, like piecewise_linear: NOT in suggest_params's categorical list, because
+        # adding it there would change the search space and break comparability with the
+        # completed per-dataset tuning run. Set params["embedding_mode"]="tabpack".
+        kw["sigma"] = params.get("sigma", 0.1)
     elif mode == "piecewise_linear":
         # Not part of suggest_params's default search space (needs training-data bin edges,
         # computed by run_config below — an opt-in mode, like gate_mode/ncl_lambda). Set
@@ -216,8 +221,12 @@ def run_config(arm: str, params: Dict, arrays: Dict[str, np.ndarray], seed: int,
         from embeddings import compute_quantile_bins
         bin_edges = compute_quantile_bins(arrays["Xtr"], params.get("n_bins", 16))
     model = build_model(arm, params, data["Xtr"].shape[1], seed, task, output_dim, bin_edges=bin_edges)
+    # Optimizer is opt-in through params, same convention as ncl_lambda above: absent, this
+    # is exactly the AdamW path every result so far was produced with. See muon.py.
     model, hist = train_model(model, data, seed=seed, epochs=epochs, patience=patience,
-                              lr=params["lr"], weight_decay=params["weight_decay"])
+                              lr=params["lr"], weight_decay=params["weight_decay"],
+                              optimizer=params.get("optimizer", "adamw"),
+                              muon_lr=params.get("muon_lr", 0.02))
     val = evaluate(model, data["Xva"], arrays["yva"], task)
     test = evaluate(model, data["Xte"], arrays["yte"], task)
     return {"arm": arm, "seed": seed, "K": params["num_learners"],

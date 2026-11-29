@@ -203,6 +203,13 @@ def _predict_prob(expert: nn.Module, X: torch.Tensor, task: str, batch_size: int
     return torch.cat(parts)
 
 
+@torch.no_grad()
+def _predict_raw(expert: nn.Module, X: torch.Tensor, batch_size: int) -> torch.Tensor:
+    """Raw expert output: the prediction (regression) or logits (classification)."""
+    expert.eval()
+    return torch.cat([expert(X[i:i + batch_size]).float() for i in range(0, X.shape[0], batch_size)])
+
+
 # ---------------------------------------------------------------------------
 # Greedy ensemble selection (Caruana et al., 2004; TabPack Section 3.5)
 # ---------------------------------------------------------------------------
@@ -243,6 +250,7 @@ def train_hetero(data: Dict[str, torch.Tensor], *, task: str, output_dim: int, n
                  hidden_dim: int = 16, embed_dim: int = 32, d_embedding: int = 8,
                  n_frequencies: int = 16, activation: str = "gelu",
                  eval_batch_size: int = 4096, verbose: bool = False,
+                 keep_expert_outputs: bool = False,
                  log: Optional[Callable[[str], None]] = None) -> Dict:
     """Train K independent experts and select an ensemble on validation data every epoch.
 
@@ -254,6 +262,11 @@ def train_hetero(data: Dict[str, torch.Tensor], *, task: str, output_dim: int, n
 
     Returns test predictions of the selected ensemble AND of the plain average of all K
     experts at the same epoch (the "no selection" diagnostic), plus selection diagnostics.
+
+    keep_expert_outputs (notebook 21): also keep every expert's OWN best-validation checkpoint
+    and return its raw outputs (prediction / logits) on validation and test, stacked as
+    (n, K) or (n, K, C). These are the inputs of the post-hoc combiners in stacking.py.
+    Off by default, so notebook 20's code path is unchanged (no extra copies are made).
     """
     if task not in TASKS:
         raise ValueError(f"task must be one of {TASKS}, got {task!r}")
@@ -282,6 +295,8 @@ def train_hetero(data: Dict[str, torch.Tensor], *, task: str, output_dim: int, n
 
     alive = [True] * K
     exp_best, exp_wait = [float("inf")] * K, [0] * K
+    exp_best_module: List[Optional[nn.Module]] = [None] * K
+    exp_best_epoch = [-1] * K
     cur_val: List[Optional[torch.Tensor]] = [None] * K
     prev_members: List[Dict] = []                  # records: {expert, epoch, val, module}
     best_ens, best_epoch, ens_wait = float("inf"), -1, 0
@@ -312,6 +327,9 @@ def train_hetero(data: Dict[str, torch.Tensor], *, task: str, output_dim: int, n
             trained_now.append(i)
             if v < exp_best[i] - 1e-6:
                 exp_best[i], exp_wait[i] = v, 0
+                if keep_expert_outputs:
+                    exp_best_module[i] = copy.deepcopy(experts[i]).eval()
+                    exp_best_epoch[i] = ep
             else:
                 exp_wait[i] += 1
                 if exp_wait[i] >= expert_patience:
@@ -355,7 +373,17 @@ def train_hetero(data: Dict[str, torch.Tensor], *, task: str, output_dim: int, n
     all_p = torch.stack([_predict_prob(m, Xte, task, eval_batch_size) for m in best_all]).mean(0)
 
     member_ids = [m["expert"] for m in best_members]
+    extra = {}
+    if keep_expert_outputs:
+        best = [m if m is not None else copy.deepcopy(e).eval()
+                for m, e in zip(exp_best_module, experts)]
+        extra = {
+            "expert_val_out": torch.stack([_predict_raw(m, Xva, eval_batch_size) for m in best], 1).cpu().numpy(),
+            "expert_test_out": torch.stack([_predict_raw(m, Xte, eval_batch_size) for m in best], 1).cpu().numpy(),
+            "expert_best_val": list(exp_best), "expert_best_epoch": list(exp_best_epoch),
+        }
     return {
+        **extra,
         "test_out": prob_to_output(ens_p, task).cpu().numpy(),
         "test_out_all": prob_to_output(all_p, task).cpu().numpy(),
         "best_epoch": best_epoch, "epochs_run": len(hist["ens_val"]),
@@ -433,6 +461,20 @@ if __name__ == "__main__":
         check(ok_sel and shape_ok and np.isfinite(r["test_out"]).all(),
               f"{task:10s}: trains, ensemble val <= best single every epoch, test output "
               f"{r['test_out'].shape}, {r['ens_size']} members ({r['n_distinct']} distinct experts)")
+
+    # 4b. keep_expert_outputs returns each expert's own best checkpoint, without changing training
+    y, od = targets["multiclass"]
+    d = {"Xtr": X[:400], "ytr": y[:400], "Xva": X[400:500], "yva": y[400:500], "Xte": X[500:]}
+    kw = dict(task="multiclass", output_dim=od, n_features=F_IN, hparams=sample_hparams(6, seed=1),
+              seed=0, epochs=10, batch_size=64, ens_patience=5, expert_patience=3)
+    r0, r1 = train_hetero(d, **kw), train_hetero(d, keep_expert_outputs=True, **kw)
+    zv, zt = r1["expert_val_out"], r1["expert_test_out"]
+    loss_from_out = [F.cross_entropy(torch.as_tensor(zv[:, i]), y[400:500].long()).item() for i in range(6)]
+    check(zv.shape == (100, 6, 3) and zt.shape == (100, 6, 3)
+          and np.allclose(loss_from_out, r1["expert_best_val"], atol=1e-4)
+          and np.allclose(r0["test_out"], r1["test_out"], atol=1e-6),
+          "keep_expert_outputs: (n, K, C) outputs of each expert's best checkpoint, matching its "
+          "best val loss, and training/selection unchanged")
 
     # 5. a retired expert is frozen
     d = {"Xtr": X[:400], "ytr": signal[:400], "Xva": X[400:500], "yva": signal[400:500], "Xte": X[500:]}

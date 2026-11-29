@@ -45,6 +45,32 @@ Modes
             mean-pool (step 7). Needs `bin_edges` computed from training data BEFORE
             construction — see `compute_quantile_bins()`.
 
+"tabpack"   TabPack's periodic embedding (Appendix B), a cheaper redesign of "periodic":
+                f(x) = alpha * [x, cos(w*x + b)] + beta
+            with w in R^(d-1) initialised from N(0, sigma), and b, alpha, beta all initialised
+            to ZERO. Four differences from PLR, each deliberate:
+              1. no hidden layer -- the cosines ARE the embedding, so there is no per-feature
+                 Linear(2k -> d). At d=8, k=16 that is 30 parameters per feature instead of 280.
+              2. cos with a LEARNABLE PHASE b replaces PLR's sin/cos pair: cos(wx - pi/2) = sin(wx),
+                 so one offset subsumes both functions.
+              3. the RAW VALUE x is concatenated. PLR discards it, which makes a plain monotone
+                 relationship something it has to approximate with a sum of waves.
+              4. alpha = 0 at init, so the embedding outputs EXACTLY ZERO and the model starts as
+                 if it had no embedding at all, then learns to switch it on (a ReZero-style gate).
+            Point 4 is why this is worth testing here specifically: PLR measurably REGRESSED on
+            YearPredictionMSD (step 7), and per-dataset tuning chose embedding_mode="none" on
+            Higgs, Jannis and YearPrediction. A zero-initialised gate turns "use embeddings?"
+            from an architectural choice into a per-feature decision that training makes, and
+            its worst case degrades to a learned affine map of the raw value rather than a ReLU
+            of high-frequency noise.
+            CAUTION -- sigma does NOT mean the same thing here as in "periodic". PLR computes
+            cos(2*pi*c*x) and this computes cos(w*x), so at the same sigma the frequencies
+            differ by a factor of 2*pi. Measured on a synthetic regression: PLR is best near
+            sigma=0.1 (effective frequency 0.63) while tabpack is best near sigma=0.6-1.0, and
+            tabpack at sigma=0.1 degenerates -- its cosines are almost constant over the data
+            range, so the embedding collapses to a per-feature linear map. Never compare the
+            two at one shared sigma; sweep each over its own range.
+
 In the periodic-embeddings paper, adding PLR to a plain MLP improved it more than any
 architecture change: Higgs 0.720 -> 0.728, Santander 0.912 -> 0.924, Facebook 5.686 -> 5.525.
 """
@@ -59,7 +85,7 @@ import torch.nn as nn
 
 __all__ = ["EmbeddingConfig", "FeatureEmbedding", "EMBEDDING_MODES", "compute_quantile_bins"]
 
-EMBEDDING_MODES = ("none", "linear", "periodic", "piecewise_linear")
+EMBEDDING_MODES = ("none", "linear", "periodic", "piecewise_linear", "tabpack")
 
 
 @dataclass
@@ -86,8 +112,11 @@ class EmbeddingConfig:
                 raise ValueError("d_embedding must be >= 1")
             if self.mode == "periodic" and self.n_frequencies < 1:
                 raise ValueError("n_frequencies must be >= 1")
-            if self.mode == "periodic" and self.sigma <= 0:
+            if self.mode in ("periodic", "tabpack") and self.sigma <= 0:
                 raise ValueError("sigma must be > 0")
+            if self.mode == "tabpack" and self.d_embedding < 2:
+                # one slot is the raw value, so d-1 >= 1 cosines need d >= 2.
+                raise ValueError("tabpack needs d_embedding >= 2 (slot 0 is the raw value)")
             if self.mode == "piecewise_linear" and self.n_bins < 2:
                 raise ValueError("n_bins must be >= 2")
 
@@ -141,6 +170,15 @@ class FeatureEmbedding(nn.Module):
         if config.mode == "none":
             return
 
+        if config.mode == "tabpack":
+            # No Linear tail and no ReLU, so this returns before the shared code below.
+            # b, alpha, beta start at zero: the whole embedding outputs 0 until alpha moves.
+            self.frequencies = nn.Parameter(torch.randn(n_features, d - 1) * config.sigma)
+            self.phase = nn.Parameter(torch.zeros(n_features, d - 1))
+            self.alpha = nn.Parameter(torch.zeros(n_features, d))
+            self.beta = nn.Parameter(torch.zeros(n_features, d))
+            return
+
         if config.mode == "periodic":
             # one set of frequencies per feature; learnable
             self.frequencies = nn.Parameter(torch.randn(n_features, config.n_frequencies) * config.sigma)
@@ -181,6 +219,11 @@ class FeatureEmbedding(nn.Module):
         if self.config.mode == "none":
             return x                                     # (B, F) — unchanged path
 
+        if self.config.mode == "tabpack":
+            v = self.frequencies.unsqueeze(0) * x.unsqueeze(-1) + self.phase.unsqueeze(0)
+            h = torch.cat([x.unsqueeze(-1), torch.cos(v)], dim=-1)              # (B, F, d)
+            return self.alpha.unsqueeze(0) * h + self.beta.unsqueeze(0)
+
         if self.config.mode == "periodic":
             v = 2 * math.pi * self.frequencies.unsqueeze(0) * x.unsqueeze(-1)   # (B, F, k)
             h = torch.cat([torch.sin(v), torch.cos(v)], dim=-1)                 # (B, F, 2k)
@@ -203,6 +246,8 @@ class FeatureEmbedding(nn.Module):
             return "mode=none (identity)"
         if c.mode == "periodic":
             extra = f", n_frequencies={c.n_frequencies}, sigma={c.sigma}"
+        elif c.mode == "tabpack":
+            extra = f", sigma={c.sigma} (no hidden layer; zero-init gate)"
         elif c.mode == "piecewise_linear":
             extra = f", n_bins={c.n_bins}"
         else:
@@ -257,6 +302,56 @@ if __name__ == "__main__":
               f"moves (moved: {moved})")
         print(f"  [{'PASS' if not torch.allclose(emb_rot, a, atol=1e-4) else 'FAIL'}] {mode}: embedding "
               f"of rotated data differs -> the model can tell the axes apart")
+
+    # ---- tabpack: the zero-initialised gate is the whole point, so it gets its own checks ----
+    emb = make("tabpack").eval()
+    with torch.no_grad():
+        out0 = emb(x)
+    print(f"  [{'PASS' if torch.count_nonzero(out0) == 0 else 'FAIL'}] tabpack: outputs EXACTLY zero "
+          f"at init -- the model starts as if it had no embedding")
+
+    # one gradient step must open the gate: alpha is the only parameter with a gradient at init
+    emb = make("tabpack")
+    emb(x).pow(2).mul(0).add((emb(x) - 1.0).pow(2)).mean().backward()
+    grads = {n: (p.grad is not None and torch.count_nonzero(p.grad) > 0)
+             for n, p in emb.named_parameters()}
+    print(f"  [{'PASS' if grads['alpha'] and not grads['frequencies'] else 'FAIL'}] tabpack: at init "
+          f"only alpha has gradient (frequencies are blocked until the gate opens): "
+          f"{ {k: bool(v) for k, v in grads.items()} }")
+    opt = torch.optim.SGD(emb.parameters(), lr=0.5)
+    for _ in range(5):
+        opt.zero_grad(); (emb(x) - 1.0).pow(2).mean().backward(); opt.step()
+    with torch.no_grad():
+        moved = torch.count_nonzero(emb(x)) > 0
+    print(f"  [{'PASS' if moved else 'FAIL'}] tabpack: after a few steps the gate is open and the "
+          f"embedding is non-zero")
+
+    # slot 0 must carry the raw value through, untouched by any periodic term
+    emb = make("tabpack").eval()
+    with torch.no_grad():
+        emb.alpha.zero_(); emb.alpha[:, 0] = 1.0
+        out = emb(x)
+    print(f"  [{'PASS' if torch.allclose(out[:, :, 0], x, atol=1e-6) else 'FAIL'}] tabpack: slot 0 is "
+          f"the raw feature value, so a linear relationship needs no periodic approximation")
+
+    # per-feature independence and rotation sensitivity, with the gate forced open
+    emb = make("tabpack").eval()
+    with torch.no_grad():
+        nn.init.uniform_(emb.alpha, 0.5, 1.5)
+        a2 = emb(x)
+        xp = x.clone(); xp[:, 3] += 1.0
+        b2 = emb(xp)
+        rot2 = emb(x @ Q)
+    moved = [j for j in range(F) if not torch.allclose(a2[:, j], b2[:, j], atol=1e-6)]
+    print(f"  [{'PASS' if moved == [3] else 'FAIL'}] tabpack: only the changed feature's embedding "
+          f"moves (moved: {moved})")
+    print(f"  [{'PASS' if not torch.allclose(rot2, a2, atol=1e-4) else 'FAIL'}] tabpack: embedding of "
+          f"rotated data differs -> the model can tell the axes apart")
+
+    n_tab = make("tabpack").num_parameters()
+    n_plr = make("periodic").num_parameters()
+    print(f"  [{'PASS' if n_tab < n_plr / 4 else 'FAIL'}] tabpack is far cheaper than PLR "
+          f"({n_tab:,} vs {n_plr:,} parameters for {F} features)")
 
     # Closed-form correctness: at a value exactly ON a known bin edge, every bin fully below
     # must read 1.0, every bin at-or-above must read 0.0 -- the defining property of PLE.

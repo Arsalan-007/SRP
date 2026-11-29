@@ -27,6 +27,8 @@ from typing import Dict, Optional
 
 import numpy as np
 import torch
+
+from muon import make_optimizer
 import torch.nn.functional as F
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
@@ -79,15 +81,20 @@ def train_model(model: torch.nn.Module, data: Dict[str, torch.Tensor], *,
                 epochs: int = 200, lr: float = 1e-3, batch_size: int = 256,
                 weight_decay: float = 1e-4, patience: int = 20, l1_lambda: float = 0.0,
                 seed: int = 0, verbose: bool = False, epoch_callback=None,
-                eval_batch_size: int = 4096):
+                eval_batch_size: int = 4096, optimizer: str = "adamw",
+                muon_lr: float = 0.02):
     """Train with early stopping. `data` holds Xtr, ytr, Xva, yva tensors on the target device.
 
     Returns (model, history) where history has per-epoch train objective and
     validation criterion, the best epoch, epochs run, and wall-clock seconds.
+
+    `optimizer` is "adamw" (the default, and what every result reported so far used) or
+    "muon", which puts Muon on the hidden 2D weights and AdamW on everything else. Muon
+    needs its own learning rate -- see muon.py for why `muon_lr` is separate from `lr`.
     """
     device = data["Xtr"].device
     model = model.to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    opt = make_optimizer(model, optimizer, lr=lr, weight_decay=weight_decay, muon_lr=muon_lr)
 
     criterion = getattr(model, "criterion", lambda p, y: F.mse_loss(p, y))
     objective = getattr(model, "loss", None)

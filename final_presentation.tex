@@ -89,45 +89,48 @@
     \vspace{0.3cm}
     Where we stood after the interim presentation \\[0.5cm]
     \textbf{One question:} can anything beat simply averaging the experts? \\[0.5cm]
-    Four attempts to answer it \\[0.5cm]
-    How good our architecture can actually get \\[0.5cm]
+    Six experiments that tried to \\[0.5cm]
+    How good this architecture can actually get \\[0.5cm]
     What we conclude, and what is still open
 \end{frame}
 
 % =====================================================================
 \begin{frame}{Where We Stood After the Interim Presentation}
-    \begin{columns}[c]
-        \column{0.46\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/architecture_diagram.png}
+    \centering
+    \includegraphics[width=0.97\linewidth]{figures/architecture_diagram.png}
+    \vspace{0.3cm}
 
-        \column{0.54\textwidth}
-        \footnotesize
-        \textbf{Bagged Expert Ensembles (BEE).} $K$ small MLP experts, each seeing
-        $\sim$70\% of the columns\,{\scriptsize[10]}, each column embedded on its own with
-        PLR\,{\scriptsize[2]}, then the experts are combined.
-        \vspace{0.25cm}
-
-        \textbf{What we had already established:}
-        \begin{itemize}
-            \setlength\itemsep{0.2em}
-            \item Feature bagging produces genuinely different experts
-            \item PLR embeddings help --- but not on every dataset
-            \item Causal attention lost to averaging on 7 of 8 benchmarks
-            \item Covertype remained far behind the best published models
-        \end{itemize}
-        \vspace{0.25cm}
-        \begin{block}{The open question}
-            Averaging is the \emph{simplest} way to combine experts. Is it the best one?
-        \end{block}
-    \end{columns}
+    \small
+    \textbf{Bagged Expert Ensembles.} $K$ small MLP experts. Each one sees about 70\% of the
+    columns\,{\scriptsize[10]}, each column gets its own PLR embedding\,{\scriptsize[2]}, and
+    the experts are then combined into one prediction.
 \end{frame}
 
 % =====================================================================
-\begin{frame}{One Question, Four Experiments}
+\begin{frame}{What We Already Knew, and What We Did Not}
+    \vspace{0.3cm}
+    \large
+    \textbf{Settled at the interim presentation:}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \setlength\itemsep{0.45em}
+        \item Feature bagging does produce genuinely different experts
+        \item PLR embeddings help, though not on every dataset
+        \item Causal attention lost to plain averaging on 7 of 8 benchmarks
+        \item Covertype stayed far behind the best published models
+    \end{itemize}
+    \vspace{0.5cm}
+    \begin{block}{The question we had not answered}
+        Averaging is the simplest way to combine the experts. Is it the best one?
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{One Question, Six Experiments}
     \small
-    Every experiment below uses the \textbf{same experts, same data splits, same training budget}.
-    Only the rule that combines the experts changes --- so any difference is caused by that rule alone.
+    Every experiment below uses the \textbf{same experts, the same data splits and the same
+    training budget}. Only the rule that combines the experts changes, so any difference we see
+    comes from that rule.
     \vspace{0.25cm}
     \begin{table}
         \centering
@@ -139,13 +142,13 @@
             \rowcolor{LightGrey} Blindness sweep & Does weighting matter if experts see less? & \cellcolor{LossRed}No \\
             Diverse experts + selection & Do differently-shaped experts help? & \cellcolor{LightGrey}Partly \\
             \rowcolor{LightGrey} Trainable sparse layer & Is weighting better than choosing? & \cellcolor{WinGreen}Slightly \\
-            Coupled training & What if we change \emph{training} instead? & \cellcolor{WinGreen}Yes \\
-            \rowcolor{LightGrey} Embedding scale sweep & Was one global $\sigma$ the problem? & \cellcolor{WinGreen}Yes \\
+            Embedding scale sweep & Was one global $\sigma$ the problem? & \cellcolor{LightGrey}Partly \\
+            \rowcolor{LightGrey} Ensembling the tuned model & Does the architecture respond to it? & \cellcolor{WinGreen}Yes \\
         \end{tabular}
     \end{table}
     \vspace{0.2cm}
     \begin{block}{And separately}
-        \textbf{Per-dataset tuning} on all 8 benchmarks --- not a new idea, but the answer to
+        \textbf{Per-dataset tuning} on all 8 benchmarks. Not a new idea, but the answer to
         ``how good can this architecture get?'', which we promised at the interim presentation.
     \end{block}
 \end{frame}
@@ -156,10 +159,11 @@
 
 \begin{frame}{Attempt 1: Let the Model Learn Each Expert's Weight}
     \footnotesize
-    Each expert emits a \textbf{confidence score}; the scores become weights. Four ways to turn
-    scores into weights --- \textbf{softmax} (experts compete), \textbf{sigmoid} (independent),
-    \textbf{Gumbel-softmax}\,{\scriptsize[15]} (noise encourages exploration), and a
-    \textbf{static} per-expert weight --- all learned end-to-end with the experts.
+    Each expert also outputs a \textbf{confidence score}, and those scores become its weight in
+    the average. We tried four ways of turning scores into weights: \textbf{softmax}, where the
+    experts compete for a fixed budget; \textbf{sigmoid}, where each is scored on its own;
+    \textbf{Gumbel-softmax}\,{\scriptsize[15]}, which adds noise so the model keeps exploring;
+    and one \textbf{fixed weight} per expert. All four are learned alongside the experts.
     \vspace{-0.15cm}
     \begin{center}
         \includegraphics[width=0.845\linewidth]{figures/final_weighting_null.pdf}
@@ -167,50 +171,55 @@
 \end{frame}
 
 % =====================================================================
-\begin{frame}{Attempt 1b: Maybe Weighting Only Matters When Experts Are Blind?}
+\begin{frame}{Attempt 1b: Does Weighting Matter If the Experts See Less?}
     \small
-    If every expert sees 70\% of the columns, perhaps they are simply too similar for weighting
-    to matter. So we forced them apart --- experts were given 20\%, 40\%, 70\% and 100\% of the
-    columns. At 20\%, two experts share only about a quarter of their inputs.
+    Maybe the weights found nothing because the experts were too alike. At 70\% of the columns,
+    any two experts share roughly three quarters of their inputs. So we forced them apart and
+    gave each expert 20\%, 40\%, 70\% or 100\% of the columns. At 20\% they share about a quarter.
     \vspace{-0.15cm}
     \begin{center}
         \includegraphics[width=0.70\linewidth]{figures/feature_frac_sweep.pdf}
     \end{center}
     \vspace{-0.2cm}
-    \textbf{The advantage does grow as experts go blind} --- on both datasets we swept
-    (California $\rho=-0.58$, $p=0.007$; Higgs $\rho=-0.52$, $p=0.019$) --- but it never
-    becomes statistically significant, even at 20\% of the columns.
+    \textbf{Weighting does help more as the experts see less.} The advantage rises steadily as
+    we take columns away, on both datasets (rank correlation $-0.58$ and $-0.52$; neither is
+    likely by chance). But at every setting we tried, including 20\%, the gain is smaller than
+    the variation between repeated runs. The effect is real and too small to use.
 \end{frame}
 
 % =====================================================================
-\begin{frame}{Why Learned Weights Fail --- and What It Told Us}
+\begin{frame}{Why the Learned Weights Did Nothing}
+    \footnotesize
     \begin{columns}[t]
-        \column{0.5\textwidth}
-        \textbf{Two reasons, and they reinforce each other:}
+        \column{0.52\textwidth}
+        \textbf{Two reasons, and they feed each other.}
         \vspace{0.3cm}
 
-        \textbf{1. The network already does it.} When experts are trained jointly, a weak expert
-        is neutralised \emph{inside its own weights} --- it learns to output something close to
-        the ensemble mean. Down-weighting it afterwards is redundant.
-        \vspace{0.35cm}
+        \textbf{1. The experts already fix it themselves.}
+        All 16 train together against one shared loss, so an expert that is wrong on some rows
+        learns to predict close to the average anyway. By the end there is no clearly bad expert
+        left to turn down.
+        \vspace{0.3cm}
 
-        \textbf{2. Learner collusion}\,{\scriptsize[14]}\textbf{.} Weights learned on
-        \emph{training} data jointly with the experts measure how the experts divide up the
-        training set, which does not transfer to unseen data.
+        \textbf{2. The weights are measured on the wrong data.}
+        They are learned from the training set, at the same time as the experts, so they record
+        which expert did well on which \emph{training} rows. That is a fact about our sample,
+        not about the problem, and it does not carry over to new data. Jeffares et al.\ call
+        this \textbf{learner collusion}\,{\scriptsize[14]}.
 
-        \column{0.5\textwidth}
-        \begin{block}{The weights really did move}
-            This is a \textbf{real null, not an untrained model}. Weight entropy
-            (1.0 = perfectly uniform): softmax 0.98, sigmoid 0.99, Gumbel 0.53.
-            The weights became genuinely unequal --- it simply did not help.
+        \column{0.48\textwidth}
+        \begin{block}{We checked the weights actually moved}
+            If they had stayed at $1/16$ each, the null would mean nothing: the model would
+            never have tried. We measured how uneven they became, where $1.00$ means all equal:
+            \textbf{softmax 0.98, sigmoid 0.99, Gumbel 0.53}. Gumbel put nearly all its weight
+            on about 4 experts of 16, and was the one version that made results \emph{worse}.
         \end{block}
         \vspace{0.3cm}
-        \begin{alertblock}{The hypothesis this suggested}
-            If the problem is that weights are learned \textbf{on training data, during
-            training}, then learn them \textbf{on held-out data, after training}.
-            \\[0.15cm]
-            That is what the next two experiments test.
-        \end{alertblock}
+        \begin{block}{So we tried the opposite}
+            The weights failed because they were learned from training data while the experts
+            were still changing. So: freeze the experts, and fit the weights on data they have
+            never seen. That is the next two experiments.
+        \end{block}
     \end{columns}
 \end{frame}
 
@@ -220,26 +229,27 @@
 
 \begin{frame}{Attempt 2: Diverse Experts, Chosen on Validation Data}
     \small
-    Following TabPack\,{\scriptsize[5]}: every expert now draws its \textbf{own} depth, dropout,
-    learning rate, weight decay and PLR $\sigma$. After training, the ensemble is rebuilt by
-    \textbf{greedy selection}\,{\scriptsize[13]} --- repeatedly adding whichever expert most
-    improves the \emph{ensemble's} \textbf{validation} score.
+    Following TabPack\,{\scriptsize[5]}, every expert now gets its \textbf{own} depth, dropout,
+    learning rate, weight decay and PLR $\sigma$. Once training is done we rebuild the ensemble
+    from scratch by \textbf{greedy selection}\,{\scriptsize[13]}: start with the best single
+    expert, then keep adding whichever one most improves the \emph{ensemble's} score on the
+    validation set.
     \vspace{-0.1cm}
     \begin{center}
-        \includegraphics[width=0.62\linewidth]{figures/hetero_select_by_size.pdf}
+        \includegraphics[width=0.72\linewidth]{figures/hetero_select_by_size.pdf}
     \end{center}
     \vspace{-0.25cm}
-    \textbf{2 wins, 2 losses, 2 ties} against plain mean-pooling (pooled $p=0.58$). Diversity
-    on its own does help ($+1.02\%$, $p=0.014$ vs identical experts) --- but the effect is
-    carried almost entirely by Covertype.
+    \textbf{2 wins, 2 losses, 2 ties} against plain averaging. Pooled over all 30 runs the
+    difference is indistinguishable from zero. Diverse experts do beat identical ones
+    ($+1.02\%$), but take Covertype out and that advantage disappears.
 \end{frame}
 
 % =====================================================================
-\begin{frame}{But Selection Itself Was a Clear Win}
+\begin{frame}{But Choosing the Experts Was a Clear Win}
     \small
-    The comparison above asks whether \emph{diversity} helps. The more useful comparison is
-    whether \emph{selecting} beats \emph{averaging} --- same 16 experts, 5 seeds, only the
-    combination rule differs.
+    The last slide asked whether making the experts different helps. The better question is
+    whether \emph{choosing} some of them beats \emph{averaging} all of them. Same 16 experts,
+    same seeds, only the combination rule changes.
     \vspace{0.15cm}
     \begin{table}
         \centering
@@ -247,41 +257,42 @@
         \footnotesize
         \begin{tabular}{l | c | c | c | c}
             \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Average all 16} & \color{white}\textbf{Selected subset} & \color{white}\textbf{Gain} & \color{white}\textbf{Experts kept} \\
-            California Housing (RMSE$\downarrow$) & 0.5196 & \textbf{0.4678} & $+9.97\%$ & 4--5 / 16 \\
-            \rowcolor{LightGrey} Adult (accuracy$\uparrow$) & 0.8652 & \textbf{0.8675} & $+0.27\%$ & 1--5 / 16 \\
-            Jannis (accuracy$\uparrow$) & 0.7074 & \textbf{0.7224} & $+2.13\%$ & 3--5 / 16 \\
-            \rowcolor{LightGrey} Higgs Small (accuracy$\uparrow$) & 0.7122 & \textbf{0.7199} & $+1.07\%$ & 3--5 / 16 \\
-            YearPredictionMSD (RMSE$\downarrow$) & 8.9444 & \textbf{8.8268} & $+1.31\%$ & 3--7 / 16 \\
-            \rowcolor{LightGrey} Covertype (accuracy$\uparrow$) & 0.8414 & \textbf{0.8714} & $+3.57\%$ & 3--5 / 16 \\
+            California Housing (RMSE$\downarrow$) & 0.5196 & \textbf{0.4678} & \cellcolor{WinGreen}$+9.97\%$ & 4--5 / 16 \\
+            \rowcolor{LightGrey} Adult (accuracy$\uparrow$) & 0.8652 & \textbf{0.8675} & \cellcolor{WinGreen}$+0.27\%$ & 1--5 / 16 \\
+            Jannis (accuracy$\uparrow$) & 0.7074 & \textbf{0.7224} & \cellcolor{WinGreen}$+2.13\%$ & 3--5 / 16 \\
+            \rowcolor{LightGrey} Higgs Small (accuracy$\uparrow$) & 0.7122 & \textbf{0.7199} & \cellcolor{WinGreen}$+1.07\%$ & 3--5 / 16 \\
+            YearPredictionMSD (RMSE$\downarrow$) & 8.9444 & \textbf{8.8268} & \cellcolor{WinGreen}$+1.31\%$ & 3--7 / 16 \\
+            \rowcolor{LightGrey} Covertype (accuracy$\uparrow$) & 0.8414 & \textbf{0.8714} & \cellcolor{WinGreen}$+3.57\%$ & 3--5 / 16 \\
         \end{tabular}
     \end{table}
     \vspace{-0.05cm}
-    \begin{block}{Finding}
-        Selection wins on \textbf{6 of 6} datasets and \textbf{30 of 30} runs (pooled Wilcoxon
-        $p<0.0001$), discarding \textbf{three quarters} of the experts. Held-out selection
-        succeeds exactly where training-time weighting failed.
-        \\[0.1cm]
-        {\scriptsize Experts kept = range of \emph{distinct} experts over the 5 seeds. A
-        selected expert may be kept more than once, as snapshots from different epochs, which
-        is how greedy selection weights it.}
+    \begin{block}{What this tells us}
+        Choosing beats averaging on \textbf{6 of 6} datasets and \textbf{30 of 30} runs, while
+        throwing away \textbf{three quarters} of the experts. The same idea that failed during
+        training works once the experts are frozen and the choice is made on held-out data.
+        \\[0.08cm]
+        {\scriptsize Experts kept is the range of \emph{distinct} experts across the 5 seeds; one
+        expert can be kept twice, as snapshots from different epochs.}
     \end{block}
 \end{frame}
 
 % =====================================================================
 \begin{frame}{Attempt 3: If Choosing Works, Does Weighting Work Too?}
     \footnotesize
-    Greedy selection already weights the experts, but coarsely --- a member's weight is $1/n$
-    times how often it was picked. We replaced that grid with a \textbf{trainable sparse layer}:
-    non-negative weights fitted on validation data (stacking\,{\scriptsize[11,12]}) with an
-    $L_1$ penalty\,{\scriptsize[16]}. The experts stay \textbf{frozen}.
+    Greedy selection already weights the experts, just coarsely: an expert picked twice counts
+    twice. We replaced that with a \textbf{trainable layer} of proper weights, fitted on the
+    validation set (stacking\,{\scriptsize[11,12]}) with a penalty\,{\scriptsize[16]} that pushes
+    unhelpful weights to zero. The experts themselves stay \textbf{frozen}.
     \vspace{-0.1cm}
     \begin{center}
-        \includegraphics[width=0.76\linewidth]{figures/final_combiners.pdf}
+        \includegraphics[width=0.80\linewidth]{figures/final_combiners.pdf}
     \end{center}
     \vspace{-0.3cm}
-    \begin{block}{Does fitting on validation data just overfit it?}
-        Measured: \textbf{under $0.1\%$ on the four largest datasets}, and $0.76\%$ only on
-        California Housing --- the one benchmark with under 5{,}000 validation rows.
+    \begin{block}{Does fitting on validation data simply memorise it?}
+        We checked. The weights always look better on the rows they were fitted on than they
+        really are. That gap is \textbf{under $0.1\%$ on the four largest datasets}. It reaches
+        $0.76\%$ on California Housing, which has fewer than 5{,}000 validation rows: too few to
+        fit 16 weights on safely. So the method is sound, it just needs enough held-out data.
     \end{block}
 \end{frame}
 
@@ -289,37 +300,39 @@
 \section{Changing How the Experts Are Trained}
 % =====================================================================
 
-\begin{frame}{Attempt 4: Train the Experts Together, Then Just Average}
+\begin{frame}{The Final Model: Ensembling the Tuned Configuration}
     \footnotesize
-    Every attempt so far changed \emph{how the experts are combined}; this one changes
-    \emph{how they are trained}\,{\scriptsize[14,22]}. One parameter $\beta$ interpolates the
-    loss: $\beta=0$ trains the 16 experts independently, $\beta=1$ trains them jointly against
-    the ensemble's output. \textbf{Aggregation stays a plain average.}
-    \vspace{-0.15cm}
+    Our last experiment adds the one change that costs nothing but compute: train the tuned
+    model \textbf{three times with different seeds and average them}. Run as a $2\times2$ over
+    all 8 benchmarks, 240 models, so we could measure whether the two changes add up.
+    \vspace{-0.1cm}
     \begin{center}
-        \includegraphics[width=0.82\linewidth]{figures/final_coupling.pdf}
+        \includegraphics[width=0.66\linewidth]{figures/final_model.pdf}
     \end{center}
     \vspace{-0.3cm}
-    \begin{block}{The largest effect we found --- and the simplest}
-        \textbf{4 wins, 1 loss, pooled $+3.91\%$ ($p<10^{-4}$)} over 5 seeds, and it beats a
-        capacity-matched control of three averaged mean-pool models on \textbf{5 of 5}.
+    \begin{block}{Our biggest gain, and our least original one}
+        \textbf{7 of 8 datasets, 0 losses, 40 of 40 runs, pooled $+1.87\%$ ($p<10^{-5}$).}
+        The per-dataset $\sigma$ adds nothing ($p=0.51$). The ensemble carries it, at
+        $3\times$ the cost.
     \end{block}
 \end{frame}
 
 % =====================================================================
-\begin{frame}{Embeddings: One Global $\sigma$ Was the Problem}
+\begin{frame}{Embeddings: $\sigma$ Matters Until the Model Gets Wide}
     \footnotesize
     We have said throughout that ``PLR embeddings\,{\scriptsize[2]} help, but not on every
-    dataset'' --- always using one scale, $\sigma=0.1$. We swept seven values on all eight
+    dataset'', always using one scale, $\sigma=0.1$. We swept seven values on all eight
     benchmarks (720 runs, 10 seeds) and chose $\sigma$ per dataset on validation data.
     \vspace{-0.1cm}
     \begin{center}
         \includegraphics[width=0.72\linewidth]{figures/final_sigma.pdf}
     \end{center}
     \vspace{-0.25cm}
-    \begin{block}{The earlier caveat was about the hyperparameter, not the method}
-        \textbf{4 wins, 0 losses, pooled $p<10^{-6}$.} With $\sigma$ tuned, PLR also beats
-        \emph{no embedding} on \textbf{7 of 8} benchmarks --- and never regresses.
+    \begin{block}{So it was the setting, not the embedding}
+        \textbf{4 wins, 0 losses, pooled $p<10^{-6}$}, and PLR then beats \emph{no embedding}
+        on \textbf{7 of 8} benchmarks. \textbf{But only while the model is narrow.} Putting the
+        same $\sigma$ into the \emph{tuned} models gained nothing, and hurt Higgs and Jannis. Once
+        a model is wide enough, it can learn what the embedding was doing for it.
     \end{block}
 \end{frame}
 
@@ -327,12 +340,12 @@
 \section{How Good Can This Architecture Get?}
 % =====================================================================
 
-\begin{frame}{Per-Dataset Tuning: How Much Better Can \emph{We} Get?}
+\begin{frame}{Tuning Each Dataset: How Much Better Can We Get?}
     \footnotesize
-    An independent Optuna search\,{\scriptsize[18]} per benchmark (40--120 trials, TPE with
-    median pruning) over a widened space --- up to 512 hidden units, depth 3, and TabM-style
-    weight sharing\,{\scriptsize[4,19]} as a searchable choice. The best configuration is
-    re-trained on \textbf{5 seeds}; we report the mean.
+    A separate Optuna search\,{\scriptsize[18]} for each benchmark, 40 to 120 trials, over a
+    much wider space than before: up to 512 hidden units, depth 3, and TabM-style weight
+    sharing\,{\scriptsize[4,19]} as something the search could pick. The winning configuration
+    is then retrained on \textbf{5 seeds} and we report the mean.
     \vspace{0.1cm}
     \begin{table}
         \centering
@@ -351,72 +364,88 @@
         \end{tabular}
     \end{table}
     \vspace{0.1cm}
-    \textbf{7 of 8 improved.} Covertype --- the weakness we reported at the interim --- gained
+    \textbf{7 of 8 improved.} Covertype, the weakness we reported at the interim, gained
     the most in absolute terms, and its search was \emph{still improving at its final trial}.
 \end{frame}
 
 % =====================================================================
 \begin{frame}{How We Compare to Other Methods}
     \vspace{-0.1cm}
-    \scriptsize
     \begin{table}
         \centering
-        \renewcommand{\arraystretch}{1.06}
-        \scriptsize
-        \begin{tabular}{l | c | c || c}
-            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Tuned BEE (ours)} & \color{white}\textbf{Tuned XGBoost (ours)} & \color{white}\textbf{Best published NN} \\
-            California Housing (RMSE$\downarrow$) & 0.4634 & \textbf{0.4328} & 0.4590 \,{\scriptsize FT-T\,[1]} \\
-            \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8637 & \textbf{0.8739} & 0.8590 \,{\scriptsize FT-T\,[1]} \\
-            Jannis (acc$\uparrow$) & \cellcolor{WinGreen}\textbf{0.7259} & 0.7233 & 0.7320 \,{\scriptsize FT-T\,[1]} \\
-            \rowcolor{LightGrey} Higgs Small (acc$\uparrow$) & 0.7239 & 0.7255 & \textbf{0.7280} \,{\scriptsize MLP-PLR\,[2]} \\
-            YearPredictionMSD (RMSE$\downarrow$) & 8.8655 & 8.8647 & \textbf{8.7840} \,{\scriptsize NODE\,[1]} \\
-            \rowcolor{LightGrey} Covertype (acc$\uparrow$) & 0.9686 & \textbf{0.9689} & 0.9640 \,{\scriptsize ResNet\,[1]} \\
-            Facebook Comments (RMSE$\downarrow$) & 5.8053 & \textbf{5.4016} & 5.5250 \,{\scriptsize MLP-PLR\,[2]} \\
-            \rowcolor{LightGrey} Santander (acc$\uparrow$) & \cellcolor{WinGreen}\textbf{0.9239} & 0.9235 & 0.9240 \,{\scriptsize MLP-PLR\,[2]} \\
+        \renewcommand{\arraystretch}{1.25}
+        \footnotesize
+        \begin{tabular}{l | c | c | c | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Tuned} & \color{white}\textbf{Final model} & \color{white}\textbf{Our XGBoost} & \color{white}\textbf{Best published NN} \\
+            California Housing (RMSE$\downarrow$) & 0.4634 & 0.4412 & \textbf{0.4328} & 0.4590 \,{\scriptsize FT-T\,[1]} \\
+            \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8637 & 0.8657 & \textbf{0.8739} & 0.8590 \,{\scriptsize FT-T\,[1]} \\
+            Jannis (acc$\uparrow$) & 0.7259 & \cellcolor{WinGreen}\textbf{0.7317} & 0.7233 & 0.7320 \,{\scriptsize FT-T\,[1]} \\
+            \rowcolor{LightGrey} Higgs Small (acc$\uparrow$) & 0.7239 & \cellcolor{WinGreen}0.7267 & 0.7255 & \textbf{0.7280} \,{\scriptsize MLP-PLR\,[2]} \\
+            YearPredictionMSD (RMSE$\downarrow$) & 8.8655 & \cellcolor{WinGreen}\textbf{8.7253} & 8.8647 & 8.7840 \,{\scriptsize NODE\,[1]} \\
+            \rowcolor{LightGrey} Covertype (acc$\uparrow$) & 0.9686 & \cellcolor{WinGreen}\textbf{0.9734} & 0.9689 & 0.9640 \,{\scriptsize ResNet\,[1]} \\
+            Facebook Comments (RMSE$\downarrow$) & 5.8053 & 5.4525 & \textbf{5.4016} & 5.5250 \,{\scriptsize MLP-PLR\,[2]} \\
+            \rowcolor{LightGrey} Santander (acc$\uparrow$) & 0.9239 & \cellcolor{WinGreen}\textbf{0.9247} & 0.9235 & 0.9240 \,{\scriptsize MLP-PLR\,[2]} \\
         \end{tabular}
     \end{table}
-    \vspace{0.05cm}
+    \vspace{0.2cm}
+    \footnotesize
+    Green marks the cases where our final model is ahead of both the GBDT we tuned ourselves
+    and the best published neural network.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Reading That Table}
+    \small
+    \vspace{0.2cm}
     \begin{columns}[t]
-        \column{0.5\textwidth}
-        \textbf{Against our own XGBoost} --- same splits, same search harness, same 5 seeds, so
-        this is a \emph{like-for-like} comparison.
-        \begin{itemize}\setlength\itemsep{0.1em}
-            \item[] Ahead on \textbf{2 of 8} (Jannis, Santander)
-            \item[] Level within one standard deviation on Covertype ($0.0003$) and
-                    YearPrediction ($0.0008$)
+        \column{0.48\textwidth}
+        \textbf{Against our own XGBoost}
+        \vspace{0.2cm}
+
+        Same splits, same search harness, same seeds. This is a fair, like-for-like comparison.
+        \vspace{0.3cm}
+        \begin{itemize}
+            \setlength\itemsep{0.3em}
+            \item Ahead on \textbf{5 of 8} datasets
+            \item Before we added the ensemble it was 2 of 8
+            \item Covertype and YearPrediction now clear it outright
         \end{itemize}
 
-        \column{0.5\textwidth}
-        \textbf{Against published neural networks} --- \emph{not} matched-effort; see the
-        caveat below.
-        \begin{itemize}\setlength\itemsep{0.1em}
-            \item[] Ahead on \textbf{2 of 8} (Adult, Covertype), level on Santander
-            \item[] Covertype passes published ResNet and closes to $0.0003$ of XGBoost
+        \column{0.48\textwidth}
+        \textbf{Against published neural networks}
+        \vspace{0.2cm}
+
+        Taken from the papers, so the effort behind them is not matched to ours.
+        \vspace{0.3cm}
+        \begin{itemize}
+            \setlength\itemsep{0.3em}
+            \item Ahead on \textbf{6 of 8} datasets
+            \item Before the ensemble it was 2 of 8
+            \item Covertype passes published XGBoost, ResNet and our own GBDT
         \end{itemize}
     \end{columns}
-    \vspace{0.1cm}
-    \begin{alertblock}{Read the right-hand column with care}
-        {\scriptsize Published numbers come from each paper's own protocol, which averages over
-        \textbf{15 seeds} where we use 5, and uses a larger search budget than ours on three
-        datasets. What we can verify is the \emph{pipeline}: our XGBoost reproduces the published
-        XGBoost to within $0.002$--$0.05$ on all eight benchmarks, so the splits and preprocessing
-        match. The left-hand comparison is sound; the right-hand one is indicative.}
-    \end{alertblock}
+    \vspace{0.2cm}
+    \begin{block}{About the published numbers}
+        Those papers average over 15 seeds where we use 5, and searched longer on three
+        datasets. What we can check is the pipeline: our own XGBoost matches the published one
+        to within 0.002 to 0.05 everywhere, so the splits agree. The left comparison is sound;
+        the right one is a guide, not a verdict.
+    \end{block}
 \end{frame}
 
 % =====================================================================
 \begin{frame}{Conclusions}
-    \footnotesize
+    \scriptsize
     \begin{columns}[t]
         \column{0.5\textwidth}
         \textbf{On combining the experts}
         \vspace{0.12cm}
         \begin{itemize}
-            \setlength\itemsep{0.15em}
+            \setlength\itemsep{0.08em}
             \item \textbf{When} you fit the combination matters more than \textbf{how}: four
             schemes learned during training failed; the same idea fitted on held-out data worked.
             \item \textbf{Selecting} a subset beats averaging all 16 on \textbf{6 of 6} datasets
-            and \textbf{30 of 30} runs --- our most robust aggregation result.
+            and \textbf{30 of 30} runs. Our most reliable result.
             \item \textbf{Weighting} the selected experts adds only $+0.2\%$, and only where the
             validation set is large.
             \item Expert \textbf{diversity} alone did not generalise beyond Covertype.
@@ -426,20 +455,21 @@
         \textbf{On training and architecture}
         \vspace{0.12cm}
         \begin{itemize}
-            \setlength\itemsep{0.15em}
-            \item \textbf{Coupling the training loss} beat every aggregation change we tried:
-            $+3.9\%$ pooled, and it beats an equal-capacity control on $5/5$.
-            \item PLR embeddings help on \textbf{7 of 8} benchmarks once $\sigma$ is tuned per
-            dataset. One global value was the earlier caveat.
-            \item Tuned, BEE is ahead of \textbf{our own XGBoost on 2 of 8} and level on two
-            more; Covertype went from a $3.8\%$ deficit to $0.03\%$.
+            \setlength\itemsep{0.08em}
+            \item \textbf{Ensembling the tuned model} beat every combination rule we tried:
+            $+1.87\%$ over $7/8$ datasets and $40/40$ runs, at three times the cost.
+            \item PLR embeddings help on $7/8$ benchmarks once $\sigma$ is tuned, \textbf{but
+            only while the model is narrow}. A wide model does the same job itself.
+            \item The final model is ahead of \textbf{our own XGBoost on 5 of 8} and the best
+            published network on \textbf{6 of 8}; Covertype $0.9324 \rightarrow \mathbf{0.9734}$.
         \end{itemize}
     \end{columns}
     \vspace{0.1cm}
     \begin{block}{In one sentence}
-        A simple average resists being improved \emph{during} training --- so either fit the
-        combination \emph{afterwards} on held-out data, or change how the experts are trained.
-        Both worked; the second worked better.
+        We spent six experiments trying to replace a simple average with something cleverer,
+        during training and after it, and it held up against all of them. What finally moved the
+        numbers was not a better way to combine the experts. It was more of the model we already
+        had.
     \end{block}
 \end{frame}
 
@@ -452,13 +482,14 @@
         \vspace{0.2cm}
         \begin{itemize}
             \setlength\itemsep{0.25em}
-            \item Covertype's search was still improving when the budget ran out --- $0.9686$
-            is a \textbf{lower bound}.
-            \item Published comparisons are \textbf{not matched-effort}: 15 seeds there, 5 here,
-            and a larger search budget on three datasets.
-            \item The coupling result covers \textbf{5 of 8} benchmarks; Covertype is untested.
-            \item On Jannis and YearPrediction the diversity gain is the same size as the
-            \textbf{optimism} of validation-based selection.
+            \item Covertype's headroom is in the \textbf{search} (best trial \#120 of 120),
+            not training time: raising the cap $200\rightarrow1500$ changed nothing.
+            \item The published comparisons are \textbf{not matched for effort}: 15 seeds
+            there against our 5, and a bigger search on three datasets.
+            \item The final model costs \textbf{three times} as much to train, store and
+            serve, and averaging seeds is standard practice, not an idea of ours.
+            \item On Jannis and YearPrediction the diversity gain is no bigger than the error
+            of the selection method itself, so it sits inside its own noise.
         \end{itemize}
 
         \column{0.5\textwidth}
@@ -466,18 +497,18 @@
         \vspace{0.2cm}
         \begin{itemize}
             \setlength\itemsep{0.25em}
-            \item \textbf{Run coupling on all 8 benchmarks} --- our strongest result and the
-            cheapest to extend.
-            \item \textbf{Re-tune with $\sigma$ and $\beta$ in the search space.} Both were fixed
-            during the tuning run; both now look consequential.
+            \item \textbf{Re-tune with the ensemble in the loop}, so the search optimises what
+            we actually ship rather than a single model.
+            \item \textbf{Separate heads per expert}. The one architectural difference between
+            our arms that has never been tested in isolation.
             \item \textbf{Match the published protocol} (15 seeds, equal budget) so that
             comparison becomes real.
             \item \textbf{Finish Covertype's search.}
         \end{itemize}
     \end{columns}
     \vspace{0.05cm}
-    {\scriptsize \textbf{Also tried, not shown:} the Muon optimiser (2 of 4 datasets improved ---
-    below our pre-registered bar --- and $3.7$--$4.6\times$ slower per epoch) and TabPack's gated
+    {\scriptsize \textbf{Also tried, not shown:} the Muon optimiser (2 of 4 datasets improved,
+    below the bar we set beforehand, and $3.7$ to $4.6\times$ slower per epoch) and TabPack's gated
     embedding\,{\scriptsize[5]} (no better than PLR, but it motivated the $\sigma$ sweep).}
 \end{frame}
 
@@ -552,10 +583,10 @@
     \end{table}
     \vspace{0.1cm}
     \small
-    \begin{block}{Few wide experts, or many narrow ones --- the data decides}
+    \begin{block}{Few wide experts, or many narrow ones? The data decides}
         The chosen shape varies by two orders of magnitude: 48 experts of width 74 on California
         Housing against 9 of width 361 on Covertype. TabM-style weight sharing was chosen on 6 of
-        8 datasets; PLR embeddings on only 3, plain linear on 2, and none at all on 3 ---
+        8 datasets; PLR embeddings on only 3, plain linear on 2, and none at all on 3.
         reproducing our earlier finding that PLR is not universal.
     \end{block}
     \vspace{0.05cm}

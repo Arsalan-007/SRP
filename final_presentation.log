@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.10.29)  30 NOV 2026 01:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.10.29)  30 NOV 2026 17:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -843,15 +843,15 @@ Dictionary: translator-theorem-dictionary, Language: English
 File: figures/architecture_diagram.png Graphic file (type png)
 <use figures/architecture_diagram.png>
 Package pdftex.def Info: figures/architecture_diagram.png  used on input line 1
-24.
-(pdftex.def)             Requested size: 183.23842pt x 36.81714pt.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 124
+07.
+(pdftex.def)             Requested size: 386.38892pt x 77.63947pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 107
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 124
+LaTeX Font Info:    Trying to load font information for U+msb on input line 107
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -860,93 +860,100 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
  <./figures/architecture_diagram.png (PNG copy)>] [4
 
+] [5
+
 ]
-<figures/final_weighting_null.pdf, id=64, 873.63768pt x 437.43022pt>
+<figures/final_weighting_null.pdf, id=70, 873.63768pt x 437.43022pt>
 File: figures/final_weighting_null.pdf Graphic file (type pdf)
 <use figures/final_weighting_null.pdf>
 Package pdftex.def Info: figures/final_weighting_null.pdf  used on input line 1
-67.
+71.
 (pdftex.def)             Requested size: 336.59659pt x 168.53462pt.
- [5
 
- <./figures/final_weighting_null.pdf>]
-<figures/feature_frac_sweep.pdf, id=170, 867.24pt x 346.89601pt>
-File: figures/feature_frac_sweep.pdf Graphic file (type pdf)
-<use figures/feature_frac_sweep.pdf>
-Package pdftex.def Info: figures/feature_frac_sweep.pdf  used on input line 183
-.
-(pdftex.def)             Requested size: 278.83578pt x 111.533pt.
+Overfull \vbox (6.01813pt too high) detected at line 171
+ []
 
 [6
 
+ <./figures/final_weighting_null.pdf>]
+<figures/feature_frac_sweep.pdf, id=176, 867.24pt x 346.89601pt>
+File: figures/feature_frac_sweep.pdf Graphic file (type pdf)
+<use figures/feature_frac_sweep.pdf>
+Package pdftex.def Info: figures/feature_frac_sweep.pdf  used on input line 188
+.
+(pdftex.def)             Requested size: 278.83578pt x 111.533pt.
+ [7
+
  <./figures/feature_frac_sweep.pdf>]
-Overfull \vbox (6.8465pt too high) detected at line 215
+Overfull \vbox (9.28705pt too high) detected at line 224
  []
 
-[7
+[8
 
 ]
-<figures/hetero_select_by_size.pdf, id=275, 650.43pt x 346.89601pt>
+<figures/hetero_select_by_size.pdf, id=280, 684.26454pt x 322.75142pt>
 File: figures/hetero_select_by_size.pdf Graphic file (type pdf)
 <use figures/hetero_select_by_size.pdf>
 Package pdftex.def Info: figures/hetero_select_by_size.pdf  used on input line 
-235.
-(pdftex.def)             Requested size: 246.96797pt x 131.71599pt.
- [8
+245.
+(pdftex.def)             Requested size: 286.80426pt x 135.27887pt.
 
- <./figures/hetero_select_by_size.pdf>]
-Overfull \vbox (3.26448pt too high) detected at line 268
+Overfull \vbox (7.26593pt too high) detected at line 245
  []
 
 [9
 
-]
-<figures/final_combiners.pdf, id=351, 919.1326pt x 411.91893pt>
-File: figures/final_combiners.pdf Graphic file (type pdf)
-<use figures/final_combiners.pdf>
-Package pdftex.def Info: figures/final_combiners.pdf  used on input line 286.
-(pdftex.def)             Requested size: 302.73514pt x 135.66968pt.
-
-Overfull \vbox (5.84506pt too high) detected at line 286
+ <./figures/hetero_select_by_size.pdf>]
+Overfull \vbox (12.36198pt too high) detected at line 277
  []
 
 [10
 
- <./figures/final_combiners.pdf>]
-<figures/final_coupling.pdf, id=455, 640.96838pt x 272.16243pt>
-File: figures/final_coupling.pdf Graphic file (type pdf)
-<use figures/final_coupling.pdf>
-Package pdftex.def Info: figures/final_coupling.pdf  used on input line 307.
-(pdftex.def)             Requested size: 326.64055pt x 138.70132pt.
+]
+<figures/final_combiners.pdf, id=382, 815.3806pt x 303.28496pt>
+File: figures/final_combiners.pdf Graphic file (type pdf)
+<use figures/final_combiners.pdf>
+Package pdftex.def Info: figures/final_combiners.pdf  used on input line 297.
+(pdftex.def)             Requested size: 318.67209pt x 118.53055pt.
 
-Overfull \vbox (7.56554pt too high) detected at line 307
+Overfull \vbox (11.06705pt too high) detected at line 297
  []
 
 [11
 
- <./figures/final_coupling.pdf>]
-<figures/final_sigma.pdf, id=531, 684.33229pt x 293.29637pt>
+ <./figures/final_combiners.pdf>]
+<figures/final_model.pdf, id=455, 684.47406pt x 337.20541pt>
+File: figures/final_model.pdf Graphic file (type pdf)
+<use figures/final_model.pdf>
+Package pdftex.def Info: figures/final_model.pdf  used on input line 318.
+(pdftex.def)             Requested size: 262.90492pt x 129.51833pt.
+
+Overfull \vbox (0.30482pt too high) detected at line 318
+ []
+
+[12
+
+ <./figures/final_model.pdf>]
+<figures/final_sigma.pdf, id=539, 684.33229pt x 293.29637pt>
 File: figures/final_sigma.pdf Graphic file (type pdf)
 <use figures/final_sigma.pdf>
-Package pdftex.def Info: figures/final_sigma.pdf  used on input line 324.
+Package pdftex.def Info: figures/final_sigma.pdf  used on input line 337.
 (pdftex.def)             Requested size: 286.80426pt x 122.91959pt.
- [12
 
- <./figures/final_sigma.pdf>] [13
-
-]
-Overfull \vbox (5.29237pt too high) detected at line 405
+Overfull \vbox (3.87881pt too high) detected at line 337
  []
 
-[14
+[13
+
+ <./figures/final_sigma.pdf>] [14
+
+] [15
 
 ]
-Overfull \vbox (0.75642pt too high) detected at line 444
+Overfull \vbox (6.33073pt too high) detected at line 434
  []
 
-[15
-
-] [16
+[16
 
 ] [17
 
@@ -956,13 +963,17 @@ Overfull \vbox (0.75642pt too high) detected at line 444
 
 ] [20
 
+] [21
+
+] [22
+
 ]
 LaTeX Font Info:    Trying to load font information for TS1+cmss on input line 
-589.
+620.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmss.fd
 File: ts1cmss.fd 2019/12/16 v2.5j Standard LaTeX font definitions
-) [21
+) [23
 
 ]
 \tf@nav=\write6
@@ -980,13 +991,13 @@ Package rerunfilecheck Info: File `final_presentation.out' has not changed.
 (rerunfilecheck)             Checksum: 10B9F0C9973E096EE8970326C3E09C73;965.
  ) 
 Here is how much of TeX's memory you used:
- 21940 strings out of 480171
- 425596 string characters out of 5894488
- 685830 words of memory out of 5000000
- 39369 multiletter control sequences out of 15000+600000
- 487217 words of font info for 93 fonts, out of 8000000 for 9000
+ 21929 strings out of 480171
+ 424903 string characters out of 5894488
+ 684961 words of memory out of 5000000
+ 39354 multiletter control sequences out of 15000+600000
+ 488665 words of font info for 99 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 128i,15n,122p,398b,669s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 128i,15n,122p,398b,627s stack positions out of 5000i,500n,10000p,200000b,80000s
  </home/shayan/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss1095.60
 0pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/sha
@@ -1004,17 +1015,16 @@ are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmssi12.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmssi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
-/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.
-pfb>
-Output written on final_presentation.pdf (21 pages, 895571 bytes).
+fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmssi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy9.pfb>
+Output written on final_presentation.pdf (23 pages, 887938 bytes).
 PDF statistics:
- 795 PDF objects out of 1000 (max. 8388607)
- 285 compressed objects within 3 object streams
- 47 named destinations out of 1000 (max. 500000)
+ 805 PDF objects out of 1000 (max. 8388607)
+ 293 compressed objects within 3 object streams
+ 51 named destinations out of 1000 (max. 500000)
  110 words of extra memory for PDF output out of 10000 (max. 10000000)
 

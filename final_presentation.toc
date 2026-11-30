@@ -1,4 +1,4 @@
-\beamer@sectionintoc {1}{Can a Learned Rule Beat the Mean?}{5}{0}{1}
-\beamer@sectionintoc {2}{Choosing Experts Instead of Weighting Them}{8}{0}{2}
-\beamer@sectionintoc {3}{Changing How the Experts Are Trained}{11}{0}{3}
-\beamer@sectionintoc {4}{How Good Can This Architecture Get?}{13}{0}{4}
+\beamer@sectionintoc {1}{Can a Learned Rule Beat the Mean?}{6}{0}{1}
+\beamer@sectionintoc {2}{Choosing Experts Instead of Weighting Them}{9}{0}{2}
+\beamer@sectionintoc {3}{Changing How the Experts Are Trained}{12}{0}{3}
+\beamer@sectionintoc {4}{How Good Can This Architecture Get?}{14}{0}{4}

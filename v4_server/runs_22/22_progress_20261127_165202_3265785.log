@@ -1,0 +1,24 @@
+16:52:02 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | seeds=2 | epochs<=3 patience=2 | 3 workers | log /media/homes/latif/SRP/v4/runs/22_progress_20261127_165202_3265785.log
+16:52:02 AdamW lrs [0.001] | Muon lrs [0.02] -> 2 arms, 8 runs total
+16:52:02 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+16:52:10   muon.py      exit 0, 12 PASS, 0 FAIL
+16:52:14   model.py     exit 0, 29 PASS, 0 FAIL
+16:52:14 self-tests passed
+16:52:14 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+16:52:15 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+16:52:16 Muon reaches 84-87% of parameters
+16:52:16 8 runs on 3 workers (cuda) ...
+16:52:22   [  1/8] CA adamw@0.001    seed 0  val 1.1111  test 1.1704  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:23   [  2/8] CA adamw@0.001    seed 1  val 1.0781  test 1.1352  best epoch   3/  3  (0.1 min)  elapsed 0.1 min
+16:52:24   [  3/8] CA muon@0.02      seed 0  val 1.0473  test 1.1020  best epoch   3/  3  (0.1 min)  elapsed 0.1 min
+16:52:24   [  4/8] CA muon@0.02      seed 1  val 1.0390  test 1.0937  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:24   [  5/8] AD adamw@0.001    seed 0  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:24   [  6/8] AD adamw@0.001    seed 1  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:24   [  7/8] AD muon@0.02      seed 0  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:24   [  8/8] AD muon@0.02      seed 1  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+16:52:24 all runs done in 0.1 min
+16:52:24 WARNING: 8 run(s) may be undertrained (best epoch near the 3-epoch cap).
+16:52:24          A learning rate that is too LOW shows up here first -- check whether the flagged
+16:52:24          runs cluster at one end of a sweep before reading anything into that arm.
+16:52:24 NOTE: Muon's chosen lr is at the edge of the grid on ['CA', 'AD'] -- the optimum may lie outside [0.02], so widen the grid before concluding anything about Muon's ceiling.
+16:52:24 pooled over 4 seed-pairs: mean +2.373%, median +1.825%, Wilcoxon p = nan

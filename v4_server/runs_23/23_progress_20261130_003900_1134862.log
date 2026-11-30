@@ -1,0 +1,19 @@
+00:39:00 device: cpu (CPU only) | keys=['CA', 'AD', 'HI', 'JA', 'YE', 'FB', 'SA', 'CO'] | seeds=10 | epochs<=400 patience=20 | 8 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261130_003900_1134862.log
+00:39:00 PLR sigmas [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0] | tabpack sigmas [0.6] -> 9 arms, 720 runs total | reuse existing results: True
+00:39:07   embeddings.py    exit 0, 15 PASS, 0 FAIL
+00:39:11   model.py         exit 0, 29 PASS, 0 FAIL
+00:39:11 self-tests passed
+00:39:11 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+00:39:11 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+00:39:13 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+00:39:14 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+00:39:24 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+00:39:26 [medium] FB Facebook Comments  regression features=131 train=157,638 val=19,722 test=19,720
+00:39:36 [medium] SA Santander          binary     features=200 train=128,000 val=32,000 test=40,000  classes=2
+00:39:40 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+00:39:41 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+00:39:42 720 runs: 720 reused from disk, 0 to train on 8 workers (cpu) ...
+00:39:42 0 run(s) trained in 0.0 min; 720 reused -> 720 rows
+00:39:42 WARNING: 17 run(s) may be undertrained (best epoch near the 400-epoch cap).
+00:39:42 NOTE: PLR's chosen sigma is at the edge of its grid on ['AD', 'JA', 'CO'] -- the optimum may lie outside [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0]; widen it before drawing conclusions about PLR's ceiling.
+00:39:42 NOTE: tabpack's chosen sigma is at the edge of its grid on ['CA', 'AD', 'HI', 'JA', 'YE', 'FB', 'SA', 'CO'] -- the optimum may lie outside [0.6]; widen it before drawing conclusions about tabpack's ceiling.

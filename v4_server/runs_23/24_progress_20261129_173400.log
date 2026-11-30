@@ -1,0 +1,15 @@
+17:34:00 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | seeds=2 | epochs<=3 patience=2 | 3 workers | reuse=False
+17:34:00 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+17:34:10   hetero.py      exit 0, 12 PASS, 0 FAIL
+17:34:19   stacking.py    exit 0, 9 PASS, 0 FAIL
+17:34:52   pack.py        exit 0, 14 PASS, 0 FAIL
+17:34:59   selection.py   exit 0, 10 PASS, 0 FAIL
+17:34:59 self-tests passed
+17:34:59 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:34:59 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:34:59 4 jobs on 3 workers (cuda) ...
+17:35:13   [  1/4] CA seed 0 single/online_greedy 1.0093  single/online_crossfit 1.0073  single/uniform 1.1406  single/best_single 1.0093  single/greedy 1.0093  single/caruana 1.0072  single/layer_l1 0.7989  single/bagged_caruana 1.0297  (0.2 min)  elapsed 0.2 min
+17:35:16   [  2/4] CA seed 1 single/online_greedy 1.1667  single/online_crossfit 1.1663  single/uniform 1.1781  single/best_single 1.1667  single/greedy 1.1667  single/caruana 1.1667  single/layer_l1 0.9216  single/bagged_caruana 1.1723  (0.2 min)  elapsed 0.3 min
+17:35:16   [  3/4] AD seed 0 single/online_greedy 0.7493  single/online_crossfit 0.7493  single/uniform 0.7493  single/best_single 0.7493  single/greedy 0.7493  single/caruana 0.7493  single/layer_l1 0.8113  single/bagged_caruana 0.7493  (0.2 min)  elapsed 0.3 min
+17:35:25   [  4/4] AD seed 1 single/online_greedy 0.7493  single/online_crossfit 0.7493  single/uniform 0.7493  single/best_single 0.7493  single/greedy 0.7493  single/caruana 0.7493  single/layer_l1 0.7887  single/bagged_caruana 0.7493  (0.2 min)  elapsed 0.4 min
+17:35:25 all jobs done in 0.4 min

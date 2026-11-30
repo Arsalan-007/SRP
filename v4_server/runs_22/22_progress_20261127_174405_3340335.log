@@ -1,0 +1,30 @@
+17:44:05 device: cuda (NVIDIA RTX A4000) | keys=['AD'] | seeds=5 | epochs<=400 patience=20 | 3 workers | log /media/homes/latif/SRP/v4/runs/22_progress_20261127_174405_3340335.log
+17:44:05 AdamW lrs [0.0001, 0.0003, 0.001, 0.003] | Muon lrs [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05] -> 10 arms, 50 runs total | reuse existing results: True
+17:44:10   muon.py      exit 0, 12 PASS, 0 FAIL
+17:44:13   model.py     exit 0, 29 PASS, 0 FAIL
+17:44:13 self-tests passed
+17:44:13 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:44:13 Muon reaches 84-84% of parameters
+17:44:13 50 runs: 31 reused from disk, 19 to train on 3 workers (cuda) ...
+17:44:49   [ 32/50] AD adamw@0.0001   seed 0  val 0.8581  test 0.8611  best epoch  59/ 79  (0.5 min)  elapsed 0.6 min
+17:44:49   [ 33/50] AD adamw@0.0001   seed 1  val 0.8572  test 0.8600  best epoch  53/ 73  (0.5 min)  elapsed 0.6 min
+17:44:49   [ 34/50] AD adamw@0.0001   seed 2  val 0.8571  test 0.8603  best epoch  52/ 72  (0.5 min)  elapsed 0.6 min
+17:45:17   [ 35/50] AD adamw@0.0001   seed 3  val 0.8567  test 0.8610  best epoch  62/ 82  (0.5 min)  elapsed 1.1 min
+17:45:17   [ 36/50] AD adamw@0.0001   seed 4  val 0.8571  test 0.8600  best epoch  46/ 66  (0.4 min)  elapsed 1.1 min
+17:45:17   [ 37/50] AD adamw@0.001    seed 0  val 0.8543  test 0.8589  best epoch   8/ 28  (0.2 min)  elapsed 1.1 min
+17:45:17   [ 38/50] AD adamw@0.001    seed 1  val 0.8563  test 0.8600  best epoch  19/ 39  (0.2 min)  elapsed 1.1 min
+17:46:09   [ 39/50] AD muon@0.0005    seed 0  val 0.8569  test 0.8612  best epoch  16/ 36  (0.9 min)  elapsed 1.9 min
+17:46:14   [ 40/50] AD muon@0.0005    seed 1  val 0.8581  test 0.8600  best epoch  19/ 39  (1.0 min)  elapsed 2.0 min
+17:46:14   [ 41/50] AD muon@0.0005    seed 2  val 0.8574  test 0.8602  best epoch  12/ 32  (0.7 min)  elapsed 2.0 min
+17:46:56   [ 42/50] AD muon@0.0005    seed 3  val 0.8572  test 0.8606  best epoch  21/ 41  (0.9 min)  elapsed 2.7 min
+17:47:06   [ 43/50] AD muon@0.0005    seed 4  val 0.8567  test 0.8602  best epoch  22/ 42  (1.0 min)  elapsed 2.9 min
+17:47:06   [ 44/50] AD muon@0.001     seed 0  val 0.8563  test 0.8606  best epoch  13/ 33  (0.8 min)  elapsed 2.9 min
+17:47:45   [ 45/50] AD muon@0.001     seed 1  val 0.8595  test 0.8606  best epoch  15/ 35  (0.8 min)  elapsed 3.5 min
+17:47:47   [ 46/50] AD muon@0.001     seed 2  val 0.8577  test 0.8596  best epoch  12/ 32  (0.7 min)  elapsed 3.6 min
+17:47:49   [ 47/50] AD muon@0.001     seed 3  val 0.8569  test 0.8597  best epoch  10/ 30  (0.7 min)  elapsed 3.6 min
+17:48:26   [ 48/50] AD muon@0.001     seed 4  val 0.8561  test 0.8593  best epoch  14/ 34  (0.7 min)  elapsed 4.2 min
+17:48:26   [ 49/50] AD muon@0.02      seed 0  val 0.8554  test 0.8607  best epoch   7/ 27  (0.5 min)  elapsed 4.2 min
+17:48:26   [ 50/50] AD muon@0.02      seed 1  val 0.8554  test 0.8593  best epoch   7/ 27  (0.6 min)  elapsed 4.2 min
+17:48:26 19 run(s) trained in 4.2 min; 31 reused -> 50 rows
+17:48:26 convergence check passed: every run early-stopped before the 400-epoch cap
+17:48:26 pooled over 5 seed-pairs: mean +0.030%, median -0.007%, Wilcoxon p = nan

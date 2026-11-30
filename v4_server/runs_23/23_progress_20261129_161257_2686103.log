@@ -1,0 +1,76 @@
+16:12:57 device: cuda (NVIDIA RTX A4000) | keys=['YE'] | seeds=10 | epochs<=400 patience=20 | 5 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261129_161257_2686103.log
+16:12:57 PLR sigmas [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0] | tabpack sigmas [0.6] -> 9 arms, 90 runs total | reuse existing results: True
+16:13:01   embeddings.py    exit 0, 15 PASS, 0 FAIL
+16:13:04   model.py         exit 0, 29 PASS, 0 FAIL
+16:13:04 self-tests passed
+16:13:16 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+16:13:16 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+16:13:16 90 runs: 25 reused from disk, 65 to train on 5 workers (cuda) ...
+16:15:01   [ 26/90] YE none           seed 5  val 8.5577  test 8.8349  best epoch  12/ 32  (1.7 min)  elapsed 1.8 min
+16:15:02   [ 27/90] YE none           seed 6  val 8.5647  test 8.8300  best epoch  13/ 33  (1.7 min)  elapsed 1.8 min
+16:15:07   [ 28/90] YE none           seed 7  val 8.5553  test 8.8387  best epoch  13/ 33  (1.8 min)  elapsed 1.8 min
+16:15:27   [ 29/90] YE none           seed 8  val 8.5526  test 8.8922  best epoch  17/ 37  (2.1 min)  elapsed 2.2 min
+16:15:27   [ 30/90] YE none           seed 9  val 8.5657  test 8.8000  best epoch  10/ 30  (1.6 min)  elapsed 2.2 min
+16:17:45   [ 31/90] YE periodic@0.003 seed 0  val 8.6007  test 8.8434  best epoch   8/ 28  (2.8 min)  elapsed 4.5 min
+16:17:45   [ 32/90] YE periodic@0.003 seed 1  val 8.5916  test 8.7799  best epoch   6/ 26  (2.7 min)  elapsed 4.5 min
+16:17:45   [ 33/90] YE periodic@0.003 seed 2  val 8.5959  test 8.7900  best epoch   6/ 26  (2.6 min)  elapsed 4.5 min
+16:17:48   [ 34/90] YE periodic@0.003 seed 3  val 8.5929  test 8.7909  best epoch   6/ 26  (2.7 min)  elapsed 4.5 min
+16:18:19   [ 35/90] YE periodic@0.003 seed 4  val 8.5985  test 8.8199  best epoch   7/ 27  (2.8 min)  elapsed 5.0 min
+16:20:24   [ 36/90] YE periodic@0.003 seed 5  val 8.6197  test 8.8062  best epoch   6/ 26  (2.7 min)  elapsed 7.1 min
+16:20:44   [ 37/90] YE periodic@0.003 seed 6  val 8.5884  test 8.8519  best epoch   9/ 29  (3.0 min)  elapsed 7.5 min
+16:20:49   [ 38/90] YE periodic@0.003 seed 7  val 8.6267  test 8.9259  best epoch   9/ 29  (3.1 min)  elapsed 7.5 min
+16:20:49   [ 39/90] YE periodic@0.003 seed 8  val 8.5989  test 8.8267  best epoch   8/ 28  (2.9 min)  elapsed 7.5 min
+16:21:09   [ 40/90] YE periodic@0.003 seed 9  val 8.5899  test 8.8076  best epoch   7/ 27  (2.8 min)  elapsed 7.9 min
+16:23:33   [ 41/90] YE periodic@0.01  seed 5  val 8.6003  test 8.9506  best epoch  10/ 30  (3.1 min)  elapsed 10.3 min
+16:23:33   [ 42/90] YE periodic@0.01  seed 6  val 8.6038  test 8.7953  best epoch   7/ 27  (2.8 min)  elapsed 10.3 min
+16:23:48   [ 43/90] YE periodic@0.01  seed 7  val 8.5982  test 8.9169  best epoch   9/ 29  (3.0 min)  elapsed 10.5 min
+16:23:48   [ 44/90] YE periodic@0.01  seed 8  val 8.6102  test 8.8307  best epoch   8/ 28  (3.0 min)  elapsed 10.5 min
+16:24:00   [ 45/90] YE periodic@0.01  seed 9  val 8.5829  test 8.8324  best epoch   7/ 27  (2.8 min)  elapsed 10.7 min
+16:26:29   [ 46/90] YE periodic@0.03  seed 0  val 8.5780  test 8.8579  best epoch   8/ 28  (2.9 min)  elapsed 13.2 min
+16:26:29   [ 47/90] YE periodic@0.03  seed 1  val 8.5948  test 8.8171  best epoch   6/ 26  (2.7 min)  elapsed 13.2 min
+16:26:49   [ 48/90] YE periodic@0.03  seed 2  val 8.5977  test 8.8980  best epoch   9/ 29  (3.0 min)  elapsed 13.5 min
+16:26:49   [ 49/90] YE periodic@0.03  seed 3  val 8.6135  test 8.8195  best epoch   7/ 27  (2.8 min)  elapsed 13.5 min
+16:26:50   [ 50/90] YE periodic@0.03  seed 4  val 8.5899  test 8.8219  best epoch   7/ 27  (2.8 min)  elapsed 13.6 min
+16:29:02   [ 51/90] YE periodic@0.03  seed 5  val 8.6140  test 8.7892  best epoch   6/ 26  (2.7 min)  elapsed 15.8 min
+16:29:13   [ 52/90] YE periodic@0.03  seed 6  val 8.6224  test 8.7605  best epoch   6/ 26  (2.7 min)  elapsed 16.0 min
+16:29:43   [ 53/90] YE periodic@0.03  seed 7  val 8.6021  test 8.9166  best epoch   9/ 29  (3.0 min)  elapsed 16.4 min
+16:29:45   [ 54/90] YE periodic@0.03  seed 8  val 8.5892  test 8.8559  best epoch   8/ 28  (2.9 min)  elapsed 16.5 min
+16:29:45   [ 55/90] YE periodic@0.03  seed 9  val 8.5807  test 8.8249  best epoch   7/ 27  (2.8 min)  elapsed 16.5 min
+16:31:48   [ 56/90] YE periodic@0.1   seed 5  val 8.6032  test 8.8329  best epoch   6/ 26  (2.7 min)  elapsed 18.5 min
+16:31:56   [ 57/90] YE periodic@0.1   seed 6  val 8.6225  test 8.8012  best epoch   6/ 26  (2.7 min)  elapsed 18.7 min
+16:32:30   [ 58/90] YE periodic@0.1   seed 7  val 8.6079  test 8.8492  best epoch   7/ 27  (2.8 min)  elapsed 19.2 min
+16:32:40   [ 59/90] YE periodic@0.1   seed 8  val 8.6246  test 8.8952  best epoch   8/ 28  (2.9 min)  elapsed 19.4 min
+16:32:40   [ 60/90] YE periodic@0.1   seed 9  val 8.6214  test 8.8789  best epoch   7/ 27  (2.8 min)  elapsed 19.4 min
+16:34:20   [ 61/90] YE periodic@0.3   seed 0  val 8.6602  test 8.8115  best epoch   4/ 24  (2.5 min)  elapsed 21.1 min
+16:34:40   [ 62/90] YE periodic@0.3   seed 1  val 8.6385  test 8.8901  best epoch   6/ 26  (2.7 min)  elapsed 21.4 min
+16:35:08   [ 63/90] YE periodic@0.3   seed 2  val 8.6454  test 8.8483  best epoch   5/ 25  (2.6 min)  elapsed 21.9 min
+16:35:08   [ 64/90] YE periodic@0.3   seed 3  val 8.6749  test 8.8411  best epoch   4/ 24  (2.5 min)  elapsed 21.9 min
+16:35:17   [ 65/90] YE periodic@0.3   seed 4  val 8.6470  test 8.8403  best epoch   5/ 25  (2.6 min)  elapsed 22.0 min
+16:37:05   [ 66/90] YE periodic@0.3   seed 5  val 8.6546  test 8.9100  best epoch   6/ 26  (2.7 min)  elapsed 23.8 min
+16:37:22   [ 67/90] YE periodic@0.3   seed 6  val 8.6335  test 8.8719  best epoch   6/ 26  (2.7 min)  elapsed 24.1 min
+16:37:38   [ 68/90] YE periodic@0.3   seed 7  val 8.6513  test 8.8435  best epoch   4/ 24  (2.5 min)  elapsed 24.4 min
+16:37:39   [ 69/90] YE periodic@0.3   seed 8  val 8.6554  test 8.8138  best epoch   4/ 24  (2.5 min)  elapsed 24.4 min
+16:37:48   [ 70/90] YE periodic@0.3   seed 9  val 8.6495  test 8.7795  best epoch   4/ 24  (2.5 min)  elapsed 24.5 min
+16:39:29   [ 71/90] YE periodic@0.5   seed 5  val 8.7171  test 8.8382  best epoch   3/ 23  (2.4 min)  elapsed 26.2 min
+16:40:07   [ 72/90] YE periodic@0.5   seed 6  val 8.7054  test 8.9017  best epoch   6/ 26  (2.7 min)  elapsed 26.9 min
+16:40:16   [ 73/90] YE periodic@0.5   seed 7  val 8.6832  test 8.8688  best epoch   5/ 25  (2.6 min)  elapsed 27.0 min
+16:40:17   [ 74/90] YE periodic@0.5   seed 8  val 8.6984  test 8.8881  best epoch   5/ 25  (2.6 min)  elapsed 27.0 min
+16:40:18   [ 75/90] YE periodic@0.5   seed 9  val 8.7053  test 8.8377  best epoch   4/ 24  (2.5 min)  elapsed 27.0 min
+16:41:58   [ 76/90] YE periodic@1     seed 0  val 8.7783  test 8.8922  best epoch   4/ 24  (2.5 min)  elapsed 28.7 min
+16:42:44   [ 77/90] YE periodic@1     seed 1  val 8.7617  test 8.9166  best epoch   5/ 25  (2.6 min)  elapsed 29.5 min
+16:42:53   [ 78/90] YE periodic@1     seed 2  val 8.8025  test 8.9472  best epoch   5/ 25  (2.6 min)  elapsed 29.6 min
+16:42:53   [ 79/90] YE periodic@1     seed 3  val 8.8027  test 8.9399  best epoch   4/ 24  (2.5 min)  elapsed 29.6 min
+16:42:53   [ 80/90] YE periodic@1     seed 4  val 8.7617  test 8.9078  best epoch   4/ 24  (2.5 min)  elapsed 29.6 min
+16:44:30   [ 81/90] YE periodic@1     seed 5  val 8.7713  test 8.8875  best epoch   4/ 24  (2.5 min)  elapsed 31.2 min
+16:45:12   [ 82/90] YE periodic@1     seed 6  val 8.7896  test 8.9405  best epoch   4/ 24  (2.5 min)  elapsed 31.9 min
+16:45:18   [ 83/90] YE periodic@1     seed 7  val 8.7756  test 8.9323  best epoch   4/ 24  (2.5 min)  elapsed 32.0 min
+16:45:18   [ 84/90] YE periodic@1     seed 8  val 8.7852  test 8.9005  best epoch   4/ 24  (2.5 min)  elapsed 32.0 min
+16:45:22   [ 85/90] YE periodic@1     seed 9  val 8.7799  test 8.8715  best epoch   4/ 24  (2.5 min)  elapsed 32.1 min
+16:47:51   [ 86/90] YE tabpack@0.6    seed 5  val 8.5749  test 8.8563  best epoch  20/ 40  gate 0.1454  (3.3 min)  elapsed 34.6 min
+16:48:05   [ 87/90] YE tabpack@0.6    seed 6  val 8.5696  test 8.7606  best epoch  16/ 36  gate 0.1061  (2.9 min)  elapsed 34.8 min
+16:48:27   [ 88/90] YE tabpack@0.6    seed 7  val 8.5431  test 8.8078  best epoch  19/ 39  gate 0.1395  (3.2 min)  elapsed 35.2 min
+16:48:27   [ 89/90] YE tabpack@0.6    seed 8  val 8.5563  test 8.8141  best epoch  18/ 38  gate 0.1234  (3.0 min)  elapsed 35.2 min
+16:48:27   [ 90/90] YE tabpack@0.6    seed 9  val 8.5558  test 8.7506  best epoch  17/ 37  gate 0.1258  (2.9 min)  elapsed 35.2 min
+16:48:27 65 run(s) trained in 35.2 min; 25 reused -> 90 rows
+16:48:27 convergence check passed: every run early-stopped before the 400-epoch cap
+16:48:27 NOTE: tabpack's chosen sigma is at the edge of its grid on ['YE'] -- the optimum may lie outside [0.6]; widen it before drawing conclusions about tabpack's ceiling.

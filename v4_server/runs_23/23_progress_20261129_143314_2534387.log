@@ -1,0 +1,52 @@
+14:33:14 device: cuda (NVIDIA RTX A4000) | keys=['YE'] | seeds=5 | epochs<=400 patience=20 | 5 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261129_143314_2534387.log
+14:33:14 PLR sigmas [0.01, 0.1, 0.5] | tabpack sigmas [0.3, 0.6, 1.0, 2.0] -> 8 arms, 40 runs total | reuse existing results: True
+14:33:29   embeddings.py    exit 0, 15 PASS, 0 FAIL
+14:33:33   model.py         exit 0, 29 PASS, 0 FAIL
+14:33:33 self-tests passed
+14:33:51 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+14:33:52 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+14:33:52 40 runs: 0 reused from disk, 40 to train on 5 workers (cuda) ...
+14:35:43   [  1/40] YE none           seed 0  val 8.5536  test 8.8064  best epoch  11/ 31  (1.8 min)  elapsed 1.8 min
+14:35:55   [  2/40] YE none           seed 1  val 8.5781  test 8.8039  best epoch  12/ 32  (2.0 min)  elapsed 2.1 min
+14:35:55   [  3/40] YE none           seed 2  val 8.5828  test 8.7907  best epoch   9/ 29  (1.7 min)  elapsed 2.1 min
+14:35:55   [  4/40] YE none           seed 3  val 8.5831  test 8.8357  best epoch  11/ 31  (1.7 min)  elapsed 2.1 min
+14:35:55   [  5/40] YE none           seed 4  val 8.5676  test 8.7783  best epoch  11/ 31  (1.7 min)  elapsed 2.1 min
+14:38:27   [  6/40] YE periodic@0.01  seed 0  val 8.6179  test 8.8516  best epoch   7/ 27  (2.8 min)  elapsed 4.6 min
+14:38:30   [  7/40] YE periodic@0.01  seed 1  val 8.6053  test 8.8115  best epoch   7/ 27  (2.8 min)  elapsed 4.6 min
+14:38:37   [  8/40] YE periodic@0.01  seed 2  val 8.5982  test 8.8437  best epoch   8/ 28  (2.9 min)  elapsed 4.8 min
+14:38:37   [  9/40] YE periodic@0.01  seed 3  val 8.6203  test 8.7955  best epoch   7/ 27  (2.8 min)  elapsed 4.8 min
+14:38:51   [ 10/40] YE periodic@0.01  seed 4  val 8.5982  test 8.8242  best epoch   7/ 27  (2.9 min)  elapsed 5.0 min
+14:41:18   [ 11/40] YE periodic@0.1   seed 0  val 8.5997  test 8.8330  best epoch   7/ 27  (2.8 min)  elapsed 7.4 min
+14:41:18   [ 12/40] YE periodic@0.1   seed 1  val 8.6067  test 8.8262  best epoch   6/ 26  (2.7 min)  elapsed 7.4 min
+14:41:21   [ 13/40] YE periodic@0.1   seed 2  val 8.6039  test 8.8319  best epoch   6/ 26  (2.8 min)  elapsed 7.5 min
+14:41:22   [ 14/40] YE periodic@0.1   seed 3  val 8.6182  test 8.8516  best epoch   6/ 26  (2.7 min)  elapsed 7.5 min
+14:41:32   [ 15/40] YE periodic@0.1   seed 4  val 8.6203  test 8.7808  best epoch   5/ 25  (2.7 min)  elapsed 7.7 min
+14:43:54   [ 16/40] YE periodic@0.5   seed 0  val 8.6968  test 8.9023  best epoch   5/ 25  (2.7 min)  elapsed 10.0 min
+14:43:58   [ 17/40] YE periodic@0.5   seed 1  val 8.6786  test 8.8710  best epoch   5/ 25  (2.6 min)  elapsed 10.1 min
+14:43:58   [ 18/40] YE periodic@0.5   seed 2  val 8.6997  test 8.8549  best epoch   5/ 25  (2.6 min)  elapsed 10.1 min
+14:44:00   [ 19/40] YE periodic@0.5   seed 3  val 8.7040  test 8.9367  best epoch   5/ 25  (2.6 min)  elapsed 10.1 min
+14:44:04   [ 20/40] YE periodic@0.5   seed 4  val 8.6894  test 8.8611  best epoch   4/ 24  (2.5 min)  elapsed 10.2 min
+14:47:20   [ 21/40] YE tabpack@0.3    seed 0  val 8.5771  test 8.8397  best epoch  20/ 40  gate 0.1335  (3.4 min)  elapsed 13.5 min
+14:47:20   [ 22/40] YE tabpack@0.3    seed 1  val 8.5704  test 8.7763  best epoch  17/ 37  gate 0.1061  (3.1 min)  elapsed 13.5 min
+14:47:20   [ 23/40] YE tabpack@0.3    seed 2  val 8.5753  test 8.8457  best epoch  20/ 40  gate 0.1362  (3.3 min)  elapsed 13.5 min
+14:47:29   [ 24/40] YE tabpack@0.3    seed 3  val 8.5531  test 8.8765  best epoch  21/ 41  gate 0.1540  (3.5 min)  elapsed 13.6 min
+14:47:29   [ 25/40] YE tabpack@0.3    seed 4  val 8.5580  test 8.7631  best epoch  17/ 37  gate 0.1029  (3.2 min)  elapsed 13.6 min
+14:50:18   [ 26/40] YE tabpack@0.6    seed 0  val 8.5701  test 8.7719  best epoch  18/ 38  gate 0.1238  (3.2 min)  elapsed 16.4 min
+14:50:20   [ 27/40] YE tabpack@0.6    seed 1  val 8.5647  test 8.7695  best epoch  17/ 37  gate 0.1162  (3.1 min)  elapsed 16.5 min
+14:50:41   [ 28/40] YE tabpack@0.6    seed 2  val 8.5804  test 8.8666  best epoch  19/ 39  gate 0.1319  (3.4 min)  elapsed 16.8 min
+14:50:41   [ 29/40] YE tabpack@0.6    seed 3  val 8.5604  test 8.7671  best epoch  17/ 37  gate 0.1200  (3.2 min)  elapsed 16.8 min
+14:50:41   [ 30/40] YE tabpack@0.6    seed 4  val 8.5734  test 8.7987  best epoch  17/ 37  gate 0.1109  (3.0 min)  elapsed 16.8 min
+14:53:24   [ 31/40] YE tabpack@1      seed 0  val 8.5881  test 8.7986  best epoch  17/ 37  gate 0.1273  (3.1 min)  elapsed 19.5 min
+14:53:35   [ 32/40] YE tabpack@1      seed 1  val 8.5742  test 8.8207  best epoch  17/ 37  gate 0.1289  (3.2 min)  elapsed 19.7 min
+14:53:35   [ 33/40] YE tabpack@1      seed 2  val 8.6010  test 8.7797  best epoch  15/ 35  gate 0.0993  (3.0 min)  elapsed 19.7 min
+14:53:38   [ 34/40] YE tabpack@1      seed 3  val 8.5775  test 8.7952  best epoch  17/ 37  gate 0.1348  (3.1 min)  elapsed 19.8 min
+14:53:49   [ 35/40] YE tabpack@1      seed 4  val 8.5837  test 8.8417  best epoch  18/ 38  gate 0.1378  (3.1 min)  elapsed 20.0 min
+14:56:16   [ 36/40] YE tabpack@2      seed 0  val 8.6376  test 8.8043  best epoch  14/ 34  gate 0.1101  (2.9 min)  elapsed 22.4 min
+14:56:23   [ 37/40] YE tabpack@2      seed 1  val 8.6250  test 8.8255  best epoch  14/ 34  gate 0.1178  (2.9 min)  elapsed 22.5 min
+14:56:29   [ 38/40] YE tabpack@2      seed 2  val 8.6459  test 8.8464  best epoch  15/ 35  gate 0.1215  (2.9 min)  elapsed 22.6 min
+14:56:30   [ 39/40] YE tabpack@2      seed 3  val 8.6379  test 8.8519  best epoch  15/ 35  gate 0.1310  (2.9 min)  elapsed 22.6 min
+14:56:42   [ 40/40] YE tabpack@2      seed 4  val 8.6221  test 8.8593  best epoch  16/ 36  gate 0.1398  (2.9 min)  elapsed 22.8 min
+14:56:42 40 run(s) trained in 22.8 min; 0 reused -> 40 rows
+14:56:42 convergence check passed: every run early-stopped before the 400-epoch cap
+14:56:43 NOTE: PLR's chosen sigma is at the edge of its grid on ['YE'] -- the optimum may lie outside [0.01, 0.1, 0.5]; widen it before drawing conclusions about PLR's ceiling.
+14:56:43 NOTE: tabpack's chosen sigma is at the edge of its grid on ['YE'] -- the optimum may lie outside [0.3, 0.6, 1.0, 2.0]; widen it before drawing conclusions about tabpack's ceiling.

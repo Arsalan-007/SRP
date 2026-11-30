@@ -1,0 +1,17 @@
+17:45:36 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD', 'JA', 'HI', 'YE', 'CO'] | seeds=5 | epochs<=400 patience=20 | 3 workers | reuse=True
+17:45:46   hetero.py      exit 0, 12 PASS, 0 FAIL
+17:45:55   stacking.py    exit 0, 9 PASS, 0 FAIL
+17:46:24   pack.py        exit 0, 14 PASS, 0 FAIL
+17:46:29   selection.py   exit 0, 10 PASS, 0 FAIL
+17:46:39   coupling.py    exit 0, 11 PASS, 0 FAIL
+17:46:39 self-tests passed
+17:46:39 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:46:39 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:46:40 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+17:46:41 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+17:46:53 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+17:46:57 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+17:46:57 30 jobs on 3 workers (cuda) ...
+18:41:05   [  1/30] YE seed 0 meanpool 8.7931  meanpool_x2 8.7410  meanpool_x3 8.7122  hetero_online 8.7841  ncl 8.8409  partial 8.7831  hetero_uniform 8.8889  hetero_greedy 8.8158  (54.1 min)  elapsed 54.1 min
+18:56:09   [  2/30] YE seed 1 meanpool 8.8412  meanpool_x2 8.7444  meanpool_x3 8.7164  hetero_online 8.8250  ncl 8.8586  partial 8.8300  hetero_uniform 8.9231  hetero_greedy 8.8295  (69.1 min)  elapsed 69.2 min
+19:00:36   [  3/30] YE seed 2 meanpool 8.8319  meanpool_x2 8.7596  meanpool_x3 8.7211  hetero_online 8.8596  ncl 8.8123  partial 8.8235  hetero_uniform 8.9837  hetero_greedy 8.8955  (73.6 min)  elapsed 73.6 min

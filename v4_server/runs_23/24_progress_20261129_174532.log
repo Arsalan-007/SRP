@@ -1,0 +1,18 @@
+17:45:32 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD', 'JA', 'HI', 'YE', 'CO'] | seeds=5 | epochs<=400 patience=20 | 3 workers | reuse=True
+17:45:43   hetero.py      exit 0, 12 PASS, 0 FAIL
+17:45:53   stacking.py    exit 0, 9 PASS, 0 FAIL
+17:46:21   pack.py        exit 0, 14 PASS, 0 FAIL
+17:46:26   selection.py   exit 0, 10 PASS, 0 FAIL
+17:46:26 self-tests passed
+17:46:26 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:46:26 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:46:28 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+17:46:28 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+17:46:40 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+17:46:44 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+17:46:44 30 jobs on 3 workers (cuda) ...
+18:24:58   [  1/30] YE seed 0 single/online_greedy 8.7865  single/online_crossfit 8.7822  single/uniform 8.8803  single/best_single 8.9874  single/greedy 8.8070  single/caruana 8.8001  single/layer_l1 8.7988  single/bagged_caruana 8.8083  (38.2 min)  elapsed 38.2 min
+18:27:47   [  2/30] YE seed 1 single/online_greedy 8.8213  single/online_crossfit 8.8156  single/uniform 8.9275  single/best_single 8.9842  single/greedy 8.8365  single/caruana 8.8326  single/layer_l1 8.8314  single/bagged_caruana 8.8367  (41.0 min)  elapsed 41.0 min
+18:27:47   [  3/30] YE seed 2 single/online_greedy 8.8688  single/online_crossfit 8.8648  single/uniform 8.9780  single/best_single 9.0704  single/greedy 8.8869  single/caruana 8.8735  single/layer_l1 8.8754  single/bagged_caruana 8.8694  (41.0 min)  elapsed 41.0 min
+18:55:23   [  4/30] YE seed 3 single/online_greedy 8.8368  single/online_crossfit 8.8368  single/uniform 9.0149  single/best_single 8.9219  single/greedy 8.8408  single/caruana 8.8298  single/layer_l1 8.8359  single/bagged_caruana 8.8376  (30.4 min)  elapsed 68.6 min
+19:00:34   [  5/30] YE seed 4 single/online_greedy 8.8207  single/online_crossfit 8.8197  single/uniform 8.9570  single/best_single 9.0057  single/greedy 8.8276  single/caruana 8.8244  single/layer_l1 8.8280  single/bagged_caruana 8.8323  (32.8 min)  elapsed 73.8 min

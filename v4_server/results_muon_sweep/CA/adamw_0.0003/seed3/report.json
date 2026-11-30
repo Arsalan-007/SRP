@@ -1,0 +1,63 @@
+{
+  "dataset": "CA",
+  "label": "California Housing",
+  "arm": "adamw@0.0003",
+  "seed": 3,
+  "source": "reproduced",
+  "source_ref": "notebook 22 (Muon vs AdamW sweep)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "att": {
+      "embed_dim": 32,
+      "num_heads": 4,
+      "attn_depth": 2,
+      "ff_mult": 4,
+      "dropout": 0.1,
+      "need_weights": false
+    },
+    "emb": {
+      "mode": "periodic",
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "sigma": 0.1
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "optimizer": "adamw",
+    "optimizer_lr": 0.0003
+  },
+  "n_parameters": 24641,
+  "run_stats": {
+    "best_epoch": 390,
+    "epochs_run": 400,
+    "sec_per_epoch": 0.16352824449539186
+  },
+  "metrics": {
+    "val": {
+      "rmse": 0.48985699608202316
+    },
+    "test": {
+      "rmse": 0.48246876522333065
+    }
+  },
+  "champion_metric": "test_rmse",
+  "champion_value": 0.48246876522333065,
+  "higher_is_better": false,
+  "time_seconds": 65.41129779815674,
+  "checkpoint": null
+}

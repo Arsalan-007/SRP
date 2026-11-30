@@ -1,0 +1,38 @@
+19:02:05 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD', 'JA', 'HI', 'YE'] | seeds=5 | epochs<=400 patience=20 | 3 workers | reuse=True
+19:02:18   hetero.py      exit 0, 12 PASS, 0 FAIL
+19:02:29   stacking.py    exit 0, 9 PASS, 0 FAIL
+19:03:04   pack.py        exit 0, 14 PASS, 0 FAIL
+19:03:11   selection.py   exit 0, 10 PASS, 0 FAIL
+19:03:11 self-tests passed
+19:03:11 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+19:03:12 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+19:03:13 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+19:03:14 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+19:03:25 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+19:03:25 25 jobs on 3 workers (cuda) ...
+19:03:30   [  1/25] YE seed 0 single/online_greedy 8.7865  single/online_crossfit 8.7822  single/uniform 8.8803  single/best_single 8.9874  single/greedy 8.8070  single/caruana 8.8001  single/layer_l1 8.7988  single/bagged_caruana 8.8083  (38.2 min [cached])  elapsed 0.1 min
+19:03:30   [  2/25] YE seed 1 single/online_greedy 8.8213  single/online_crossfit 8.8156  single/uniform 8.9275  single/best_single 8.9842  single/greedy 8.8365  single/caruana 8.8326  single/layer_l1 8.8314  single/bagged_caruana 8.8367  (41.0 min [cached])  elapsed 0.1 min
+19:03:30   [  3/25] YE seed 2 single/online_greedy 8.8688  single/online_crossfit 8.8648  single/uniform 8.9780  single/best_single 9.0704  single/greedy 8.8869  single/caruana 8.8735  single/layer_l1 8.8754  single/bagged_caruana 8.8694  (41.0 min [cached])  elapsed 0.1 min
+19:03:30   [  4/25] YE seed 3 single/online_greedy 8.8368  single/online_crossfit 8.8368  single/uniform 9.0149  single/best_single 8.9219  single/greedy 8.8408  single/caruana 8.8298  single/layer_l1 8.8359  single/bagged_caruana 8.8376  (30.4 min [cached])  elapsed 0.1 min
+19:03:30   [  5/25] YE seed 4 single/online_greedy 8.8207  single/online_crossfit 8.8197  single/uniform 8.9570  single/best_single 9.0057  single/greedy 8.8276  single/caruana 8.8244  single/layer_l1 8.8280  single/bagged_caruana 8.8323  (32.8 min [cached])  elapsed 0.1 min
+19:19:07   [  6/25] JA seed 0 single/online_greedy 0.7238  single/online_crossfit 0.7246  single/uniform 0.7152  single/best_single 0.7156  single/greedy 0.7239  single/caruana 0.7238  single/layer_l1 0.7248  single/bagged_caruana 0.7235  (15.6 min)  elapsed 15.7 min
+19:19:07   [  7/25] JA seed 1 single/online_greedy 0.7216  single/online_crossfit 0.7215  single/uniform 0.7078  single/best_single 0.7079  single/greedy 0.7197  single/caruana 0.7192  single/layer_l1 0.7197  single/bagged_caruana 0.7189  (12.4 min)  elapsed 15.7 min
+19:19:07   [  8/25] JA seed 2 single/online_greedy 0.7244  single/online_crossfit 0.7244  single/uniform 0.7050  single/best_single 0.7164  single/greedy 0.7236  single/caruana 0.7238  single/layer_l1 0.7245  single/bagged_caruana 0.7247  (9.0 min)  elapsed 15.7 min
+19:23:38   [  9/25] JA seed 3 single/online_greedy 0.7220  single/online_crossfit 0.7222  single/uniform 0.7043  single/best_single 0.7129  single/greedy 0.7212  single/caruana 0.7219  single/layer_l1 0.7214  single/bagged_caruana 0.7200  (11.0 min)  elapsed 20.2 min
+19:26:02   [ 10/25] JA seed 4 single/online_greedy 0.7204  single/online_crossfit 0.7199  single/uniform 0.7008  single/best_single 0.7108  single/greedy 0.7202  single/caruana 0.7210  single/layer_l1 0.7207  single/bagged_caruana 0.7198  (10.0 min)  elapsed 22.6 min
+19:27:26   [ 11/25] HI seed 0 single/online_greedy 0.7191  single/online_crossfit 0.7184  single/uniform 0.7150  single/best_single 0.7145  single/greedy 0.7177  single/caruana 0.7198  single/layer_l1 0.7206  single/bagged_caruana 0.7186  (8.2 min)  elapsed 24.0 min
+19:34:21   [ 12/25] HI seed 1 single/online_greedy 0.7190  single/online_crossfit 0.7187  single/uniform 0.7159  single/best_single 0.7063  single/greedy 0.7167  single/caruana 0.7177  single/layer_l1 0.7203  single/bagged_caruana 0.7188  (10.7 min)  elapsed 30.9 min
+19:35:26   [ 13/25] HI seed 2 single/online_greedy 0.7150  single/online_crossfit 0.7137  single/uniform 0.7060  single/best_single 0.6973  single/greedy 0.7101  single/caruana 0.7149  single/layer_l1 0.7186  single/bagged_caruana 0.7155  (9.4 min)  elapsed 32.0 min
+19:37:50   [ 14/25] HI seed 3 single/online_greedy 0.7246  single/online_crossfit 0.7244  single/uniform 0.7142  single/best_single 0.7176  single/greedy 0.7246  single/caruana 0.7252  single/layer_l1 0.7253  single/bagged_caruana 0.7243  (10.4 min)  elapsed 34.4 min
+19:44:05   [ 15/25] HI seed 4 single/online_greedy 0.7217  single/online_crossfit 0.7209  single/uniform 0.7107  single/best_single 0.7129  single/greedy 0.7172  single/caruana 0.7201  single/layer_l1 0.7211  single/bagged_caruana 0.7199  (9.7 min)  elapsed 40.7 min
+19:44:05   [ 16/25] CA seed 0 single/online_greedy 0.4471  single/online_crossfit 0.4410  single/uniform 0.5126  single/best_single 0.4928  single/greedy 0.4438  single/caruana 0.4436  single/layer_l1 0.4492  single/bagged_caruana 0.4489  (5.2 min)  elapsed 40.7 min
+19:44:05   [ 17/25] CA seed 1 single/online_greedy 0.4770  single/online_crossfit 0.4768  single/uniform 0.5297  single/best_single 0.5068  single/greedy 0.4808  single/caruana 0.4772  single/layer_l1 0.4779  single/bagged_caruana 0.4846  (5.2 min)  elapsed 40.7 min
+19:45:22   [ 18/25] CA seed 2 single/online_greedy 0.4766  single/online_crossfit 0.4830  single/uniform 0.5133  single/best_single 0.5357  single/greedy 0.4789  single/caruana 0.4801  single/layer_l1 0.4820  single/bagged_caruana 0.4855  (4.7 min)  elapsed 41.9 min
+19:47:43   [ 19/25] CA seed 3 single/online_greedy 0.4737  single/online_crossfit 0.4760  single/uniform 0.5160  single/best_single 0.5355  single/greedy 0.4769  single/caruana 0.4745  single/layer_l1 0.4750  single/bagged_caruana 0.4785  (4.7 min)  elapsed 44.3 min
+19:49:50   [ 20/25] CA seed 4 single/online_greedy 0.4645  single/online_crossfit 0.4640  single/uniform 0.5166  single/best_single 0.4853  single/greedy 0.4694  single/caruana 0.4649  single/layer_l1 0.4674  single/bagged_caruana 0.4667  (5.8 min)  elapsed 46.4 min
+19:49:50   [ 21/25] AD seed 0 single/online_greedy 0.8657  single/online_crossfit 0.8655  single/uniform 0.8644  single/best_single 0.8616  single/greedy 0.8654  single/caruana 0.8657  single/layer_l1 0.8659  single/bagged_caruana 0.8659  (3.7 min)  elapsed 46.4 min
+19:51:51   [ 22/25] AD seed 1 single/online_greedy 0.8656  single/online_crossfit 0.8662  single/uniform 0.8640  single/best_single 0.8657  single/greedy 0.8657  single/caruana 0.8661  single/layer_l1 0.8660  single/bagged_caruana 0.8668  (4.1 min)  elapsed 48.4 min
+19:53:39   [ 23/25] AD seed 2 single/online_greedy 0.8700  single/online_crossfit 0.8703  single/uniform 0.8692  single/best_single 0.8659  single/greedy 0.8696  single/caruana 0.8698  single/layer_l1 0.8695  single/bagged_caruana 0.8708  (4.6 min)  elapsed 50.2 min
+19:53:39   [ 24/25] AD seed 3 single/online_greedy 0.8663  single/online_crossfit 0.8664  single/uniform 0.8628  single/best_single 0.8649  single/greedy 0.8649  single/caruana 0.8667  single/layer_l1 0.8662  single/bagged_caruana 0.8675  (3.7 min)  elapsed 50.2 min
+19:54:50   [ 25/25] AD seed 4 single/online_greedy 0.8698  single/online_crossfit 0.8691  single/uniform 0.8655  single/best_single 0.8678  single/greedy 0.8691  single/caruana 0.8698  single/layer_l1 0.8680  single/bagged_caruana 0.8699  (3.0 min)  elapsed 51.4 min
+19:54:50 all jobs done in 51.4 min

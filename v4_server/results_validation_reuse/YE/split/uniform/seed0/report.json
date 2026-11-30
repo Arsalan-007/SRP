@@ -1,0 +1,57 @@
+{
+  "dataset": "YE",
+  "label": "YearPredictionMSD",
+  "arm": "split/uniform",
+  "seed": 0,
+  "source": "reproduced",
+  "source_ref": "notebook 24 (validation reuse)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "emb": {
+      "mode": "periodic",
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "sigma": 0.1
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "het": {
+      "expert_patience": 10,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "activation": "gelu"
+    },
+    "es_frac": 0.5,
+    "folds": 5,
+    "delta": 0.05
+  },
+  "n_parameters": null,
+  "metrics": {
+    "test": {
+      "rmse": 8.888853073120117
+    }
+  },
+  "champion_metric": "test_rmse",
+  "champion_value": 8.888853073120117,
+  "higher_is_better": false,
+  "time_seconds": null,
+  "checkpoint": null
+}

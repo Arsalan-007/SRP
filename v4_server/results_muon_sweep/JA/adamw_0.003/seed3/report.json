@@ -1,0 +1,63 @@
+{
+  "dataset": "JA",
+  "label": "Jannis",
+  "arm": "adamw@0.003",
+  "seed": 3,
+  "source": "reproduced",
+  "source_ref": "notebook 22 (Muon vs AdamW sweep)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "att": {
+      "embed_dim": 32,
+      "num_heads": 4,
+      "attn_depth": 2,
+      "ff_mult": 4,
+      "dropout": 0.1,
+      "need_weights": false
+    },
+    "emb": {
+      "mode": "periodic",
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "sigma": 0.1
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "optimizer": "adamw",
+    "optimizer_lr": 0.003
+  },
+  "n_parameters": 103156,
+  "run_stats": {
+    "best_epoch": 8,
+    "epochs_run": 28,
+    "sec_per_epoch": 0.6467318534851074
+  },
+  "metrics": {
+    "val": {
+      "acc": 0.72615315718764
+    },
+    "test": {
+      "acc": 0.7212037976951096
+    }
+  },
+  "champion_metric": "test_acc",
+  "champion_value": 0.7212037976951096,
+  "higher_is_better": true,
+  "time_seconds": 18.108491897583008,
+  "checkpoint": null
+}

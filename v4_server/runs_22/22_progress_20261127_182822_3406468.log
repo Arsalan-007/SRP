@@ -1,0 +1,17 @@
+18:28:22 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD', 'HI', 'JA'] | seeds=5 | epochs<=400 patience=20 | 3 workers | log /media/homes/latif/SRP/v4/runs/22_progress_20261127_182822_3406468.log
+18:28:22 AdamW lrs [0.0001, 0.0003, 0.001, 0.003] | Muon lrs [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05] -> 10 arms, 200 runs total | reuse existing results: True
+18:28:27   muon.py      exit 0, 12 PASS, 0 FAIL
+18:28:31   model.py     exit 0, 29 PASS, 0 FAIL
+18:28:31 self-tests passed
+18:28:31 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+18:28:31 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+18:28:32 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+18:28:33 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+18:28:34 Muon reaches 84-87% of parameters
+18:28:34 200 runs: 200 reused from disk, 0 to train on 3 workers (cuda) ...
+18:28:34 0 run(s) trained in 0.0 min; 200 reused -> 200 rows
+18:28:34 WARNING: 9 run(s) may be undertrained (best epoch near the 400-epoch cap).
+18:28:34          A learning rate that is too LOW shows up here first -- check whether the flagged
+18:28:34          runs cluster at one end of a sweep before reading anything into that arm.
+18:28:34 NOTE: Muon's chosen lr is at the edge of the grid on ['CA', 'HI', 'JA'] -- the optimum may lie outside [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05], so widen the grid before concluding anything about Muon's ceiling.
+18:28:34 pooled over 20 seed-pairs: mean +0.732%, median +0.301%, Wilcoxon p = 0.00233

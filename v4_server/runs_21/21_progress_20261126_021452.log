@@ -1,0 +1,8 @@
+02:14:52 device: cuda (NVIDIA RTX A4000) | keys=['JA', 'HI'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:14:52 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:14:52 10 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:14:52 10 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:14:52 device: cuda (NVIDIA RTX A4000) | keys=['YE'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:14:52 device: cuda (NVIDIA RTX A4000) | keys=['CO'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:14:52 5 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:14:52 5 expert trainings (skipped where saved outputs exist: REUSE=True)

@@ -1,0 +1,14 @@
+02:54:08 device: cuda (NVIDIA RTX A4000) | keys=['CO'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:54:08 5 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:54:18   hetero.py    exit 0, 12 PASS, 0 FAIL
+02:54:28   stacking.py  exit 0, 9 PASS, 0 FAIL
+02:54:28 self-tests passed
+02:54:34 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+02:54:34 5 jobs on 3 workers (cuda) ...
+04:18:23   [  1/5] hetero CO seed 0  greedy 0.8679[2]  caruana 0.8700[3]  layer_l1 0.8765[6]  layer_adaptive 0.8766[5]  layer_perf 0.8764[6]  (train 55.8 min, fit 28.0 min)  elapsed 83.8 min
+04:42:14   [  2/5] hetero CO seed 1  greedy 0.8717[3]  caruana 0.8718[3]  layer_l1 0.8770[7]  layer_adaptive 0.8763[5]  layer_perf 0.8769[6]  (train 79.6 min, fit 28.0 min)  elapsed 107.7 min
+04:42:14   [  3/5] hetero CO seed 2  greedy 0.8713[3]  caruana 0.8705[4]  layer_l1 0.8763[6]  layer_adaptive 0.8758[4]  layer_perf 0.8759[4]  (train 65.0 min, fit 27.1 min)  elapsed 107.7 min
+05:50:43   [  4/5] hetero CO seed 3  greedy 0.8729[4]  caruana 0.8728[5]  layer_l1 0.8768[7]  layer_adaptive 0.8763[6]  layer_perf 0.8766[6]  (train 61.6 min, fit 30.7 min)  elapsed 176.2 min
+06:03:57   [  5/5] hetero CO seed 4  greedy 0.8697[4]  caruana 0.8694[4]  layer_l1 0.8732[7]  layer_adaptive 0.8731[6]  layer_perf 0.8732[7]  (train 65.9 min, fit 31.3 min)  elapsed 189.4 min
+06:03:57 all jobs done in 189.4 min
+06:03:58 max |relative difference| to notebook 20: 0.000%  (small = same experts; GPU kernels are not bit-deterministic)

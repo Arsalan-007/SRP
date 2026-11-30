@@ -1,0 +1,20 @@
+02:54:13 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:54:13 10 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:54:21   hetero.py    exit 0, 12 PASS, 0 FAIL
+02:54:32   stacking.py  exit 0, 9 PASS, 0 FAIL
+02:54:32 self-tests passed
+02:54:32 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+02:54:33 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+02:54:33 10 jobs on 3 workers (cuda) ...
+02:56:38   [  1/10] hetero CA seed 0  greedy 0.4491[4]  caruana 0.4476[5]  layer_l1 0.4543[4]  layer_adaptive 0.4574[2]  layer_perf 0.4583[3]  (train 2.0 min, fit 0.1 min)  elapsed 2.1 min
+02:57:21   [  2/10] hetero CA seed 1  greedy 0.4808[5]  caruana 0.4772[9]  layer_l1 0.4779[8]  layer_adaptive 0.4830[3]  layer_perf 0.4792[5]  (train 2.7 min, fit 0.0 min)  elapsed 2.8 min
+02:57:21   [  3/10] hetero CA seed 2  greedy 0.4789[5]  caruana 0.4801[7]  layer_l1 0.4820[7]  layer_adaptive 0.4873[4]  layer_perf 0.4781[7]  (train 2.5 min, fit 0.0 min)  elapsed 2.8 min
+02:58:57   [  4/10] hetero CA seed 3  greedy 0.4769[3]  caruana 0.4745[6]  layer_l1 0.4750[6]  layer_adaptive 0.4756[4]  layer_perf 0.4739[5]  (train 2.2 min, fit 0.1 min)  elapsed 4.4 min
+02:59:35   [  5/10] hetero CA seed 4  greedy 0.4694[5]  caruana 0.4649[6]  layer_l1 0.4674[6]  layer_adaptive 0.4695[2]  layer_perf 0.4696[4]  (train 2.3 min, fit 0.1 min)  elapsed 5.0 min
+02:59:35   [  6/10] hetero AD seed 0  greedy 0.8654[4]  caruana 0.8657[4]  layer_l1 0.8659[6]  layer_adaptive 0.8656[4]  layer_perf 0.8656[6]  (train 1.8 min, fit 0.1 min)  elapsed 5.0 min
+03:00:54   [  7/10] hetero AD seed 1  greedy 0.8657[1]  caruana 0.8661[6]  layer_l1 0.8660[3]  layer_adaptive 0.8649[1]  layer_perf 0.8655[2]  (train 1.9 min, fit 0.1 min)  elapsed 6.4 min
+03:01:25   [  8/10] hetero AD seed 2  greedy 0.8696[4]  caruana 0.8698[5]  layer_l1 0.8695[8]  layer_adaptive 0.8695[5]  layer_perf 0.8701[5]  (train 2.1 min, fit 0.1 min)  elapsed 6.9 min
+03:01:25   [  9/10] hetero AD seed 3  greedy 0.8649[1]  caruana 0.8667[5]  layer_l1 0.8662[6]  layer_adaptive 0.8632[1]  layer_perf 0.8652[5]  (train 1.6 min, fit 0.1 min)  elapsed 6.9 min
+03:02:30   [ 10/10] hetero AD seed 4  greedy 0.8691[2]  caruana 0.8698[4]  layer_l1 0.8680[2]  layer_adaptive 0.8670[1]  layer_perf 0.8677[2]  (train 1.5 min, fit 0.1 min)  elapsed 8.0 min
+03:02:30 all jobs done in 8.0 min
+03:02:31 max |relative difference| to notebook 20: 0.000%  (small = same experts; GPU kernels are not bit-deterministic)

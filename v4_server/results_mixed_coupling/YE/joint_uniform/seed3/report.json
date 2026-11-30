@@ -1,0 +1,58 @@
+{
+  "dataset": "YE",
+  "label": "YearPredictionMSD",
+  "arm": "joint_uniform",
+  "seed": 3,
+  "source": "reproduced",
+  "source_ref": "notebook 22 (mixed-coupling portfolio)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "emb": {
+      "mode": "periodic",
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "sigma": 0.1
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "het": {
+      "expert_patience": 10,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "d_embedding": 8,
+      "n_frequencies": 16,
+      "activation": "gelu"
+    },
+    "es_frac": 0.5,
+    "beta": 0.5,
+    "ncl_lambda": 1.0,
+    "n_meanpool": 3
+  },
+  "n_parameters": null,
+  "metrics": {
+    "test": {
+      "rmse": 8.698464393615723
+    }
+  },
+  "champion_metric": "test_rmse",
+  "champion_value": 8.698464393615723,
+  "higher_is_better": false,
+  "time_seconds": null,
+  "checkpoint": null
+}

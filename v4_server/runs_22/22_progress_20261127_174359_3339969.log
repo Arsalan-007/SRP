@@ -1,0 +1,27 @@
+17:43:59 device: cuda (NVIDIA RTX A4000) | keys=['HI'] | seeds=5 | epochs<=400 patience=20 | 3 workers | log /media/homes/latif/SRP/v4/runs/22_progress_20261127_174359_3339969.log
+17:43:59 AdamW lrs [0.0001, 0.0003, 0.001, 0.003] | Muon lrs [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05] -> 10 arms, 50 runs total | reuse existing results: True
+17:44:05   muon.py      exit 0, 12 PASS, 0 FAIL
+17:44:08   model.py     exit 0, 29 PASS, 0 FAIL
+17:44:08 self-tests passed
+17:44:09 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+17:44:10 Muon reaches 85-85% of parameters
+17:44:10 50 runs: 35 reused from disk, 15 to train on 3 workers (cuda) ...
+17:46:10   [ 36/50] HI adamw@0.0001   seed 0  val 0.7297  test 0.7235  best epoch 131/151  (1.9 min)  elapsed 2.0 min
+17:46:10   [ 37/50] HI adamw@0.0001   seed 1  val 0.7298  test 0.7222  best epoch 130/150  (1.9 min)  elapsed 2.0 min
+17:46:26   [ 38/50] HI adamw@0.0001   seed 2  val 0.7334  test 0.7251  best epoch 152/172  (2.2 min)  elapsed 2.3 min
+17:48:24   [ 39/50] HI adamw@0.0001   seed 3  val 0.7288  test 0.7260  best epoch 174/194  (2.3 min)  elapsed 4.2 min
+17:48:24   [ 40/50] HI adamw@0.0001   seed 4  val 0.7303  test 0.7230  best epoch 125/145  (1.7 min)  elapsed 4.2 min
+17:48:54   [ 41/50] HI muon@0.0005    seed 0  val 0.7316  test 0.7238  best epoch  21/ 41  (2.5 min)  elapsed 4.7 min
+17:50:08   [ 42/50] HI muon@0.0005    seed 1  val 0.7327  test 0.7252  best epoch  23/ 43  (2.2 min)  elapsed 6.0 min
+17:50:53   [ 43/50] HI muon@0.0005    seed 2  val 0.7325  test 0.7274  best epoch  24/ 44  (2.5 min)  elapsed 6.7 min
+17:51:32   [ 44/50] HI muon@0.0005    seed 3  val 0.7320  test 0.7273  best epoch  22/ 42  (2.6 min)  elapsed 7.4 min
+17:52:17   [ 45/50] HI muon@0.0005    seed 4  val 0.7313  test 0.7263  best epoch  18/ 38  (2.1 min)  elapsed 8.1 min
+17:52:50   [ 46/50] HI muon@0.001     seed 0  val 0.7292  test 0.7216  best epoch  13/ 33  (2.0 min)  elapsed 8.7 min
+17:53:41   [ 47/50] HI muon@0.001     seed 1  val 0.7303  test 0.7271  best epoch  15/ 35  (2.2 min)  elapsed 9.5 min
+17:54:28   [ 48/50] HI muon@0.001     seed 2  val 0.7321  test 0.7265  best epoch  16/ 36  (2.2 min)  elapsed 10.3 min
+17:54:43   [ 49/50] HI muon@0.001     seed 3  val 0.7307  test 0.7232  best epoch  12/ 32  (1.9 min)  elapsed 10.6 min
+17:55:57   [ 50/50] HI muon@0.001     seed 4  val 0.7307  test 0.7247  best epoch  14/ 34  (2.3 min)  elapsed 11.8 min
+17:55:57 15 run(s) trained in 11.8 min; 35 reused -> 50 rows
+17:55:57 convergence check passed: every run early-stopped before the 400-epoch cap
+17:55:57 NOTE: Muon's chosen lr is at the edge of the grid on ['HI'] -- the optimum may lie outside [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05], so widen the grid before concluding anything about Muon's ceiling.
+17:55:57 pooled over 5 seed-pairs: mean +0.282%, median +0.316%, Wilcoxon p = nan

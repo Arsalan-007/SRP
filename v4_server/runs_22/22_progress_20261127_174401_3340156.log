@@ -1,0 +1,33 @@
+17:44:01 device: cuda (NVIDIA RTX A4000) | keys=['CA'] | seeds=5 | epochs<=400 patience=20 | 3 workers | log /media/homes/latif/SRP/v4/runs/22_progress_20261127_174401_3340156.log
+17:44:01 AdamW lrs [0.0001, 0.0003, 0.001, 0.003] | Muon lrs [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05] -> 10 arms, 50 runs total | reuse existing results: True
+17:44:06   muon.py      exit 0, 12 PASS, 0 FAIL
+17:44:09   model.py     exit 0, 29 PASS, 0 FAIL
+17:44:09 self-tests passed
+17:44:09 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:44:09 Muon reaches 87-87% of parameters
+17:44:09 50 runs: 31 reused from disk, 19 to train on 3 workers (cuda) ...
+17:45:18   [ 32/50] CA adamw@0.0001   seed 0  val 0.5163  test 0.4969  best epoch 394/400  (1.1 min)  elapsed 1.1 min
+17:45:21   [ 33/50] CA adamw@0.0001   seed 1  val 0.5083  test 0.4917  best epoch 398/400  (1.1 min)  elapsed 1.2 min
+17:45:21   [ 34/50] CA adamw@0.0001   seed 2  val 0.5071  test 0.4896  best epoch 399/400  (1.1 min)  elapsed 1.2 min
+17:46:20   [ 35/50] CA adamw@0.0001   seed 3  val 0.5204  test 0.5087  best epoch 395/400  (1.0 min)  elapsed 2.2 min
+17:46:23   [ 36/50] CA adamw@0.0001   seed 4  val 0.5198  test 0.5049  best epoch 400/400  (1.0 min)  elapsed 2.2 min
+17:46:23   [ 37/50] CA adamw@0.001    seed 0  val 0.4955  test 0.4811  best epoch 151/171  (0.5 min)  elapsed 2.2 min
+17:46:23   [ 38/50] CA adamw@0.001    seed 1  val 0.4806  test 0.4704  best epoch 170/190  (0.5 min)  elapsed 2.2 min
+17:48:01   [ 39/50] CA muon@0.0005    seed 0  val 0.4825  test 0.4671  best epoch 139/159  (1.7 min)  elapsed 3.9 min
+17:48:21   [ 40/50] CA muon@0.0005    seed 1  val 0.4896  test 0.4752  best epoch 147/167  (2.0 min)  elapsed 4.2 min
+17:48:34   [ 41/50] CA muon@0.0005    seed 2  val 0.4758  test 0.4626  best epoch 166/186  (2.2 min)  elapsed 4.4 min
+17:49:57   [ 42/50] CA muon@0.0005    seed 3  val 0.4803  test 0.4678  best epoch 155/175  (1.9 min)  elapsed 5.8 min
+17:51:09   [ 43/50] CA muon@0.0005    seed 4  val 0.4813  test 0.4726  best epoch 194/214  (2.8 min)  elapsed 7.0 min
+17:51:09   [ 44/50] CA muon@0.001     seed 0  val 0.4790  test 0.4619  best epoch 112/132  (1.5 min)  elapsed 7.0 min
+17:51:26   [ 45/50] CA muon@0.001     seed 1  val 0.4822  test 0.4691  best epoch 120/140  (1.5 min)  elapsed 7.3 min
+17:51:26   [ 46/50] CA muon@0.001     seed 2  val 0.4823  test 0.4700  best epoch  71/ 91  (1.0 min)  elapsed 7.3 min
+17:52:35   [ 47/50] CA muon@0.001     seed 3  val 0.4767  test 0.4665  best epoch 108/128  (1.5 min)  elapsed 8.4 min
+17:52:35   [ 48/50] CA muon@0.001     seed 4  val 0.4923  test 0.4742  best epoch  94/114  (1.4 min)  elapsed 8.4 min
+17:52:35   [ 49/50] CA muon@0.02      seed 0  val 0.4925  test 0.4835  best epoch  26/ 46  (0.6 min)  elapsed 8.4 min
+17:52:38   [ 50/50] CA muon@0.02      seed 1  val 0.4875  test 0.4780  best epoch  32/ 52  (0.6 min)  elapsed 8.5 min
+17:52:38 19 run(s) trained in 8.5 min; 31 reused -> 50 rows
+17:52:38 WARNING: 9 run(s) may be undertrained (best epoch near the 400-epoch cap).
+17:52:38          A learning rate that is too LOW shows up here first -- check whether the flagged
+17:52:38          runs cluster at one end of a sweep before reading anything into that arm.
+17:52:38 NOTE: Muon's chosen lr is at the edge of the grid on ['CA'] -- the optimum may lie outside [0.0005, 0.001, 0.002, 0.005, 0.02, 0.05], so widen the grid before concluding anything about Muon's ceiling.
+17:52:38 pooled over 5 seed-pairs: mean +2.160%, median +1.993%, Wilcoxon p = nan

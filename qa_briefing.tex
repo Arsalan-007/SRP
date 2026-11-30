@@ -1,0 +1,1477 @@
+% =====================================================================
+% Q&A BRIEFING for the final presentation
+%   pdflatex qa_briefing.tex   (twice, for the ToC)
+% Every number in this document is traced to a file and line, or to an
+% executed notebook cell in v4_server/.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{colortbl}
+
+\definecolor{NavyBlue}{RGB}{12,45,89}
+\definecolor{AccentBlue}{RGB}{0,110,170}
+\definecolor{WarnRed}{RGB}{168,32,32}
+\definecolor{BoxGrey}{RGB}{242,244,247}
+\definecolor{GoodGreen}{RGB}{22,110,60}
+
+\titleformat{\section}{\Large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{AccentBlue}}{\thesubsection}{0.6em}{}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{NavyBlue}MLP Trees --- Q\&A Briefing}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% a shaded "source" box
+\newcommand{\source}[1]{{\small\textcolor{AccentBlue}{\textbf{Source:}} \texttt{#1}}}
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{242,244,247}
+\newenvironment{keybox}{\begin{snugshade}}{\end{snugshade}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+\begin{center}
+{\LARGE\bfseries\color{NavyBlue} MLP Trees --- Final Presentation}\\[0.4em]
+{\Large\color{NavyBlue} Q\&A Briefing: Where Every Number Comes From}\\[1.2em]
+{\large University of Hildesheim --- Software / Research Project}\\[0.4em]
+{\normalsize Prepared \today}
+\end{center}
+
+\vspace{0.8em}
+\begin{keybox}
+\textbf{How to use this document.} Each section answers one of the eleven question
+groups. Every figure quoted on a slide is traced either to a line in a source file
+(for example \texttt{model.py:349}) or to a numbered output cell of an executed
+notebook under \texttt{v4\_server/}. Section~\ref{sec:fixes} lists three slide claims
+that are \emph{not} supported as written and should be corrected before the talk ---
+read that first.
+\end{keybox}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Four slide claims that needed correcting}\label{sec:fixes}
+% =====================================================================
+
+These came out of tracing the numbers. All three are defensible with a small wording
+change; as written, each would be hard to defend if challenged.
+
+\subsection*{1. Slide 6: $\rho=-0.58$, $p=0.007$ is California Housing only}
+
+The slide reads as though the correlation is a single overall result. It is one of
+two per-dataset results:
+
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+\textbf{Dataset} & \textbf{pairs} & \textbf{Spearman $\rho$} & \textbf{$p$} \\
+\midrule
+California Housing & 20 & $-0.582$ & $0.0071$ \\
+Higgs Small        & 20 & $-0.520$ & $0.0189$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/19\_feature\_frac\_sweep.ipynb, cell 17 (TREND table)}
+
+Both are negative and both are significant, so the claim survives --- but say
+``on both datasets we swept ($\rho = -0.58$ and $-0.52$, $p = 0.007$ and $0.019$)''
+rather than quoting one pair of numbers unlabelled. Note also that only
+California Housing and Higgs Small were swept, not all eight benchmarks.
+
+\subsection*{2. Slide 8 mixes two different comparisons in one sentence}
+
+\begin{quote}
+``\textbf{2 wins, 2 losses, 2 ties} against plain mean-pooling (pooled $p=0.58$).
+Excluding Covertype, diverse experts are indistinguishable from identical ones.''
+\end{quote}
+
+The first sentence is \texttt{hetero\_select} vs \texttt{meanpool}. The second
+sentence describes \texttt{hetero\_select} vs \texttt{homo\_select} --- a different
+test, with different numbers, which pooled is \textbf{significant in diversity's
+favour} ($+1.02\%$, Wilcoxon $p=0.0145$). Putting them in one breath implies the
+$p=0.58$ applies to the diversity question. It does not.
+
+\begin{center}
+\begin{tabular}{llcccl}
+\toprule
+\textbf{Comparison} & \textbf{Pooled} & \textbf{Wilcoxon $p$} & \textbf{W} & \textbf{L} & \textbf{T} \\
+\midrule
+\texttt{hetero\_select} vs \texttt{meanpool}    & $-0.86\%$ & $0.5838$ & 2 & 2 & 2 \\
+\texttt{hetero\_select} vs \texttt{homo\_select} (= diversity) & $+1.02\%$ & $0.0145$ & 3 & 1 & 2 \\
+\texttt{homo\_select} vs \texttt{meanpool} (= selection only)  & $-1.81\%$ & $0.5978$ & 2 & 1 & 3 \\
+\texttt{hetero\_select} vs \texttt{hetero\_mean} (= selection) & $+3.05\%$ & $<0.0001$ & 6 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/20\_hetero\_select.ipynb, cell 16 (four tables) and the verdict cell}
+
+\textbf{Suggested fix:} keep the first sentence as is, and replace the second with
+``Diversity on its own helps ($+1.02\%$, $p=0.014$), but the effect is carried by
+Covertype.'' That is both true and stronger.
+
+\subsection*{3. Slide 9: ``Experts kept 6.8/16'' counts checkpoints, not experts}
+
+\texttt{ens\_size} counts selected \emph{candidate checkpoints}. Because the
+candidate pool contains several epoch snapshots of the same expert, the number of
+\emph{distinct} experts is considerably lower:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Dataset} & \textbf{Slots (mean)} & \textbf{Distinct (mean)} & \textbf{Distinct (range)} \\
+\midrule
+California Housing & 6.6 & 4.8 & $4$--$5$ \\
+Adult              & 5.0 & 3.0 & $1$--$5$ \\
+Jannis             & 6.8 & 3.6 & $3$--$5$ \\
+Higgs Small        & 5.8 & 4.0 & $3$--$5$ \\
+YearPredictionMSD  & 7.2 & 5.4 & $3$--$7$ \\
+Covertype          & 6.0 & 3.6 & $3$--$5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Applied fix:} the slide now shows the \textbf{range of distinct experts} as
+whole numbers, because averaging a discrete count produces a value no run ever
+produced and invites the question ``how do you keep 0.8 of an expert?''. The other
+columns in that table (RMSE, accuracy, percentage gain) are continuous quantities, so
+averaging those remains correct. Over all 30 runs the mean distinct count is
+$4.07/16$, i.e.\ \textbf{75\% of experts discarded} --- the slide's ``two thirds'' was
+understated and now reads ``three quarters''.
+
+\source{v4\_server/20\_hetero\_select.ipynb, cell 20 (\texttt{ens\_size}, \texttt{n\_distinct})}
+
+\textbf{Why the numbers are fractional at all:} they are means over 5 seeds. Each
+individual run keeps a whole number. California Housing's selected member lists, one
+row per seed, are literally:
+
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+\textbf{Seed} & \textbf{Selected members} & \textbf{Slots} & \textbf{Distinct} \\
+\midrule
+0 & \texttt{[7, 3, 1, 13, 1, 3]}       & 6 & 4 \\
+1 & \texttt{[9, 0, 3, 9, 1, 10]}       & 6 & 5 \\
+2 & \texttt{[3, 13, 14, 15, 0, 3]}     & 6 & 5 \\
+3 & \texttt{[6, 4, 9, 4, 8, 13, 9, 6]} & 8 & 5 \\
+4 & \texttt{[15, 6, 1, 8, 6, 15, 10]}  & 7 & 5 \\
+\midrule
+  & \textbf{mean} & $\mathbf{6.6}$ & $\mathbf{4.8}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/runs\_hetero/20\_results\_20261123\_130742.csv, column \texttt{member\_experts}}
+
+Note seed 0: expert 1 appears twice and expert 3 appears twice --- six slots, four
+experts. See Section~\ref{sec:experts}, where this turns out to strengthen the story.
+
+\subsection*{4. Slide 10: greedy selection is not ``all-or-nothing''}
+
+The slide motivated the trainable sparse layer with:
+
+\begin{quote}
+``Greedy selection is all-or-nothing: an expert is in or out.''
+\end{quote}
+
+The table above shows that is not the case. An expert selected twice out of six slots
+carries weight $2/6$, not $1/6$. \textbf{Greedy selection is already a weighting
+scheme} --- its weights are simply restricted to multiples of $1/n$.
+
+\textbf{Applied fix:} ``Greedy selection already weights the experts, but only
+coarsely: a member's weight is $1/n$ times how often it was picked. We replaced that
+coarse grid with a trainable sparse layer\ldots'' This is both accurate and a better
+setup for the result, because it explains why the layer gained only $+0.21\%$: it was
+refining weights that greedy had already got approximately right, not replacing a
+binary scheme with a continuous one.
+
+\newpage
+% =====================================================================
+\section{Gumbel-Softmax: what it is and why it lost}\label{sec:gumbel}
+% =====================================================================
+
+\subsection{What it is, and how it differs from standard softmax}
+
+Each expert $i$ emits a scalar confidence logit $z_i$. The four arms differ only in
+how $z$ becomes a weight vector $w$ with $\sum_i w_i = 1$:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Arm} & \textbf{Rule} \\
+\midrule
+\texttt{conf\_static}  & $w = \mathrm{softmax}(\theta)$, $\theta\in\mathbb{R}^K$ a free parameter (no input) \\
+\texttt{conf\_dynamic} & $w = \mathrm{softmax}(z)$ \\
+\texttt{conf\_sigmoid} & $w_i = \sigma(z_i) / \sum_j \sigma(z_j)$ \\
+\texttt{conf\_gumbel}  & $w = \mathrm{softmax}\big((z + g)/\tau\big)$, \; $g_i \sim \mathrm{Gumbel}(0,1)$ i.i.d. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Gumbel-softmax (Jang et al., 2017; Maddison et al., 2017) is the
+\emph{reparameterisation trick for categorical variables}. Its defining property:
+adding i.i.d.\ Gumbel noise to logits and taking the $\arg\max$ draws an exact
+sample from $\mathrm{Categorical}(\mathrm{softmax}(z))$. Replacing $\arg\max$ with a
+softmax at temperature $\tau$ makes that sample differentiable. So:
+
+\begin{itemize}
+  \item \textbf{Standard softmax} returns the \emph{distribution} --- a deterministic,
+        smooth function of $z$.
+  \item \textbf{Gumbel-softmax} returns a differentiable \emph{sample from} that
+        distribution --- stochastic, and as $\tau \to 0$, nearly one-hot.
+\end{itemize}
+
+\subsection{Why add the noise?}
+
+The intent is \emph{exploration}. A plain softmax over the experts is a
+winner-take-most rule that commits early: whichever expert is marginally best at
+epoch 5 receives more weight, trains more, and the gap widens. Gumbel noise makes
+the router occasionally route to a currently-worse expert, so every expert keeps
+receiving gradient. This is the standard mixture-of-experts router trick, and it is
+why the slide labels it ``noise encourages exploration''.
+
+\subsection{The role of $\tau$}
+
+$\tau$ controls how sharp the sampled weights are.
+
+\begin{itemize}
+  \item $\tau \to 0$: $w$ approaches a one-hot vector --- a hard choice of a single
+        expert. Low variance in \emph{which} expert, but the gradient estimator
+        becomes extremely high-variance.
+  \item $\tau \to \infty$: $w$ approaches uniform $1/K$ --- identical to plain averaging.
+  \item $\tau = 1$: the value we used, and the PyTorch default.
+\end{itemize}
+
+\begin{keybox}
+\textbf{$\tau$ was never swept.} \texttt{conf\_tau: float = 1.0}
+(\texttt{v4/model.py:212}), overridable by \texttt{SRP\_CONF\_TAU}, which was left
+at its default for every run. This is the single most likely explanation for the
+\emph{extra harm} Gumbel did relative to softmax, and it is the honest answer to
+``did you tune it?'' --- no.
+\end{keybox}
+
+\subsection{How it is implemented}
+
+\textbf{Where the weights come from} (\texttt{v4/model.py:324--326}): a single
+linear layer maps each expert's $D$-dimensional token to one logit.
+
+\begin{verbatim}
+elif c.confidence in ("dynamic", "sigmoid", "gumbel"):
+    self.conf = nn.Linear(D, 1)
+    nn.init.zeros_(self.conf.weight); nn.init.zeros_(self.conf.bias)
+\end{verbatim}
+
+Both weight and bias are zero-initialised, so at step 0 every logit is exactly $0$
+and $\mathrm{softmax}(0) = 1/K$. \textbf{Every weighted arm therefore starts
+numerically identical to plain averaging} --- this is what makes the comparison
+fair, and it means a null result cannot be blamed on a bad initialisation.
+
+\textbf{Where the noise is added} (\texttt{v4/model.py:333--351}):
+
+\begin{verbatim}
+def _conf_weights(self, tokens):
+    logits = self.conf(tokens).squeeze(-1)          # (B, K)
+    if c.confidence == "sigmoid":
+        conf = torch.sigmoid(logits)
+        return conf / conf.sum(dim=-1, keepdim=True).clamp_min(1e-8)
+    if c.confidence == "gumbel" and self.training:
+        return F.gumbel_softmax(logits, tau=c.conf_tau, hard=False, dim=-1)
+    return logits.softmax(dim=-1)
+\end{verbatim}
+
+\textbf{How the weights are applied} (\texttt{v4/model.py:365--368}): the prediction
+head is applied to \emph{every} expert, producing per-expert predictions, and the
+weights combine those predictions --- \texttt{pool\_level="output"}, i.e.\
+predict-then-average:
+$\hat y = \sum_{i=1}^{K} w_i \, \hat y_i$.
+
+\textbf{Are they normalised?} Yes. \texttt{F.gumbel\_softmax} returns rows summing
+to 1 by construction, as do the softmax and the explicitly renormalised sigmoid.
+
+\textbf{Are they learned jointly with the experts?} Yes --- one AdamW optimiser, one
+training loss, no separate stage and no held-out data. This is exactly the property
+that Section~\ref{sec:why} argues is the root cause of the whole family's failure.
+
+\begin{keybox}
+\textbf{The asymmetry that matters.} Note \texttt{and self.training} on the Gumbel
+branch. Noise is added \emph{during training only}; at evaluation the code falls
+through to plain \texttt{logits.softmax(-1)}. This was deliberate (the in-code
+comment: sampling at eval would make test predictions differ run to run) and is
+standard practice --- but it means the Gumbel arm is the only one of the four that
+is \textbf{evaluated under a different weighting rule than it was trained under}.
+\end{keybox}
+
+The implementation is covered by self-tests at \texttt{v4/model.py:714--752}, which
+assert that \texttt{conf\_gumbel} is deterministic in eval mode, genuinely samples
+in training mode, and that its weights receive gradient. So the mechanism works as
+intended; the question is only whether the intent was right.
+
+\subsection{What the results say}
+
+Notebook 18, four datasets, five seeds, 400-epoch cap, patience 20, all arms
+identical apart from the weighting rule. Parameter counts differ by 33 out of
+24{,}641--352{,}833 (the one extra linear layer), so capacity is not a confound.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+& \textbf{California} & \textbf{Adult} & \textbf{Higgs Small} & \textbf{Santander} \\
+& RMSE $\downarrow$ & acc $\uparrow$ & acc $\uparrow$ & acc $\uparrow$ \\
+\midrule
+Mean-pool (embedding)          & $0.4796 \pm 0.0108$ & $0.8594$ & $0.7250$ & $0.9225$ \\
+Average preds (ensemble loss)  & $0.4730 \pm 0.0113$ & $0.8602$ & $0.7251$ & $0.9222$ \\
+Softmax weights                & $0.4725 \pm 0.0103$ & $0.8596$ & $0.7239$ & $0.9222$ \\
+Sigmoid weights                & $0.4755 \pm 0.0093$ & $0.8597$ & $0.7242$ & $0.9223$ \\
+\rowcolor{BoxGrey} Gumbel weights ($\tau=1$) & $\mathbf{0.4915} \pm 0.0079$ & $0.8608$ & $\mathbf{0.7197}$ & $0.9219$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/18\_confidence\_weighting\_v2.ipynb, cell 14}
+
+Paired $t$-tests over the 5 seeds, Gumbel against the uniform-weight control:
+
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Dataset} & \textbf{Mean advantage} & \textbf{Gumbel wins} & \textbf{$p$} & \textbf{Verdict} \\
+\midrule
+California Housing & $-0.0185$ & 0/5 & $0.002$ & \textcolor{WarnRed}{uniform better} \\
+Higgs Small        & $-0.0054$ & 0/5 & $0.009$ & \textcolor{WarnRed}{uniform better} \\
+Adult              & $+0.0006$ & 3/5 & $0.404$ & no real difference \\
+Santander          & $-0.0003$ & 2/5 & $0.559$ & no real difference \\
+\midrule
+\textbf{Pooled (20 pairs)} & $-0.20\%$ median & 5/20 & $\mathbf{0.0056}$ & \textcolor{WarnRed}{uniform better} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/18\_confidence\_weighting\_v2.ipynb, cells 17 and 19}
+
+\textbf{The $-3.91\%$ on California Housing.} The baseline is
+\texttt{conf\_uniform} $= 0.4730$ and Gumbel is $0.4915$:
+$-0.0185 / 0.4730 = -3.91\%$. Because the metric is RMSE, a negative percentage
+means a \emph{larger} error. Gumbel lost on all 5 of 5 seeds.
+
+For contrast, softmax and sigmoid beat uniform on \textbf{0 of 4} datasets and lose
+on \textbf{0 of 4} --- pooled $p = 0.65$ and $0.20$. They are clean nulls. Gumbel is
+the only arm that actively hurt.
+
+\subsection{Why it hurt: the entropy data gives the mechanism}
+
+The per-dataset weight entropies make the cause unusually clear:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset} & \textbf{Gumbel entropy} & \textbf{$w_{\min}$} & \textbf{$w_{\max}$} & \textbf{Outcome vs uniform} \\
+\midrule
+California Housing & $0.172$ & $0.0000$ & $0.346$ & \textcolor{WarnRed}{loses, $p=0.002$} \\
+Higgs Small        & $0.257$ & $0.0000$ & $0.426$ & \textcolor{WarnRed}{loses, $p=0.009$} \\
+Adult              & $0.762$ & $0.0076$ & $0.276$ & ties \\
+Santander          & $0.936$ & $0.0133$ & $0.104$ & ties \\
+\midrule
+\textit{(softmax, all four)} & $0.975$--$0.986$ & $\sim\!0.03$ & $\sim\!0.08$ & ties everywhere \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/18\_confidence\_weighting\_v2.ipynb, cell 21}
+
+\begin{keybox}
+\textbf{The two datasets where Gumbel's entropy collapsed are exactly the two where
+it lost.} Where entropy stayed near uniform (Adult $0.76$, Santander $0.94$), it
+tied. This is as close to a controlled demonstration of the mechanism as the
+experiment can give.
+\end{keybox}
+
+Reading the numbers: on California and Higgs, $w_{\min} = 0.0000$ --- some experts
+received \emph{literally zero} weight, and $w_{\max} \approx 0.35$--$0.43$ means a
+single expert absorbed a third to nearly half of the ensemble. The ensemble
+collapsed to roughly $K^{H} = 16^{0.53} \approx 4.3$ effective experts out of 16.
+
+An ensemble's benefit is variance reduction, which scales with the number of
+effectively-contributing members. Concentrating the weights throws that away. So
+the causal chain is:
+
+\begin{enumerate}[label=\arabic*.]
+  \item Training-time noise means a logit must be \emph{large} for its signal to
+        survive being perturbed by $\mathrm{Gumbel}(0,1)$. Gradient descent duly
+        grows the logit magnitudes.
+  \item At evaluation the noise is removed (\texttt{and self.training}). Those
+        now-large logits pass through a plain softmax and produce a near-degenerate
+        weight vector.
+  \item The ensemble averages $\sim$4 experts instead of 16, loses variance
+        reduction, and scores worse.
+\end{enumerate}
+
+Corroborating evidence --- Gumbel also takes much longer to converge, consistent
+with the optimiser fighting the injected noise:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Mean best epoch} & California & Adult & Higgs & Santander \\
+\midrule
+\texttt{conf\_dynamic} (softmax) & 92  & 12 & 12 & 4 \\
+\texttt{conf\_gumbel}            & 131 & 22 & 18 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/18\_confidence\_weighting\_v2.ipynb, cell 12}
+
+\subsection{``Lower entropy yet still fails'' --- resolving the apparent paradox}
+
+This is the question most likely to be asked, and the premise is inverted. Low
+entropy is not evidence of successful learning that mysteriously failed to pay off.
+\textbf{Low entropy is the damage.}
+
+\begin{itemize}
+  \item Softmax ($0.98$) and sigmoid ($0.99$) barely moved from uniform. They
+        therefore did almost nothing --- and did no harm. Pure null.
+  \item Gumbel ($0.53$) moved a long way from uniform. It therefore destroyed a
+        large part of the averaging that the ensemble depends on --- and did harm.
+\end{itemize}
+
+So the three results are consistent under one statement: \emph{on these datasets,
+any departure from equal weights is at best neutral and at worst harmful.} The
+entropy figures are what let us say the nulls are \emph{real} nulls --- the
+mechanism was alive and had the capacity to move --- rather than artefacts of an
+untrained layer. That is precisely why they are on slide 7.
+
+\subsection{Implementation, hyperparameter, or genuine limitation?}
+
+Separating the three honestly:
+
+\begin{center}
+\begin{tabular}{p{4.2cm}p{10.5cm}}
+\toprule
+\textbf{Candidate cause} & \textbf{Assessment} \\
+\midrule
+Implementation bug & \textcolor{GoodGreen}{Ruled out.} Uses PyTorch's own
+\texttt{F.gumbel\_softmax}; three self-tests cover eval determinism, training
+stochasticity and gradient flow (\texttt{model.py:714--752}); zero-init makes it
+start exactly at $1/K$; parameter counts match the other arms to within 33. \\
+$\tau = 1.0$ untuned & \textcolor{WarnRed}{Live and untested.} The most plausible
+cause of the \emph{extra} harm. A larger $\tau$ softens the sampled weights toward
+uniform and would likely recover a tie. One sweep would settle it. \\
+Train/eval rule mismatch & \textcolor{WarnRed}{Live, and interacts with $\tau$.}
+Unique to this arm. Could be tested by also sampling at eval and averaging over
+draws. \\
+Genuine limitation of training-time stochastic weighting & \textcolor{GoodGreen}{Supported
+for the \emph{failure to help}.} Softmax and sigmoid have neither of the two issues
+above and still produce clean nulls on 0/4 datasets. So ``learned training-time
+weights do not beat equal weights'' does not depend on Gumbel at all. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}
+\textbf{The defensible claim.} ``Learned training-time weighting does not beat equal
+weighting --- that holds for all three parameterisations and is our main negative
+result. Gumbel additionally \emph{hurt}, and we can show the mechanism (weight
+collapse to $\sim$4 effective experts) but we did not sweep $\tau$, so we cannot
+separate a temperature artefact from a deeper problem.'' Say this rather than
+``Gumbel is worse'' --- it is more accurate and pre-empts the obvious follow-up.
+\end{keybox}
+
+\newpage
+% =====================================================================
+\section{The overlap graph: what it measures and where it comes from}
+% =====================================================================
+
+\subsection{Where the numbers come from}
+
+Not from the experiment outputs. The overlap is computed \textbf{directly from the
+feature masks}, before any training, in notebook 19:
+
+\begin{verbatim}
+for fr in FRACS:
+    torch.manual_seed(0)
+    e = WeakLearnerEnsemble(F, WeakLearnerConfig(**ENS_KW, feature_frac=fr, seed=0))
+    subs = [set(s.tolist()) for s in e.feature_subsets]
+    ov  = [len(a & b) / len(a) for a, b in itertools.combinations(subs, 2)]
+    cov = np.array([sum(f in s for s in subs) for f in range(F)])
+    rows.append({..., "pairwise overlap": np.mean(ov),
+                 "min experts/feature": int(cov.min()),
+                 "max experts/feature": int(cov.max())})
+\end{verbatim}
+
+\source{v4/19\_feature\_frac\_sweep.ipynb; GEOM table = cell 8 of the executed copy}
+
+An ensemble is instantiated at \texttt{seed=0} purely to read off its
+\texttt{feature\_subsets}, which is the list of $K=16$ column-index tensors that
+feature bagging assigned. The whole thing is deterministic and costs no training.
+There is an assertion immediately after confirming that every subset has exactly
+$\max(1, \min(F, \mathrm{round}(fr \cdot F)))$ columns, so
+\texttt{ensure\_coverage} cannot silently change the subset size.
+
+\subsection{What the measure is}
+
+\[
+\text{overlap} \;=\; \frac{1}{\binom{K}{2}}\sum_{i<j} \frac{|S_i \cap S_j|}{|S_i|},
+\qquad \binom{16}{2} = 120 \text{ pairs}
+\]
+
+In words: \textbf{the average fraction of one expert's input columns that a second
+expert also sees}, averaged over all 120 expert pairs. Because every subset has the
+same size, $|S_i \cap S_j|/|S_i| = |S_i \cap S_j|/|S_j|$, so the measure is
+symmetric and the ordering within a pair does not matter. It is a percentage of
+\emph{columns}, not of rows, information, or predictive overlap.
+
+\subsection{The values, and why they exceed the feature fraction}
+
+\begin{center}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{frac} & \textbf{$F$} & \textbf{feats/expert} & \textbf{overlap} & \textbf{min experts/feat} & \textbf{max} \\
+\midrule
+California Housing & 0.2 & 8  & 2  & $28\%$  & 1  & 7 \\
+                   & 0.4 & 8  & 3  & $37\%$  & 3  & 8 \\
+                   & 0.7 & 8  & 6  & $75\%$  & 9  & 14 \\
+                   & 1.0 & 8  & 8  & $100\%$ & 16 & 16 \\
+\midrule
+Higgs Small        & 0.2 & 28 & 6  & $22\%$  & 1  & 8 \\
+                   & 0.4 & 28 & 11 & $38\%$  & 3  & 9 \\
+                   & 0.7 & 28 & 20 & $71\%$  & 7  & 13 \\
+                   & 1.0 & 28 & 28 & $100\%$ & 16 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/19\_feature\_frac\_sweep.ipynb, cell 8}
+
+\textbf{Why overlap $\approx$ frac, and why not exactly.} For two subsets of size
+$m$ drawn independently and uniformly from $F$ columns, the expected intersection is
+$m^2/F$, so the expected overlap is $(m^2/F)/m = m/F \approx fr$. \emph{The feature
+fraction is the theoretical expectation of the overlap} --- that is the relationship,
+and it explains why the two columns track each other so closely. Three things push
+the observed values off that expectation:
+
+\begin{itemize}
+  \item \textbf{\texttt{ensure\_coverage}.} Every column must be seen by at least one
+        expert. This is not an independent draw, and it biases subsets toward
+        covering the rare columns, which raises overlap. You can see it working in
+        the ``min experts/feature'' column: it is exactly 1 at $fr=0.2$ --- some
+        column is seen by precisely one expert, the minimum the constraint allows.
+  \item \textbf{Rounding.} $m = \mathrm{round}(fr \cdot F)$. On California
+        ($F=8$), $fr=0.2$ gives $m=2$, so the realised fraction is $2/8 = 25\%$,
+        not $20\%$. Most of California's $28\%$ is this, not the constraint.
+  \item \textbf{Granularity.} With $m=2$ on California, a single pair's overlap can
+        only be $0$, $0.5$ or $1.0$. The mean over 120 such pairs is coarse and
+        noisy in a way that Higgs ($m=6$) is not.
+\end{itemize}
+
+\textbf{How to interpret it.} Quote the overlap, not the fraction, when talking
+about diversity --- it is the quantity that actually describes how different the
+experts' inputs are. The headline reading:
+
+\begin{keybox}
+At the project default \texttt{feature\_frac=0.7}, two experts share
+\textbf{71--75\%} of their input columns. They are near-duplicates in input terms,
+and ``bagging'' overstates how different they are. Only at $fr=0.2$ do they become
+genuinely distinct views, sharing $22$--$28\%$. This is the quantitative reason the
+blindness sweep was worth running: it tests whether the default operating point was
+simply too homogeneous for weighting to have anything to work with.
+\end{keybox}
+
+\newpage
+% =====================================================================
+\section{The $p$-value and correlation on slide 6}
+% =====================================================================
+
+\subsection{What was computed}
+
+\begin{verbatim}
+for k in KEYS:
+    sign = 1.0 if HIB[k] else -1.0
+    xs, ys = [], []
+    for fr in FRACS:
+        w = R[(R.key == k) & (R.frac == fr)].pivot(index="seed", columns="arm",
+                                                   values="score")
+        for v in sign * (w[WEIGHTED] - w[BASE]) / w[BASE].abs() * 100:
+            xs.append(fr); ys.append(v)
+    rho, p = stats.spearmanr(xs, ys)
+\end{verbatim}
+
+\source{v4/19\_feature\_frac\_sweep.ipynb; results in cell 17 of the executed copy}
+
+\begin{itemize}
+  \item \textbf{Test:} Spearman rank correlation (\texttt{scipy.stats.spearmanr}),
+        which measures monotone association between ranks. Chosen over Pearson
+        because we expect a monotone trend, not necessarily a linear one, and
+        because 20 points with one coarse $x$ axis is not a setting where linearity
+        should be assumed.
+  \item \textbf{$x$:} the feature fraction, $\{0.2, 0.4, 0.7, 1.0\}$.
+  \item \textbf{$y$:} the \emph{per-seed} percentage advantage of
+        \texttt{conf\_dynamic} over \texttt{conf\_uniform}, sign-corrected so that
+        positive always means ``weighting is better''.
+  \item \textbf{Observations:} $4$ fractions $\times\ 5$ seeds $=$ \textbf{20 pairs},
+        \emph{per dataset}. Seeds are kept as individual points rather than averaged,
+        which is what gives 20 observations instead of 4.
+\end{itemize}
+
+\subsection{What $\rho = -0.58$ means, and why it is negative}
+
+$\rho$ is the correlation between the \emph{rank} of the feature fraction and the
+\emph{rank} of the weighting advantage. It is negative because the two move in
+opposite directions: as $fr$ increases (experts see more columns, overlap rises), the
+advantage of weighting falls. Read the other way round --- which is how the slide
+puts it --- as experts go blinder, weighting helps more. $|\rho| = 0.58$ is a
+moderate-to-strong monotone association for 20 noisy points.
+
+The underlying per-cell figures make the trend visible without any statistics:
+
+\begin{center}
+\begin{tabular}{llcccl}
+\toprule
+\textbf{Dataset} & \textbf{frac} & \textbf{overlap} & \textbf{gap \%} & \textbf{wins} & \textbf{$p$} \\
+\midrule
+California Housing & 0.2 & $28\%$  & $+4.25\%$ & 4/5 & $0.076$ \\
+                   & 0.4 & $37\%$  & $+1.94\%$ & 4/5 & $0.068$ \\
+                   & 0.7 & $75\%$  & $+0.11\%$ & 3/5 & $0.643$ \\
+                   & 1.0 & $100\%$ & $-0.15\%$ & 3/5 & $0.664$ \\
+\midrule
+Higgs Small        & 0.2 & $22\%$  & $+0.19\%$ & 4/5 & $0.155$ \\
+                   & 0.4 & $38\%$  & $+0.04\%$ & 2/5 & $0.735$ \\
+                   & 0.7 & $71\%$  & $-0.16\%$ & 2/5 & $0.176$ \\
+                   & 1.0 & $100\%$ & $-0.21\%$ & 0/5 & $0.135$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/19\_feature\_frac\_sweep.ipynb, cell 16}
+
+The gap is monotone in $fr$ on both datasets, and changes sign between $0.4$ and
+$1.0$. The effect is real and it is ordered; it is simply small.
+
+\subsection{What statistical significance means here}
+
+$p = 0.0071$ is the probability of observing a rank correlation at least this
+extreme \emph{if feature fraction and weighting advantage were in truth unrelated}.
+At $0.7\%$, that explanation is implausible, so we conclude the ordering is a real
+dependence rather than an accident of the seeds.
+
+What it does \emph{not} say: nothing about the size of the effect, nothing about
+whether weighting is ever useful, and --- importantly --- nothing that would survive
+if the two datasets were treated as two independent tests of one hypothesis
+(California $p = 0.0071$, Higgs $p = 0.0189$; both still clear $0.05$, but there is
+multiple-comparison exposure across the 8 cells in the table above, none of which is
+individually significant).
+
+\subsection{Why the trend is significant but no single point is}
+
+This is the sharpest question on the slide and it has a clean answer: \textbf{they
+are two different tests of two different claims, with different amounts of data.}
+
+\begin{center}
+\begin{tabular}{p{3.0cm}p{4.6cm}p{3.0cm}p{3.4cm}}
+\toprule
+& \textbf{Claim tested} & \textbf{Data used} & \textbf{Result} \\
+\midrule
+Trend test (Spearman) & ``the gap depends on $fr$'' & 20 points spanning the whole $fr$ range & $\rho=-0.58$, $p=0.007$ \\
+Per-cell test ($t$-test) & ``at this one $fr$, the gap differs from zero'' & 5 seeds at a single $fr$ & best case $p=0.076$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The trend test borrows strength from the full range of $fr$ and only needs the
+\emph{ordering} to be consistent --- which it is, on 4 of 4 cells per dataset. The
+per-cell test has 5 observations and must beat the seed-to-seed noise, which on
+California is $\pm 4.14\%$ standard deviation against a $+4.25\%$ effect. A
+signal-to-noise ratio of about 1 with $n=5$ cannot reach $p<0.05$ however real the
+effect is.
+
+\begin{keybox}
+\textbf{The honest framing, which is also the interesting one.} ``The mechanism we
+hypothesised is real: the advantage of weighting is reliably ordered by how blind the
+experts are. But at no level of blindness --- not even when experts share only a
+quarter of their columns --- does the advantage become large enough to detect against
+seed noise. So we found the mechanism and simultaneously showed it is too small to
+exploit.'' A reviewer will respect that more than either half alone. If pressed on
+power: five seeds at $fr=0.2$ would need roughly $n \approx 30$ to resolve a
+$+4.25\%$ effect at $\pm 4.14\%$ --- we could run it, we have not.
+\end{keybox}
+
+\newpage
+% =====================================================================
+\section{Provenance of every number on slides 5--9}
+% =====================================================================
+
+\subsection{Master trace table}
+
+\begin{center}
+\small
+\begin{longtable}{p{3.0cm}p{4.2cm}p{7.0cm}}
+\toprule
+\textbf{Slide / value} & \textbf{What it is} & \textbf{Source} \\
+\midrule
+\endhead
+5: figure & learned weights vs equal weights & \texttt{figures/final\_weighting\_null.pdf}, built from nb18 \\
+6: $\rho=-0.58$, $p=0.007$ & Spearman, California only & nb19 cell 17 \\
+6: ``about a quarter'' & $28\%$ (CA), $22\%$ (HI) at $fr=0.2$ & nb19 cell 8 \\
+7: softmax $0.98$ & mean weight entropy, 4 datasets $\times$ 5 seeds & nb18 cell 21 / verdict ($0.9819$) \\
+7: sigmoid $0.99$ & as above & nb18 ($0.9903$) \\
+7: Gumbel $0.53$ & as above & nb18 ($0.5316$) \\
+8: 2 wins / 2 losses / 2 ties & \texttt{hetero\_select} vs \texttt{meanpool} & nb20 cell 16, table 1 \\
+8: pooled $p=0.58$ & Wilcoxon over 30 pairs ($0.5838$) & nb20 verdict cell \\
+8: figure & gains by size class & \texttt{figures/hetero\_select\_by\_size.pdf}, nb20 \\
+9: ``Average all 16'' column & \texttt{hetero\_mean} row & nb20 cell 14 \\
+9: ``Selected subset'' column & \texttt{hetero\_select} row & nb20 cell 14 \\
+9: gains $+9.97\%\ldots+3.57\%$ & \texttt{hetero\_select} vs \texttt{hetero\_mean} & nb20 cell 16, table 4 \\
+9: ``Experts kept'' & \texttt{ens\_size}, mean over 5 seeds & nb20 cell 20 \\
+9: $p<0.0001$ & Wilcoxon, 30 pairs ($0.0000$) & nb20 verdict cell \\
+13: CO $0.9324 \to 0.9686$ & untuned $\to$ tuned & \texttt{v4/results/tuning/}, \texttt{tune\_all.py} \\
+13: XGBoost $0.9689$, ResNet $0.9640$ & published figures & Gorishniy et al.\ 2021 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{How weight entropy is calculated}
+
+\begin{verbatim}
+model.eval()
+with torch.no_grad():
+    w = model(data["Xte"][:2048])["conf"]        # (B, K), rows sum to 1
+K = w.shape[1]
+p = w.clamp_min(1e-12)
+entropy = float((-(p * p.log()).sum(-1) / np.log(K)).mean())   # 1.0 = uniform
+\end{verbatim}
+
+\source{v4/18\_confidence\_weighting\_v2.ipynb, inside \texttt{run\_one}}
+
+This is the \textbf{Shannon entropy of each row's weight vector, normalised by
+$\ln K$}, then averaged over the first 2048 test rows:
+\[
+H \;=\; \frac{1}{B}\sum_{b=1}^{B}\;
+        \frac{-\sum_{i=1}^{K} w_{bi} \ln w_{bi}}{\ln K}, \qquad K = 16 .
+\]
+
+\textbf{Why $1.0$ is perfectly uniform.} The maximum of $-\sum w_i \ln w_i$ over the
+simplex is attained at $w_i = 1/K$ for all $i$, where it equals $\ln K$. Dividing by
+$\ln K$ therefore maps that maximum to exactly $1$. The minimum, all weight on a
+single expert, gives $0$. So $H \in [0,1]$ with $1 =$ identical to plain averaging
+and $0 =$ a single expert.
+
+\textbf{A more intuitive reading.} $K^{H}$ is the \emph{effective number of experts}:
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Arm} & \textbf{$H$} & \textbf{Effective experts $16^{H}$} \\
+\midrule
+Sigmoid & $0.99$ & $15.6$ \\
+Softmax & $0.98$ & $15.1$ \\
+Gumbel  & $0.53$ & $\mathbf{4.3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Quoting ``$4.3$ of 16 experts effectively contributing'' lands better in a talk than
+``entropy $0.53$'', and it is the same fact.
+
+\textbf{Two caveats worth knowing.} First, it is measured in \texttt{eval()} mode, so
+for Gumbel this is the \emph{noise-free} softmax --- the weighting actually used at
+test time, which is the right thing to report, but not the weighting the model trained
+under. Second, it uses the first 2048 test rows rather than the full test set; the
+weights are input-dependent, so this is a sample, though with 2048 rows the mean is
+stable.
+
+\subsection{Which statistical tests were used}
+
+Consistently across notebooks 18--21 and 23:
+
+\begin{itemize}
+  \item \textbf{Per dataset:} paired $t$-test over seeds
+        (\texttt{scipy.stats.ttest\_rel}) on the sign-corrected relative difference.
+        Paired because both arms share a seed, hence the same data split and the same
+        initialisation stream.
+  \item \textbf{Pooled:} Wilcoxon signed-rank (\texttt{scipy.stats.wilcoxon}) over
+        all dataset $\times$ seed pairs. Non-parametric, because percentage gains
+        across datasets of very different scales are not plausibly normal.
+  \item \textbf{Threshold:} $p < 0.05$, with the verdict wording fixed
+        \emph{before} the run in each notebook's pre-registered decision rule.
+\end{itemize}
+
+\textbf{One limitation to state if asked:} with 5 seeds, the paired $t$-test is the
+binding constraint on what can be detected, and no correction is applied for testing
+6 datasets at once. The pre-registered rules partly compensate by requiring wins on
+several datasets \emph{and} a pooled result, rather than treating any single
+significant cell as a finding.
+
+\subsection{Are all results on the same splits, seeds and metrics?}
+
+\textbf{Within a notebook, yes, by construction} --- every arm in a comparison shares
+the dataset loader, the split, the seed list ($0$--$4$), the epoch cap, the patience,
+and the architecture. Only the one factor under test varies. Notebook 18 additionally
+verifies that parameter counts differ by only the 33 parameters of the confidence
+layer.
+
+\textbf{Across notebooks, mostly} --- with these differences to be aware of:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Notebook} & \textbf{Datasets} & \textbf{Seeds} & \textbf{Epoch cap} \\
+\midrule
+18 (weighting) & CA, AD, HI, SA & 5 & 400 \\
+19 (blindness) & CA, HI & 5 & 400 \\
+20 (diversity + selection) & CA, AD, JA, HI, YE, CO & 5 & 400 \\
+21 (trainable layer) & CA, AD, JA, HI, YE, CO & 5 & 400 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Metrics are uniform: accuracy for classification, and RMSE \emph{multiplied by
+\texttt{y\_std}} for regression so that all RMSE figures are in the target's original
+units (years for YearPrediction, \$100k for California).
+
+\textbf{A useful consistency check to quote.} Notebook 18 and notebook 20 were run
+separately, months apart, and both report \texttt{meanpool} on California Housing as
+$\mathbf{0.4796}$. Independent runs of the same configuration reproduce exactly, which
+is evidence the pipeline is deterministic given a seed.
+
+\begin{keybox}
+\textbf{The one trap on slide 9.} ``Average all 16'' is the \texttt{hetero\_mean} row
+($0.5196$ on California), \emph{not} \texttt{meanpool} ($0.4796$). These are different
+things: \texttt{hetero\_mean} averages the 16 \emph{heterogeneous} experts,
+\texttt{meanpool} is the standard architecture with 16 identical ones. The $+9.97\%$
+gain is therefore ``selection repairs the damage diversity did'', not ``selection beats
+our baseline''. Against the real baseline \texttt{meanpool} ($0.4796$), the selected
+subset ($0.4678$) gains only $+2.40\%$, and that is the $p=0.261$ tie on slide 8. If
+one number gets challenged in the Q\&A, it will be this one --- be ready to draw the
+distinction.
+\end{keybox}
+
+\newpage
+% =====================================================================
+\section{Covertype vs YearPredictionMSD}
+% =====================================================================
+
+\subsection{The two datasets are structurally very different}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+& \textbf{Covertype} & \textbf{YearPredictionMSD} \\
+\midrule
+Task        & multiclass, 7 classes & regression \\
+Features    & 54 & 90 \\
+Feature type & \textbf{10 continuous + 44 binary} & \textbf{90 dense continuous} \\
+            & (4 wilderness-area, 40 soil-type one-hots) & (timbre means + covariances) \\
+Train / val / test & 371{,}847 / 92{,}962 / 116{,}203 & 370{,}972 / 92{,}743 / 51{,}630 \\
+Metric      & accuracy $\uparrow$ & RMSE $\downarrow$ (years) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{v4\_server/runs\_hetero/20\_progress.log (dataset summary lines)}
+
+\subsection{Why Covertype improves so much}
+
+Four reasons, and the first is the largest:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{It had the most room.} The untuned architecture scored $0.9324$
+        against published ResNet $0.9640$ and XGBoost $0.9689$ --- a $3.8$-point
+        deficit. No other benchmark started that far behind, so no other benchmark
+        had that much to gain. Most of the headline $+3.50\%$ is deficit being closed,
+        not a new capability.
+  \item \textbf{Its feature structure suits feature bagging.} With $44$ of $54$
+        columns being binary indicators, dropping $30\%$ of columns removes whole
+        \emph{categories} --- entire soil types a given expert simply never sees.
+        That produces genuinely different, individually coherent views. On
+        YearPrediction, dropping $30\%$ of $90$ correlated continuous timbre features
+        removes almost no information, because the remaining features carry much of
+        the same signal.
+  \item \textbf{Its decision boundary is sharp and local.} Cover type is driven by
+        threshold interactions (elevation $\times$ soil $\times$ aspect), which is
+        why gradient-boosted trees dominate it. A committee of small MLPs on different
+        column subsets can approximate a union of such local rules.
+  \item \textbf{It has the data to support 16 experts.} $372$k training rows means
+        each expert still sees plenty even on a $70\%$ column subset.
+\end{enumerate}
+
+\subsection{Why YearPredictionMSD barely moves}
+
+Because essentially everything scores the same on it:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Method} & \textbf{RMSE (years)} \\
+\midrule
+Published XGBoost        & $8.819$ \\
+Our best-ever single run & $8.795$ \\
+\texttt{hetero\_select}  & $8.827$ \\
+\texttt{meanpool} baseline & $8.825$ \\
+Per-dataset tuned        & $8.866$ \\
+\texttt{hetero\_mean}    & $8.944$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entire spread from best to worst is about $1.7\%$. Predicting a song's release
+year from timbre statistics has a large irreducible error --- two songs with
+identical timbre can be fifteen years apart --- so every reasonable model converges
+to the same noise floor around $8.8$. There is almost no headroom, so no method can
+show a large gain, and the $+1.31\%$ that selection does deliver is close to the
+maximum available.
+
+\subsection{Is it just classification vs regression?}
+
+\textbf{No, and this is worth saying explicitly}, because it is the obvious
+hypothesis and it does not hold up: Adult and Higgs Small are also classification
+tasks, and selection gains only $+0.27\%$ and $+1.07\%$ on them. Meanwhile
+California Housing is a regression task and gains $+9.97\%$ --- the largest in the
+table. The task type does not predict the gain.
+
+What does predict it is \textbf{headroom}: how far the starting point was from what
+is achievable on that dataset. Covertype started furthest behind and gained most;
+YearPrediction started at the noise floor and gained least.
+
+\subsection{How the metric affects interpretation}
+
+A real asymmetry to be careful about:
+
+\begin{itemize}
+  \item \textbf{Accuracy} is bounded in $[0,1]$. Covertype's $0.9324 \to 0.9686$ is
+        $+3.6$ percentage points, reported as $+3.50\%$ relative. But in terms of
+        \emph{error}, it is $6.76\% \to 3.14\%$, a $54\%$ reduction. The same
+        improvement can be quoted as $+3.5\%$ or $-54\%$ depending on the framing.
+  \item \textbf{RMSE} is unbounded below and in physical units. YearPrediction's
+        $+1.31\%$ is $0.117$ years --- about six weeks.
+\end{itemize}
+
+\begin{keybox}
+\textbf{A percentage of accuracy and a percentage of RMSE are not comparable
+quantities.} Quote both the absolute and the relative figure for each, and when
+comparing across tasks, prefer error reduction so that both are measured on the same
+kind of scale. This is the most likely place for a supervisor to catch an
+over-claim.
+\end{keybox}
+
+\subsection{Why selection helps Covertype so much --- and the caveat}
+
+On slide 9, Covertype gains $+3.57\%$ from selection. But note from
+Section~\ref{sec:fixes} that the \emph{whole selection family} is far below plain
+mean-pooling on Covertype:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Arm (notebook 20, Covertype)} & \textbf{Accuracy} \\
+\midrule
+\texttt{meanpool} (the standard architecture) & $\mathbf{0.9488}$ \\
+\texttt{hetero\_select} & $0.8714$ \\
+\texttt{homo\_select}   & $0.8422$ \\
+\texttt{hetero\_mean}   & $0.8414$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So selection improves a lot \emph{on the heterogeneous pool} ($0.8414 \to 0.8714$),
+and diversity helps a lot \emph{relative to identical-but-selected}
+($0.8422 \to 0.8714$, $+3.47\%$), while the entire family loses badly to the simple
+baseline it was supposed to improve ($0.9488$).
+
+The explanation is in notebook 20's training procedure: it applies \textbf{per-expert
+early stopping} (\texttt{expert\_patience=10}), so individual experts are frozen long
+before the ensemble has converged. Covertype needs far more epochs than any other
+benchmark --- the currently-running $\sigma$ sweep shows it reaching best epoch
+$392$--$399$ of a $400$ cap without early-stopping at all. Freezing its experts at
+epoch $\sim$100 costs it more than any other dataset. This is a procedural artefact
+of notebook 20, not a property of selection, and it is why slide 8 shows a
+$-8.15\%$ loss there.
+
+\newpage
+% =====================================================================
+\section{Diverse vs identical experts (slide 8)}
+% =====================================================================
+
+\subsection{What counts as a win, loss or tie}
+
+Per dataset, over the 5 seeds, with both arms sharing each seed:
+
+\begin{enumerate}[label=\arabic*.]
+  \item Compute the per-seed relative difference, sign-corrected so positive always
+        favours arm A:
+        $d_s = \mathrm{sign}_k \cdot (A_s - B_s)/|B_s| \times 100$.
+  \item Paired $t$-test, \texttt{scipy.stats.ttest\_rel(A, B)}, giving $p$.
+  \item Verdict: \textbf{win} if $p<0.05$ and $\bar d > 0$; \textbf{loss} if $p<0.05$
+        and $\bar d < 0$; \textbf{tie} (``no real difference'') otherwise.
+\end{enumerate}
+
+So a tie is \emph{failure to detect a difference}, not evidence of equivalence. With
+5 seeds that distinction matters --- a real $2.40\%$ effect on California was scored a
+tie purely because its seed-to-seed standard deviation was $4.14\%$.
+
+\subsection{The pooled $p = 0.58$}
+
+All $6 \times 5 = 30$ per-seed differences are pooled into one vector and tested with
+a Wilcoxon signed-rank test: pooled mean $-0.86\%$, $p = 0.5838$.
+
+\textbf{What it tells us:} across the whole benchmark suite, \texttt{hetero\_select}
+is indistinguishable from \texttt{meanpool}. The two significant wins (Adult, Jannis)
+and two significant losses (Higgs, Covertype) cancel, and the pooled median sits on
+zero. Combining a $-8.15\%$ loss with a $+0.94\%$ win is exactly how you get $p=0.58$.
+
+\textbf{What it does not tell us:} it is not evidence the two are equivalent, and it
+is not a verdict on diversity --- for that see the $p=0.0145$ in
+Section~\ref{sec:fixes}. The notebook's own pre-registered verdict is worth quoting
+verbatim, because it is more careful than the slide:
+
+\begin{keybox}
+{\small\ttfamily
+-> SIZE-DEPENDENT / PARTIAL: real wins, but not across\\
+\phantom{xx}every size class (or with a loss).\\
+\phantom{xx}Wins in: ['small', 'medium'].\\
+\phantom{xx}Losses on: ['Higgs Small', 'Covertype'].\\
+\phantom{xx}Do not claim a general result; report the\\
+\phantom{xx}size classes where it holds.
+}
+\end{keybox}
+
+\subsection{Why diversity fails to produce consistent improvements}
+
+Each expert draws its own depth, dropout, learning rate, weight decay and PLR
+$\sigma$. The sampled ranges (notebook 20, cell 20) span roughly depth $1.8$--$2.1$,
+dropout $0.00$--$0.17$, $\log_{10}$ lr $-3.3$ to $-3.1$, $\log_{10}$ wd $-3.4$ to
+$-2.6$, $\log_{10}\sigma$ $-1.2$ to $+0.24$.
+
+The mechanism that makes averaging work is \textbf{variance reduction}, and it has
+two requirements: members must be individually good, and their errors must be
+decorrelated. Random hyperparameters improve the second and damage the first. A
+badly drawn learning rate does not produce a usefully different expert --- it
+produces a worse expert. The bias you add by averaging in weak members cancels the
+variance you gain by decorrelating them.
+
+The evidence that this is what happened is in the selected-vs-discarded comparison
+(notebook 20, cell 20): experts the greedy selector \emph{kept} have systematically
+lower dropout (e.g.\ $0.002$ vs $0.153$ on Covertype, $0.020$ vs $0.148$ on Jannis)
+than those it discarded. The selector is not finding complementary specialists --- it
+is filtering out the experts that random hyperparameter draws had crippled.
+
+\subsection{Why excluding Covertype makes diversity vanish}
+
+From the diversity comparison (\texttt{hetero} vs \texttt{homo\_select}):
+
+\begin{center}
+\begin{tabular}{lccl}
+\toprule
+\textbf{Dataset} & \textbf{Gain \%} & \textbf{$p$} & \textbf{Verdict} \\
+\midrule
+Covertype          & $+3.47\%$ & $0.000$ & win \\
+California Housing & $+2.77\%$ & $0.033$ & win \\
+Adult              & $+0.73\%$ & $0.002$ & win \\
+Jannis             & $+0.02\%$ & $0.876$ & tie \\
+YearPredictionMSD  & $-0.33\%$ & $0.058$ & tie \\
+Higgs Small        & $-0.53\%$ & $0.009$ & \textcolor{WarnRed}{loss} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Covertype contributes the single largest positive effect, and (as shown above) it
+does so from an abnormally depressed baseline caused by per-expert early stopping.
+Remove it and the remaining five are $+2.77$, $+0.73$, $+0.02$, $-0.33$, $-0.53$ ---
+two wins, one loss, two ties, with the mean close to zero.
+
+\subsection{So is expert diversity insufficient on its own?}
+
+On our evidence, yes --- with a caveat that is more interesting than the result:
+
+\begin{itemize}
+  \item Diversity \emph{plus} selection beats identical-plus-selection pooled
+        ($+1.02\%$, $p = 0.0145$), but the effect is carried by one dataset.
+  \item Diversity plus selection does \emph{not} beat the plain baseline
+        ($-0.86\%$, $p = 0.58$).
+  \item Selection beats averaging on the \emph{same} pool unanimously
+        ($+3.05\%$, $p < 0.0001$, 6/6 datasets, 30/30 runs).
+\end{itemize}
+
+The ordering is consistent and points one way: \textbf{what you do with the pool
+matters more than how varied the pool is.} Diversity's main contribution in our
+experiments was to create poor experts for selection to remove --- which is why the
+selection gain is so much larger on the heterogeneous pool ($+9.97\%$ on California)
+than on the homogeneous one ($-0.37\%$).
+
+\newpage
+% =====================================================================
+\section{What ``6.8 experts'' means}\label{sec:experts}
+% =====================================================================
+
+\subsection{It is a mean over seeds --- and over something subtler}
+
+\textbf{Yes, it is an average over the 5 seeds}, which is why it is fractional: on
+Jannis the five runs selected (for example) $7, 6, 8, 7, 6$ candidates, mean $6.8$.
+Source: notebook 20, cell 20, column \texttt{ens\_size}.
+
+But there is a second layer. The same cell reports \texttt{n\_distinct}:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Dataset} & \textbf{\texttt{ens\_size}} & \textbf{\texttt{n\_distinct}} & \textbf{Repeats} \\
+\midrule
+California Housing & $6.6$ & $4.8$ & $1.8$ \\
+Adult              & $5.0$ & $3.0$ & $2.0$ \\
+Jannis             & $6.8$ & $3.6$ & $\mathbf{3.2}$ \\
+Higgs Small        & $5.8$ & $4.0$ & $1.8$ \\
+YearPredictionMSD  & $7.2$ & $5.4$ & $1.8$ \\
+Covertype          & $6.0$ & $3.6$ & $2.4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{\texttt{ens\_size} counts selected checkpoint slots; \texttt{n\_distinct}
+counts distinct experts.} On Jannis, $6.8$ slots correspond to only $3.6$ different
+experts --- the rest are repeats.
+
+\subsection{Why an expert can appear more than once}
+
+The ensemble is rebuilt from scratch at \emph{every} epoch, from a candidate pool
+that mixes this epoch's expert states with the previous epoch's selected members
+(\texttt{v4/hetero.py:339--341}):
+
+\begin{verbatim}
+cands = [{"expert": i, "epoch": ep, "val": cur_val[i], "module": None}
+         for i in trained_now] + prev_members
+chosen, ens_val = greedy_select([c["val"] for c in cands], yva, task, max_members)
+\end{verbatim}
+
+\texttt{greedy\_select} is without replacement \emph{within one call}
+(\texttt{hetero.py:222}: ``Each candidate is used at most once per call (TabPack:
+`without replacement'); the same expert can still appear twice through snapshots from
+different epochs''). So expert 7 at epoch 40 and expert 7 at epoch 55 are two
+different candidates, and both can be selected.
+
+\begin{keybox}
+\textbf{This is the most interesting thing in the slide, and it is currently
+unsaid.} An expert selected twice out of $6.8$ members contributes $2/6.8$ of the
+average instead of $1/6.8$. \textbf{Greedy selection is therefore already a weighting
+scheme} --- it just restricts the weights to multiples of $1/n$ and fits them on
+held-out data. Which makes the whole arc of the talk tighter: weighting did not fail,
+\emph{training-time} weighting failed. The thing that worked is also a weighting
+scheme; it simply has a coarse weight grid and is fitted after the fact. And notebook
+21's trainable sparse layer --- continuous weights on the same held-out data ---
+sits at the natural end of that progression, which is exactly why it only gained
+$+0.21\%$ over greedy: it was refining weights that greedy had already got
+approximately right.
+\end{keybox}
+
+\subsection{How selection decides when to stop}
+
+\texttt{v4/hetero.py:217--240}:
+
+\begin{enumerate}[label=\arabic*.]
+  \item Score every candidate alone on validation; start from the single best.
+  \item Repeatedly, for each remaining candidate, compute the validation loss of the
+        \emph{average} of the current members plus that candidate. Add whichever
+        gives the largest improvement.
+  \item \textbf{Stop} when no remaining candidate improves the ensemble's validation
+        loss by more than $10^{-9}$, or when \texttt{max\_size} members are reached.
+\end{enumerate}
+
+\texttt{max\_size = max\_members = K = 16} (\texttt{hetero.py:274}), so the cap is
+never what stops it --- every dataset halts naturally at $5$--$7$ members. The
+stopping criterion is purely ``nothing left helps''.
+
+Two properties worth knowing. It is \textbf{greedy, not optimal}: it never removes a
+member it has added, so it can be trapped by an early choice. And it is
+\textbf{monotone by construction} --- since step 1 starts from the best single
+candidate and every later step must strictly reduce validation loss, the result can
+never be worse than the best individual expert on validation.
+
+\subsection{Why a third of the experts beats all 16}
+
+Because averaging is not free. The ensemble's validation loss is
+\emph{not} monotone in the number of members: adding a bad expert pulls the mean
+toward its errors. Greedy selection optimises exactly the quantity we care about ---
+validation loss of the averaged prediction --- rather than assuming every member
+contributes.
+
+With heterogeneous experts, roughly two thirds of the pool was crippled by its random
+hyperparameter draw (see the dropout comparison in the previous section), so
+discarding them is a large win: $+9.97\%$ on California Housing. The control makes
+this explicit --- applying the identical selection procedure to \emph{identical}
+experts (\texttt{homo\_select} vs \texttt{meanpool}) gains essentially nothing
+($-0.37\%$ to $+0.40\%$ excluding Covertype), because there is no junk to remove.
+
+\subsection{What this says about individual expert contribution}
+
+\begin{itemize}
+  \item The nominal ensemble is $16$ experts. The effective one is
+        \textbf{$3$--$5$ distinct experts with unequal weights}.
+  \item Contribution is extremely unequal: a few experts carry the ensemble, most are
+        redundant, and some are actively harmful.
+  \item This echoes the Gumbel finding from the opposite direction. Gumbel collapsed
+        to $\approx 4.3$ effective experts and \emph{hurt}; greedy selection collapses
+        to $3.6$--$5.4$ and \emph{helps}. The number of effective experts is not what
+        matters --- \textbf{which data chose them} is. That single contrast is
+        arguably the cleanest summary of the entire project.
+\end{itemize}
+
+\newpage
+% =====================================================================
+\section{Why held-out selection works where training-time weighting fails}\label{sec:why}
+% =====================================================================
+
+\subsection{The difference in one table}
+
+\begin{center}
+\begin{tabular}{p{3.3cm}p{5.3cm}p{5.3cm}}
+\toprule
+& \textbf{Training-time weighting} (nb 18--19) & \textbf{Held-out selection} (nb 20--21) \\
+\midrule
+Fitted on & the training set & a held-out validation set \\
+Fitted when & simultaneously with the experts & after the experts are frozen \\
+Experts can adapt to it & \textbf{yes} & \textbf{no} \\
+Free parameters & $D{+}1$ per confidence layer, trained jointly with $\sim$10$^5$ expert parameters & a choice of subset, or $K$ non-negative weights \\
+Result & $0/4$ datasets improve; Gumbel actively hurts & $6/6$ datasets improve, $30/30$ runs, $p<0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How learner collusion explains the failure}
+
+Jeffares et al.\ (NeurIPS 2023) name the mechanism. When members and their
+combination rule are optimised jointly on the same objective and the same data, the
+combination rule can lower \emph{training} loss by exploiting how the members happen
+to have divided up the training set. That division is a property of the training
+sample, not of the problem, so it does not transfer.
+
+Two concrete channels in our architecture:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Redundant parameterisation.} An expert that is about to be
+        down-weighted by factor $\alpha$ can simply scale its own output up by
+        $1/\alpha$. The weight layer and the expert weights express overlapping
+        functions, so gradient descent has no particular reason to use the weight
+        layer at all. This is visible in the data: softmax entropy stays at $0.98$ ---
+        \emph{the weights barely move, because they do not need to}.
+  \item \textbf{Self-neutralisation.} With joint training, a weak expert is already
+        neutralised inside its own weights --- it learns to emit something close to
+        the ensemble mean, making it harmless. There is nothing left for an external
+        weight to fix. Notebook 19's verdict reaches the same conclusion
+        independently: \emph{``The likely reason is that joint end-to-end training
+        already neutralises a weak expert in its WEIGHTS, so down-weighting it
+        afterwards is redundant.''}
+\end{enumerate}
+
+\subsection{Why the same idea works after training}
+
+Three things change, and all three point the same way:
+
+\begin{itemize}
+  \item \textbf{The collusion channel is closed.} The experts are frozen. They cannot
+        adapt to the combination rule, so the rule is forced to measure genuine
+        out-of-sample complementarity.
+  \item \textbf{The estimation problem becomes tiny.} Instead of fitting $\sim$10$^5$
+        parameters, we fit a subset choice (or $K=16$ non-negative weights) on tens of
+        thousands of held-out rows. The ratio of data to parameters is enormous, so the
+        estimate generalises.
+  \item \textbf{It is measured, not assumed.} Notebook 21 quantified the optimism of
+        fitting on validation and evaluating on test: \textbf{$0.02$--$0.08\%$} on
+        large datasets, rising to $0.77\%$ on California Housing, which has only
+        $3{,}303$ validation rows. So held-out fitting does overfit slightly, and the
+        amount is governed by validation set size --- but it is an order of magnitude
+        smaller than the gains.
+\end{itemize}
+
+\begin{keybox}
+\textbf{The one-sentence version for the talk.} ``Aggregation was never the problem.
+\emph{Which data the aggregation is fitted on} was the problem. Fit it on the training
+data alongside the experts and it learns a split that does not exist outside the
+training set; freeze the experts and fit it on held-out data and the same idea wins on
+every dataset we tried.''
+\end{keybox}
+
+\newpage
+% =====================================================================
+\section{How to describe the final performance claims}
+% =====================================================================
+
+\subsection{Covertype $0.9686$ against tuned XGBoost $0.9689$}
+
+The difference is $0.0003$ --- three ten-thousandths of accuracy, or about
+\textbf{35 rows of the $116{,}203$-row test set}. It is smaller than our own
+seed-to-seed spread.
+
+\begin{keybox}
+\textbf{Say ``matches tuned XGBoost'' or ``statistically indistinguishable from tuned
+XGBoost''.} Do not say ``beats''. Do not say ``slightly below'' either --- that
+implies the ordering is meaningful, and at $0.0003$ with no error bars on the
+published figure, it is not. If asked directly whether you beat XGBoost: ``we match
+it to within three ten-thousandths, which is well inside seed noise; we would need
+multiple seeds on both sides to claim an ordering.''
+\end{keybox}
+
+\subsection{Why it is nonetheless a major result}
+
+Because the comparison that matters is against \emph{our own starting point}, not
+against XGBoost:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Covertype} & \textbf{Accuracy} \\
+\midrule
+Our untuned architecture & $0.9324$ \\
+Published ResNet         & $0.9640$ \\
+\textbf{Our tuned architecture} & $\mathbf{0.9686}$ \\
+Published XGBoost        & $0.9689$ \\
+Published TabM           & $0.9774$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A $3.8$-point deficit closed to $0.03$ points. In error terms, $6.76\%$ to $3.14\%$
+--- a $54\%$ reduction in mistakes. It also passes published ResNet. This was the
+dataset the interim presentation flagged as the architecture's clearest weakness, and
+it is no longer a weakness. That is the story, and it does not depend on winning a
+comparison with XGBoost.
+
+\subsection{What ``lower bound, not ceiling'' means}
+
+Covertype's Optuna search had its \textbf{best trial at number 120 of 120}, and the
+objective was still improving --- $+3.50\%$ in the final quarter of the budget. The
+search was stopped by the compute budget, not by convergence.
+
+So $0.9686$ is ``the best we found in 120 trials'', and the curve was still rising
+when we stopped. A longer search would be expected to find better. Reporting it as
+the architecture's ceiling would understate it; reporting it as a lower bound is the
+accurate framing. The practical implication: we cannot say how good this architecture
+can get on Covertype, only that it is at least this good.
+
+\subsection{Which claims are statistically supported}
+
+\textbf{Supported:}
+\begin{itemize}
+  \item Held-out selection beats averaging the same experts: \textbf{6/6 datasets,
+        30/30 runs, pooled $p<0.0001$}. The strongest result in the project.
+  \item Learned training-time confidence weighting does not beat equal weighting:
+        $0/4$ datasets for softmax and for sigmoid, pooled $p = 0.65$ and $0.20$.
+  \item Gumbel-softmax weighting actively hurts: pooled $p=0.0056$, significant
+        losses on $2/4$ datasets.
+  \item The weighting advantage is ordered by expert blindness:
+        $\rho=-0.58$ ($p=0.007$) and $\rho=-0.52$ ($p=0.019$).
+  \item Per-dataset tuning improves $7$ of $8$ benchmarks.
+  \item PLR embeddings beat no embedding when $\sigma$ is tuned per dataset: $4/5$
+        datasets significant, pooled $p=0.00005$ \textit{(new, notebook 23)}.
+\end{itemize}
+
+\textbf{Observations and hypotheses --- present as such:}
+\begin{itemize}
+  \item That learner collusion is \emph{the} cause of the weighting null. We
+        demonstrate the null and the entropy behaviour; the causal attribution is an
+        inference from the literature, not something we isolated experimentally.
+  \item That $\tau$ is responsible for Gumbel's extra harm. Plausible, untested.
+  \item That diversity helps. Pooled $p = 0.0145$, but driven by Covertype, whose
+        baseline is depressed by a procedural artefact.
+  \item That Covertype would exceed XGBoost with a longer search. The trend supports
+        it; we did not run it.
+  \item That the trainable sparse layer beats greedy selection. $4/6$ wins,
+        $p = 0.0013$, mean $+0.21\%$ --- but it loses to \texttt{greedy\_online} on
+        $4/6$, and the $\lambda=0$ variant that beat it was found post hoc.
+\end{itemize}
+
+\newpage
+% =====================================================================
+\section{The main takeaway}
+% =====================================================================
+
+\subsection{The strongest experimental finding}
+
+\begin{keybox}
+\textbf{Rebuilding the ensemble by greedy selection on held-out data beats averaging
+all sixteen experts on 6 of 6 datasets and 30 of 30 individual runs (pooled Wilcoxon
+$p < 0.0001$), while discarding roughly two thirds of the experts.}
+\end{keybox}
+
+It is the only unanimous result in the project. Nothing else is close: the weighting
+experiments are nulls, diversity is mixed and dataset-dependent, the trainable layer
+is a $0.21\%$ refinement, and the embedding work is positive but modest.
+
+\subsection{Which is the main contribution?}
+
+\textbf{The validation-based selection strategy.} Ranking the three candidates:
+
+\begin{center}
+\begin{tabular}{p{3.6cm}p{5.0cm}p{5.3cm}}
+\toprule
+\textbf{Candidate} & \textbf{Evidence} & \textbf{Assessment} \\
+\midrule
+Selection strategy & $6/6$, $30/30$, $p<0.0001$; mechanism understood; cheap & \textbf{The contribution.} Unanimous, explained, and transferable to any ensemble. \\
+Improved aggregation & $0/4$ for weighting; $+0.21\%$ for the trainable layer & A well-characterised \textbf{negative result} --- valuable, but not a contribution of method. \\
+Per-dataset tuning & $7/8$ improve; Covertype $0.9324 \to 0.9686$ & The biggest \emph{numbers}, but standard practice. It answers ``how good can this get'', which we promised, rather than contributing an idea. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Tuning produced the headline figure and should be presented that way --- but as
+engineering, not as a research finding. Selection is the finding.
+
+\subsection{Explaining the diversity / selection split clearly}
+
+The cleanest framing, which also explains why the two results are not in tension:
+
+\begin{keybox}
+\textbf{Diversity changes what is in the pool. Selection changes what you do with the
+pool. Our evidence says the second matters and the first mostly does not.}
+
+Making the experts different did not reliably help --- $2$ wins, $2$ losses, $2$ ties,
+pooled $p=0.58$ --- because random hyperparameters produce \emph{worse} experts about
+as often as \emph{usefully different} ones. Choosing which experts to keep helped
+every single time, on every dataset and every seed.
+
+And the two interact in a way that explains the large numbers on slide 9: diversity's
+main effect was to create poor experts, which gave selection more to remove. That is
+why selection gains $+9.97\%$ on the diverse pool and essentially nothing on the
+identical one.
+\end{keybox}
+
+\subsection{If you have only thirty seconds}
+
+\begin{enumerate}[label=\arabic*.]
+  \item We asked whether anything beats averaging the experts.
+  \item Learning the weights \emph{during} training never does --- four
+        parameterisations, four nulls, and one that actively hurts. The reason is that
+        the weights are fitted on the same data as the experts, so they learn a
+        division of the training set that does not exist outside it.
+  \item Choosing the experts \emph{after} training, on held-out data, always does ---
+        $6/6$ datasets, $30/30$ runs, two thirds of the experts thrown away.
+  \item Tuning each dataset separately closed the architecture's worst gap: Covertype
+        $0.9324 \to 0.9686$, matching tuned XGBoost and passing published ResNet.
+  \item The general lesson: it is not the aggregation rule that matters, it is which
+        data you fit it on.
+\end{enumerate}
+
+\vfill
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.4em]
+{\small All figures traceable to \texttt{v4/*.py}, \texttt{v4\_server/*.ipynb} and
+\texttt{v4/results/}. Prepared as Q\&A preparation; not for distribution outside the
+team.}
+\end{center}
+
+\end{document}

@@ -1,0 +1,14 @@
+02:54:09 device: cuda (NVIDIA RTX A4000) | keys=['YE'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+02:54:09 5 expert trainings (skipped where saved outputs exist: REUSE=True)
+02:54:19   hetero.py    exit 0, 12 PASS, 0 FAIL
+02:54:27   stacking.py  exit 0, 9 PASS, 0 FAIL
+02:54:27 self-tests passed
+02:54:42 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+02:54:42 5 jobs on 3 workers (cuda) ...
+03:14:38   [  1/5] hetero YE seed 0  greedy 8.8070[7]  caruana 8.8001[8]  layer_l1 8.7988[8]  layer_adaptive 8.8114[4]  layer_perf 8.8019[8]  (train 19.7 min, fit 0.1 min)  elapsed 19.9 min
+03:17:05   [  2/5] hetero YE seed 1  greedy 8.8365[6]  caruana 8.8326[8]  layer_l1 8.8314[8]  layer_adaptive 8.8554[4]  layer_perf 8.8343[7]  (train 22.1 min, fit 0.2 min)  elapsed 22.4 min
+03:17:05   [  3/5] hetero YE seed 2  greedy 8.8869[4]  caruana 8.8735[7]  layer_l1 8.8754[7]  layer_adaptive 8.9137[4]  layer_perf 8.8832[7]  (train 19.7 min, fit 0.1 min)  elapsed 22.4 min
+03:30:21   [  4/5] hetero YE seed 3  greedy 8.8408[3]  caruana 8.8298[5]  layer_l1 8.8359[5]  layer_adaptive 8.8426[3]  layer_perf 8.8425[4]  (train 15.6 min, fit 0.1 min)  elapsed 35.6 min
+03:31:16   [  5/5] hetero YE seed 4  greedy 8.8276[4]  caruana 8.8244[5]  layer_l1 8.8280[5]  layer_adaptive 8.8281[4]  layer_perf 8.8320[5]  (train 16.5 min, fit 0.1 min)  elapsed 36.6 min
+03:31:16 all jobs done in 36.6 min
+03:31:16 max |relative difference| to notebook 20: 0.000%  (small = same experts; GPU kernels are not bit-deterministic)

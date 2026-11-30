@@ -1,0 +1,61 @@
+{
+  "dataset": "YE",
+  "label": "YearPredictionMSD",
+  "arm": "none",
+  "seed": 3,
+  "source": "reproduced",
+  "source_ref": "notebook 23 (TabPack embedding vs PLR)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "att": {
+      "embed_dim": 32,
+      "num_heads": 4,
+      "attn_depth": 2,
+      "ff_mult": 4,
+      "dropout": 0.1,
+      "need_weights": false
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "embedding_mode": "none",
+    "sigma": 0.0,
+    "d_embedding": 8,
+    "n_frequencies": 16
+  },
+  "n_parameters": 26241,
+  "run_stats": {
+    "best_epoch": 11,
+    "epochs_run": 31,
+    "sec_per_epoch": 3.2968970883277153,
+    "gate": null
+  },
+  "metrics": {
+    "val": {
+      "rmse": 8.583097205076085
+    },
+    "test": {
+      "rmse": 8.835736181781499
+    }
+  },
+  "champion_metric": "test_rmse",
+  "champion_value": 8.835736181781499,
+  "higher_is_better": false,
+  "time_seconds": 102.20380973815918,
+  "checkpoint": null
+}

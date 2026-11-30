@@ -1,0 +1,57 @@
+\contentsline {section}{\numberline {1}Four slide claims that needed correcting}{3}{section.1}%
+\contentsline {section}{\numberline {2}Gumbel-Softmax: what it is and why it lost}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}What it is, and how it differs from standard softmax}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Why add the noise?}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The role of $\tau $}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}How it is implemented}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}What the results say}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Why it hurt: the entropy data gives the mechanism}{7}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}``Lower entropy yet still fails'' --- resolving the apparent paradox}{8}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Implementation, hyperparameter, or genuine limitation?}{8}{subsection.2.8}%
+\contentsline {section}{\numberline {3}The overlap graph: what it measures and where it comes from}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Where the numbers come from}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}What the measure is}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}The values, and why they exceed the feature fraction}{10}{subsection.3.3}%
+\contentsline {section}{\numberline {4}The $p$-value and correlation on slide 6}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}What was computed}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}What $\rho = -0.58$ means, and why it is negative}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}What statistical significance means here}{13}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Why the trend is significant but no single point is}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Provenance of every number on slides 5--9}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Master trace table}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}How weight entropy is calculated}{14}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Which statistical tests were used}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Are all results on the same splits, seeds and metrics?}{15}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Covertype vs YearPredictionMSD}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}The two datasets are structurally very different}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Why Covertype improves so much}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Why YearPredictionMSD barely moves}{17}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Is it just classification vs regression?}{18}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}How the metric affects interpretation}{18}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Why selection helps Covertype so much --- and the caveat}{18}{subsection.6.6}%
+\contentsline {section}{\numberline {7}Diverse vs identical experts (slide 8)}{20}{section.7}%
+\contentsline {subsection}{\numberline {7.1}What counts as a win, loss or tie}{20}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}The pooled $p = 0.58$}{20}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Why diversity fails to produce consistent improvements}{20}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Why excluding Covertype makes diversity vanish}{21}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}So is expert diversity insufficient on its own?}{21}{subsection.7.5}%
+\contentsline {section}{\numberline {8}What ``6.8 experts'' means}{22}{section.8}%
+\contentsline {subsection}{\numberline {8.1}It is a mean over seeds --- and over something subtler}{22}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Why an expert can appear more than once}{22}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}How selection decides when to stop}{22}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Why a third of the experts beats all 16}{23}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}What this says about individual expert contribution}{23}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Why held-out selection works where training-time weighting fails}{24}{section.9}%
+\contentsline {subsection}{\numberline {9.1}The difference in one table}{24}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}How learner collusion explains the failure}{24}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Why the same idea works after training}{24}{subsection.9.3}%
+\contentsline {section}{\numberline {10}How to describe the final performance claims}{26}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Covertype $0.9686$ against tuned XGBoost $0.9689$}{26}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Why it is nonetheless a major result}{26}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}What ``lower bound, not ceiling'' means}{26}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Which claims are statistically supported}{26}{subsection.10.4}%
+\contentsline {section}{\numberline {11}The main takeaway}{28}{section.11}%
+\contentsline {subsection}{\numberline {11.1}The strongest experimental finding}{28}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Which is the main contribution?}{28}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Explaining the diversity / selection split clearly}{28}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}If you have only thirty seconds}{28}{subsection.11.4}%

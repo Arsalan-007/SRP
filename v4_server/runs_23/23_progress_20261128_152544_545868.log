@@ -1,0 +1,26 @@
+15:25:44 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | seeds=2 | epochs<=3 patience=2 | 3 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261128_152544_545868.log
+15:25:44 PLR sigmas [0.1] | tabpack sigmas [0.6] -> 3 arms, 12 runs total | reuse existing results: True
+15:25:44 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+15:25:56   embeddings.py    exit 0, 15 PASS, 0 FAIL
+15:26:01   model.py         exit 0, 29 PASS, 0 FAIL
+15:26:01 self-tests passed
+15:26:02 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+15:26:03 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+15:26:03 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+15:26:03 12 runs: 0 reused from disk, 12 to train on 3 workers (cuda) ...
+15:26:13   [  1/12] CA none           seed 0  val 0.9513  test 1.0057  best epoch   3/  3  (0.1 min)  elapsed 0.2 min
+15:26:13   [  2/12] CA none           seed 1  val 0.8374  test 0.8760  best epoch   3/  3  (0.1 min)  elapsed 0.2 min
+15:26:14   [  3/12] CA periodic@0.1   seed 0  val 1.1111  test 1.1704  best epoch   3/  3  (0.1 min)  elapsed 0.2 min
+15:26:14   [  4/12] CA periodic@0.1   seed 1  val 1.0781  test 1.1352  best epoch   3/  3  (0.0 min)  elapsed 0.2 min
+15:26:14   [  5/12] CA tabpack@0.6    seed 0  val 1.1232  test 1.1815  best epoch   2/  3  gate 0.0052  (0.0 min)  elapsed 0.2 min
+15:26:14   [  6/12] CA tabpack@0.6    seed 1  val 1.1231  test 1.1799  best epoch   3/  3  gate 0.0033  (0.0 min)  elapsed 0.2 min
+15:26:15   [  7/12] AD none           seed 0  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.2 min
+15:26:15   [  8/12] AD none           seed 1  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.2 min
+15:26:15   [  9/12] AD periodic@0.1   seed 0  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.2 min
+15:26:15   [ 10/12] AD periodic@0.1   seed 1  val 0.7613  test 0.7493  best epoch   3/  3  (0.0 min)  elapsed 0.2 min
+15:26:15   [ 11/12] AD tabpack@0.6    seed 0  val 0.7613  test 0.7493  best epoch   3/  3  gate 0.0083  (0.0 min)  elapsed 0.2 min
+15:26:15   [ 12/12] AD tabpack@0.6    seed 1  val 0.7613  test 0.7493  best epoch   3/  3  gate 0.0081  (0.0 min)  elapsed 0.2 min
+15:26:15 12 run(s) trained in 0.2 min; 0 reused -> 12 rows
+15:26:15 WARNING: 12 run(s) may be undertrained (best epoch near the 3-epoch cap).
+15:26:15 NOTE: PLR's chosen sigma is at the edge of its grid on ['CA', 'AD'] -- the optimum may lie outside [0.1]; widen it before drawing conclusions about PLR's ceiling.
+15:26:15 NOTE: tabpack's chosen sigma is at the edge of its grid on ['CA', 'AD'] -- the optimum may lie outside [0.6]; widen it before drawing conclusions about tabpack's ceiling.

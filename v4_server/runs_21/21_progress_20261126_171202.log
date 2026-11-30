@@ -1,0 +1,20 @@
+17:12:02 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD', 'JA', 'HI', 'YE', 'CO'] | pools=['hetero'] | seeds=5 | epochs<=400 patience=20 | CV 5 folds x 21 lambdas | 3 workers
+17:12:02 30 expert trainings (skipped where saved outputs exist: REUSE=True)
+17:12:15   hetero.py    exit 0, 12 PASS, 0 FAIL
+17:12:24   stacking.py  exit 0, 9 PASS, 0 FAIL
+17:12:24 self-tests passed
+17:12:25 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:12:26 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:12:28 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+17:12:29 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+17:12:43 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+17:12:51 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+17:12:51 30 jobs on 3 workers (cuda) ...
+17:13:06   [  1/30] hetero YE seed 0  greedy 8.8070[7]  caruana 8.8001[8]  layer_l1 8.7988[8]  layer_adaptive 8.8114[4]  layer_perf 8.8019[8]  (train 19.7 min [reused], fit 0.2 min)  elapsed 0.2 min
+17:13:06   [  2/30] hetero YE seed 1  greedy 8.8365[6]  caruana 8.8326[8]  layer_l1 8.8314[8]  layer_adaptive 8.8554[4]  layer_perf 8.8343[7]  (train 22.1 min [reused], fit 0.2 min)  elapsed 0.2 min
+17:13:06   [  3/30] hetero YE seed 2  greedy 8.8869[4]  caruana 8.8735[7]  layer_l1 8.8754[7]  layer_adaptive 8.9137[4]  layer_perf 8.8832[7]  (train 19.7 min [reused], fit 0.1 min)  elapsed 0.2 min
+17:13:09   [  4/30] hetero YE seed 3  greedy 8.8408[3]  caruana 8.8298[5]  layer_l1 8.8359[5]  layer_adaptive 8.8426[3]  layer_perf 8.8425[4]  (train 15.6 min [reused], fit 0.1 min)  elapsed 0.3 min
+17:13:15   [  5/30] hetero YE seed 4  greedy 8.8276[4]  caruana 8.8244[5]  layer_l1 8.8280[5]  layer_adaptive 8.8281[4]  layer_perf 8.8320[5]  (train 16.5 min [reused], fit 0.1 min)  elapsed 0.4 min
+17:40:37   [  6/30] hetero CO seed 0  greedy 0.8679[2]  caruana 0.8700[3]  layer_l1 0.8765[6]  layer_adaptive 0.8766[5]  layer_perf 0.8764[6]  (train 55.8 min [reused], fit 27.5 min)  elapsed 27.8 min
+17:42:03   [  7/30] hetero CO seed 1  greedy 0.8717[3]  caruana 0.8718[3]  layer_l1 0.8770[7]  layer_adaptive 0.8763[5]  layer_perf 0.8769[6]  (train 79.6 min [reused], fit 28.9 min)  elapsed 29.2 min
+17:42:03   [  8/30] hetero CO seed 2  greedy 0.8713[3]  caruana 0.8705[4]  layer_l1 0.8763[6]  layer_adaptive 0.8758[4]  layer_perf 0.8759[4]  (train 65.0 min [reused], fit 27.1 min)  elapsed 29.2 min

@@ -1,0 +1,60 @@
+19:03:40 device: cuda (NVIDIA RTX A4000) | keys=['CO'] | seeds=10 | epochs<=400 patience=20 | 8 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261129_190340_999125.log
+19:03:40 PLR sigmas [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0] | tabpack sigmas [0.6] -> 9 arms, 90 runs total | reuse existing results: True
+19:03:46   embeddings.py    exit 0, 15 PASS, 0 FAIL
+19:03:50   model.py         exit 0, 29 PASS, 0 FAIL
+19:03:50 self-tests passed
+19:03:54 [large ] CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+19:03:55 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+19:03:55 90 runs: 42 reused from disk, 48 to train on 8 workers (cuda) ...
+19:52:05   [ 43/90] CO periodic@0.1   seed 2  val 0.9505  test 0.9503  best epoch 312/332  (48.1 min)  elapsed 48.2 min
+19:52:05   [ 44/90] CO periodic@0.1   seed 3  val 0.9473  test 0.9476  best epoch 136/156  (26.3 min)  elapsed 48.2 min
+19:52:49   [ 45/90] CO periodic@0.1   seed 4  val 0.9499  test 0.9499  best epoch 318/338  (48.8 min)  elapsed 48.9 min
+19:52:49   [ 46/90] CO periodic@0.1   seed 5  val 0.9505  test 0.9495  best epoch 277/297  (43.9 min)  elapsed 48.9 min
+19:52:49   [ 47/90] CO periodic@0.1   seed 6  val 0.9461  test 0.9464  best epoch 166/186  (30.0 min)  elapsed 48.9 min
+19:52:49   [ 48/90] CO periodic@0.1   seed 7  val 0.9507  test 0.9505  best epoch 274/294  (43.3 min)  elapsed 48.9 min
+19:52:49   [ 49/90] CO periodic@0.1   seed 8  val 0.9519  test 0.9508  best epoch 227/247  (37.5 min)  elapsed 48.9 min
+19:52:49   [ 50/90] CO periodic@0.1   seed 9  val 0.9506  test 0.9509  best epoch 273/293  (43.2 min)  elapsed 48.9 min
+20:02:41   [ 51/90] CO periodic@0.3   seed 0  val 0.9539  test 0.9530  best epoch 241/261  (32.4 min)  elapsed 58.8 min
+20:02:41   [ 52/90] CO periodic@0.3   seed 1  val 0.9539  test 0.9539  best epoch 192/212  (26.3 min)  elapsed 58.8 min
+20:15:50   [ 53/90] CO periodic@0.3   seed 2  val 0.9538  test 0.9538  best epoch 257/277  (34.3 min)  elapsed 71.9 min
+20:18:22   [ 54/90] CO periodic@0.3   seed 3  val 0.9546  test 0.9543  best epoch 231/251  (31.1 min)  elapsed 74.4 min
+20:18:22   [ 55/90] CO periodic@0.3   seed 4  val 0.9498  test 0.9506  best epoch 169/189  (23.4 min)  elapsed 74.4 min
+20:18:22   [ 56/90] CO periodic@0.3   seed 5  val 0.9521  test 0.9524  best epoch 198/218  (27.1 min)  elapsed 74.4 min
+20:18:22   [ 57/90] CO periodic@0.3   seed 6  val 0.9515  test 0.9518  best epoch 131/151  (18.7 min)  elapsed 74.4 min
+20:18:22   [ 58/90] CO periodic@0.3   seed 7  val 0.9526  test 0.9525  best epoch 185/205  (25.4 min)  elapsed 74.4 min
+20:26:45   [ 59/90] CO periodic@0.3   seed 8  val 0.9527  test 0.9532  best epoch 193/213  (26.4 min)  elapsed 82.8 min
+20:32:20   [ 60/90] CO periodic@0.3   seed 9  val 0.9533  test 0.9529  best epoch 219/239  (29.6 min)  elapsed 88.4 min
+20:44:37   [ 61/90] CO periodic@0.5   seed 0  val 0.9551  test 0.9552  best epoch 254/274  (33.9 min)  elapsed 100.7 min
+20:44:37   [ 62/90] CO periodic@0.5   seed 1  val 0.9563  test 0.9560  best epoch 208/228  (28.3 min)  elapsed 100.7 min
+20:44:37   [ 63/90] CO periodic@0.5   seed 2  val 0.9541  test 0.9541  best epoch 208/228  (28.3 min)  elapsed 100.7 min
+20:56:13   [ 64/90] CO periodic@0.5   seed 3  val 0.9559  test 0.9551  best epoch 306/326  (40.4 min)  elapsed 112.3 min
+20:56:13   [ 65/90] CO periodic@0.5   seed 4  val 0.9518  test 0.9514  best epoch 153/173  (21.4 min)  elapsed 112.3 min
+20:56:13   [ 66/90] CO periodic@0.5   seed 5  val 0.9533  test 0.9522  best epoch 159/179  (22.2 min)  elapsed 112.3 min
+20:57:14   [ 67/90] CO periodic@0.5   seed 6  val 0.9555  test 0.9556  best epoch 226/246  (30.5 min)  elapsed 113.3 min
+21:09:46   [ 68/90] CO periodic@0.5   seed 7  val 0.9568  test 0.9552  best epoch 282/302  (37.4 min)  elapsed 125.8 min
+21:13:47   [ 69/90] CO periodic@0.5   seed 8  val 0.9553  test 0.9562  best epoch 260/280  (34.7 min)  elapsed 129.9 min
+21:13:47   [ 70/90] CO periodic@0.5   seed 9  val 0.9532  test 0.9532  best epoch 146/166  (20.6 min)  elapsed 129.9 min
+21:13:47   [ 71/90] CO periodic@1     seed 0  val 0.9553  test 0.9547  best epoch 200/220  (27.2 min)  elapsed 129.9 min
+21:13:47   [ 72/90] CO periodic@1     seed 1  val 0.9554  test 0.9548  best epoch 167/187  (23.2 min)  elapsed 129.9 min
+21:13:47   [ 73/90] CO periodic@1     seed 2  val 0.9545  test 0.9543  best epoch 199/219  (27.1 min)  elapsed 129.9 min
+21:17:40   [ 74/90] CO periodic@1     seed 3  val 0.9553  test 0.9554  best epoch 154/174  (21.4 min)  elapsed 133.7 min
+21:18:32   [ 75/90] CO periodic@1     seed 4  val 0.9528  test 0.9524  best epoch 153/173  (21.3 min)  elapsed 134.6 min
+21:31:06   [ 76/90] CO periodic@1     seed 5  val 0.9557  test 0.9550  best epoch 240/260  (30.8 min)  elapsed 147.2 min
+21:31:06   [ 77/90] CO periodic@1     seed 6  val 0.9549  test 0.9546  best epoch 170/190  (22.5 min)  elapsed 147.2 min
+21:31:06   [ 78/90] CO periodic@1     seed 7  val 0.9540  test 0.9545  best epoch 149/169  (20.0 min)  elapsed 147.2 min
+21:42:27   [ 79/90] CO periodic@1     seed 8  val 0.9565  test 0.9568  best epoch 272/292  (32.7 min)  elapsed 158.5 min
+21:42:27   [ 80/90] CO periodic@1     seed 9  val 0.9550  test 0.9558  best epoch 186/206  (23.5 min)  elapsed 158.5 min
+21:55:58   [ 81/90] CO tabpack@0.6    seed 0  val 0.9484  test 0.9469  best epoch 380/400  gate 0.2523  (42.2 min)  elapsed 172.1 min
+21:55:58   [ 82/90] CO tabpack@0.6    seed 1  val 0.9424  test 0.9423  best epoch 183/203  gate 0.2836  (22.0 min)  elapsed 172.1 min
+21:56:51   [ 83/90] CO tabpack@0.6    seed 2  val 0.9461  test 0.9465  best epoch 349/369  gate 0.2500  (38.3 min)  elapsed 172.9 min
+21:58:18   [ 84/90] CO tabpack@0.6    seed 3  val 0.9487  test 0.9483  best epoch 283/303  gate 0.2645  (30.5 min)  elapsed 174.4 min
+21:59:57   [ 85/90] CO tabpack@0.6    seed 4  val 0.9459  test 0.9448  best epoch 291/311  gate 0.2622  (31.0 min)  elapsed 176.0 min
+22:07:55   [ 86/90] CO tabpack@0.6    seed 5  val 0.9474  test 0.9464  best epoch 399/400  gate 0.2464  (36.8 min)  elapsed 184.0 min
+22:07:55   [ 87/90] CO tabpack@0.6    seed 6  val 0.9438  test 0.9436  best epoch 236/256  gate 0.2796  (24.9 min)  elapsed 184.0 min
+22:13:07   [ 88/90] CO tabpack@0.6    seed 7  val 0.9478  test 0.9467  best epoch 377/397  gate 0.2588  (33.4 min)  elapsed 189.2 min
+22:15:57   [ 89/90] CO tabpack@0.6    seed 8  val 0.9477  test 0.9478  best epoch 397/400  gate 0.2559  (33.5 min)  elapsed 192.0 min
+22:20:04   [ 90/90] CO tabpack@0.6    seed 9  val 0.9467  test 0.9458  best epoch 315/335  gate 0.2616  (24.1 min)  elapsed 196.1 min
+22:20:04 48 run(s) trained in 196.1 min; 42 reused -> 90 rows
+22:20:04 WARNING: 9 run(s) may be undertrained (best epoch near the 400-epoch cap).
+22:20:04 NOTE: PLR's chosen sigma is at the edge of its grid on ['CO'] -- the optimum may lie outside [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0]; widen it before drawing conclusions about PLR's ceiling.
+22:20:04 NOTE: tabpack's chosen sigma is at the edge of its grid on ['CO'] -- the optimum may lie outside [0.6]; widen it before drawing conclusions about tabpack's ceiling.

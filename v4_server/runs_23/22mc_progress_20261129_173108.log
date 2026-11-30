@@ -1,0 +1,16 @@
+17:31:08 device: cuda (NVIDIA RTX A4000) | keys=['CA', 'AD'] | seeds=2 | epochs<=3 patience=2 | 3 workers | reuse=False
+17:31:08 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+17:31:20   hetero.py      exit 0, 12 PASS, 0 FAIL
+17:31:32   stacking.py    exit 0, 9 PASS, 0 FAIL
+17:32:03   pack.py        exit 0, 14 PASS, 0 FAIL
+17:32:08   selection.py   exit 0, 10 PASS, 0 FAIL
+17:32:19   coupling.py    exit 0, 11 PASS, 0 FAIL
+17:32:19 self-tests passed
+17:32:20 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+17:32:20 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+17:32:20 4 jobs on 3 workers (cuda) ...
+17:32:31   [  1/4] CA seed 0 meanpool 1.1704  meanpool_x2 1.1586  meanpool_x3 1.1312  hetero_online 1.0102  ncl 1.1743  partial 1.1346  hetero_uniform 1.1407  hetero_greedy 1.0208  (0.1 min)  elapsed 0.2 min
+17:32:31   [  2/4] CA seed 1 meanpool 1.1352  meanpool_x2 1.1278  meanpool_x3 1.1174  hetero_online 1.1667  ncl 1.1611  partial 1.1437  hetero_uniform 1.1783  hetero_greedy 1.1716  (0.1 min)  elapsed 0.2 min
+17:32:33   [  3/4] AD seed 0 meanpool 0.7493  meanpool_x2 0.7493  meanpool_x3 0.7493  hetero_online 0.7493  partial 0.7493  hetero_uniform 0.7493  hetero_greedy 0.7493  hetero_caruana 0.7493  (0.2 min)  elapsed 0.2 min
+17:32:37   [  4/4] AD seed 1 meanpool 0.7493  meanpool_x2 0.7493  meanpool_x3 0.7493  hetero_online 0.7493  partial 0.7493  hetero_uniform 0.7493  hetero_greedy 0.7493  hetero_caruana 0.7493  (0.1 min)  elapsed 0.3 min
+17:32:37 all jobs done in 0.3 min

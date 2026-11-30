@@ -1,0 +1,18 @@
+18:02:53 device: cpu (CPU only) | keys=['CA', 'AD', 'HI', 'JA', 'YE', 'FB', 'SA'] | seeds=10 | epochs<=400 patience=20 | 8 workers | log /media/homes/latif/SRP/v4/runs/23_progress_20261129_180253_2485969.log
+18:02:53 PLR sigmas [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0] | tabpack sigmas [0.6] -> 9 arms, 630 runs total | reuse existing results: True
+18:02:59   embeddings.py    exit 0, 15 PASS, 0 FAIL
+18:03:02   model.py         exit 0, 29 PASS, 0 FAIL
+18:03:02 self-tests passed
+18:03:02 [small ] CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+18:03:02 [small ] AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+18:03:03 [medium] HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+18:03:04 [medium] JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+18:03:16 [large ] YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+18:03:18 [medium] FB Facebook Comments  regression features=131 train=157,638 val=19,722 test=19,720
+18:03:29 [medium] SA Santander          binary     features=200 train=128,000 val=32,000 test=40,000  classes=2
+18:03:29 tabpack outputs exactly zero at init (the gate is shut); PLR does not. Cost per feature: PLR 280, tabpack 30.
+18:03:30 630 runs: 630 reused from disk, 0 to train on 8 workers (cpu) ...
+18:03:30 0 run(s) trained in 0.0 min; 630 reused -> 630 rows
+18:03:30 WARNING: 8 run(s) may be undertrained (best epoch near the 400-epoch cap).
+18:03:30 NOTE: PLR's chosen sigma is at the edge of its grid on ['AD', 'JA'] -- the optimum may lie outside [0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0]; widen it before drawing conclusions about PLR's ceiling.
+18:03:30 NOTE: tabpack's chosen sigma is at the edge of its grid on ['CA', 'AD', 'HI', 'JA', 'YE', 'FB', 'SA'] -- the optimum may lie outside [0.6]; widen it before drawing conclusions about tabpack's ceiling.

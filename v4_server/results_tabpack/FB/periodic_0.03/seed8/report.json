@@ -1,0 +1,61 @@
+{
+  "dataset": "FB",
+  "label": "Facebook Comments",
+  "arm": "periodic@0.03",
+  "seed": 8,
+  "source": "reproduced",
+  "source_ref": "notebook 23 (TabPack embedding vs PLR)",
+  "config": {
+    "ens": {
+      "num_learners": 16,
+      "hidden_dim": 16,
+      "embed_dim": 32,
+      "depth": 1,
+      "dropout": 0.1,
+      "activation": "gelu",
+      "feature_frac": 0.7,
+      "ensure_coverage": true,
+      "bias": true,
+      "shared": false
+    },
+    "att": {
+      "embed_dim": 32,
+      "num_heads": 4,
+      "attn_depth": 2,
+      "ff_mult": 4,
+      "dropout": 0.1,
+      "need_weights": false
+    },
+    "train": {
+      "epochs": 400,
+      "patience": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "weight_decay": 0.0001
+    },
+    "embedding_mode": "periodic",
+    "sigma": 0.03,
+    "d_embedding": 8,
+    "n_frequencies": 16
+  },
+  "n_parameters": 235209,
+  "run_stats": {
+    "best_epoch": 38,
+    "epochs_run": 58,
+    "sec_per_epoch": 4.095473988302823,
+    "gate": null
+  },
+  "metrics": {
+    "val": {
+      "rmse": 5.550695185931648
+    },
+    "test": {
+      "rmse": 5.736436314933914
+    }
+  },
+  "champion_metric": "test_rmse",
+  "champion_value": 5.736436314933914,
+  "higher_is_better": false,
+  "time_seconds": 237.53749132156372,
+  "checkpoint": null
+}

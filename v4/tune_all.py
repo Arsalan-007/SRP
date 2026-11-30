@@ -113,7 +113,8 @@ def _score(metrics: Dict, task: str, y_std: float) -> float:
 
 def tune_one(key: str, arm: str, out_root: Path, n_jobs: int, threads: int,
              final_seeds: int, final_epochs: int, final_patience: int,
-             budget: Dict, wide: bool, search_shared: bool, log_path: Path) -> Dict:
+             budget: Dict, wide: bool, search_shared: bool, log_path: Path,
+             embed_space: str = "default") -> Dict:
     """Search + final re-train for one (dataset, arm). Returns the summary dict."""
     out_dir = out_root / key / arm
     summary_path = out_dir / "summary.json"
@@ -148,7 +149,8 @@ def tune_one(key: str, arm: str, out_root: Path, n_jobs: int, threads: int,
                                    task=data.task, output_dim=data.output_dim, threads=threads,
                                    trial_epochs=epochs, trial_patience=patience,
                                    project_dir=PROJECT_DIR, wide=wide,
-                                   search_shared=search_shared, max_params=MAX_PARAMS)
+                                   search_shared=search_shared, max_params=MAX_PARAMS,
+                                   embed_space=embed_space)
             for w in range(n_jobs))
     search_min = (time.time() - t0) / 60
     study = load_study(study_name, storage)
@@ -175,6 +177,7 @@ def tune_one(key: str, arm: str, out_root: Path, n_jobs: int, threads: int,
                     dataset=key, label=data.label, arm=arm, seed=r["seed"],
                     source="reproduced", source_ref="tune_all.py (Optuna-tuned)",
                     config={"best_params": best, "wide": wide, "search_shared": search_shared,
+                            "embed_space": embed_space,
                             "trials": budget["trials"], "epochs": epochs, "patience": patience},
                     n_parameters=r["n_params"],
                     metrics={"test": {metric: s}},
@@ -255,6 +258,9 @@ def main(argv: List[str] = None) -> int:
     ap.add_argument("--trials", type=int, default=0, help="override the per-dataset budget")
     ap.add_argument("--narrow", action="store_true",
                     help="use the old hidden<=64 space (reproduces notebooks 09-19)")
+    ap.add_argument("--embed-space", choices=["default", "final"], default="default",
+                    help="'final' drops embedding_mode='none' and lowers the sigma floor to "
+                         "0.003, per notebook 23's 720-run sweep. Use a separate --out.")
     ap.add_argument("--no-shared", action="store_true",
                     help="do not let Optuna choose TabM-style weight sharing")
     ap.add_argument("--smoke", action="store_true",
@@ -301,7 +307,8 @@ def main(argv: List[str] = None) -> int:
             try:
                 summaries.append(tune_one(key, arm, out_root, n_jobs, a.threads, final_seeds,
                                           final_epochs, final_patience, budgets[key],
-                                          wide, search_shared, log_path))
+                                          wide, search_shared, log_path,
+                                          embed_space=a.embed_space))
             except Exception as e:                      # one dataset must not kill the run
                 _log(f"  {key}/{arm}: FAILED {type(e).__name__}: {e}", log_path)
         if a.xgboost:

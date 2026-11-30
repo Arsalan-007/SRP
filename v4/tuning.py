@@ -70,7 +70,7 @@ STEP3_DEFAULTS = {
 # Search space & model construction
 # ---------------------------------------------------------------------------
 def suggest_params(trial: optuna.Trial, arm: str, k_range=(2, 64), wide: bool = False,
-                   search_shared: bool = False) -> Dict:
+                   search_shared: bool = False, embed_space: str = "default") -> Dict:
     """Sample one configuration.
 
     wide: widen the capacity knobs (hidden_dim, embed_dim, depth, head width). The narrow
@@ -78,6 +78,12 @@ def suggest_params(trial: optuna.Trial, arm: str, k_range=(2, 64), wide: bool = 
         Covertype showed capacity is the binding constraint there (+1.73% from hidden
         16 -> 256, notebook 20), so a "what is the ceiling?" search must set wide=True —
         otherwise it reports the ceiling of the cap, not of the architecture.
+    embed_space: "default" is the space the completed tuning run used, kept so that run
+        reproduces. "final" applies what notebook 23 measured afterwards: sigma reaches down
+        to 0.003 (Jannis's optimum sat below the old 0.01 floor) and "none" is dropped,
+        because a controlled 720-run sweep found a periodic embedding beats no embedding on
+        7 of 8 benchmarks at p<0.0001 — the joint search only picked "none" on five of them
+        because it lacks the power to resolve a sub-1% effect while nine other knobs move.
     search_shared: let Optuna choose the TabM-style shared weight matrix with rank-1
         per-expert adapters (weak_learners.SharedWeightEnsemble) instead of independent
         experts. Notebook 20 found this wins on Covertype and loses on CA/HI, so the right
@@ -110,12 +116,16 @@ def suggest_params(trial: optuna.Trial, arm: str, k_range=(2, 64), wide: bool = 
     # Per-feature embeddings (embeddings.py) are now part of the architecture, so a real
     # hyperparameter search has to cover them too — searching everything else with the
     # embedding frozen at one setting would just find the best config FOR that setting.
-    p["embedding_mode"] = trial.suggest_categorical("embedding_mode", ["none", "linear", "periodic"])
+    if embed_space not in ("default", "final"):
+        raise ValueError(f"embed_space must be 'default' or 'final', got {embed_space!r}")
+    modes = ["linear", "periodic"] if embed_space == "final" else ["none", "linear", "periodic"]
+    lo_sigma = 0.003 if embed_space == "final" else 0.01
+    p["embedding_mode"] = trial.suggest_categorical("embedding_mode", modes)
     if p["embedding_mode"] != "none":
         p["d_embedding"] = trial.suggest_categorical("d_embedding", [4, 8, 16])
         if p["embedding_mode"] == "periodic":
             p["n_frequencies"] = trial.suggest_categorical("n_frequencies", [8, 16, 32])
-            p["sigma"] = trial.suggest_float("sigma", 0.01, 1.0, log=True)
+            p["sigma"] = trial.suggest_float("sigma", lo_sigma, 1.0, log=True)
     return p
 
 
@@ -267,7 +277,8 @@ def optuna_worker(arm: str, study_name: str, storage_path: str, n_trials: int, w
                   arrays: Dict[str, np.ndarray], task: str = "regression", output_dim: int = 1,
                   threads: int = 2, trial_epochs: int = 150, trial_patience: int = 15,
                   project_dir: Optional[str] = None, wide: bool = False,
-                  search_shared: bool = False, max_params: Optional[int] = None) -> int:
+                  search_shared: bool = False, max_params: Optional[int] = None,
+                  embed_space: str = "default") -> int:
     """Run `n_trials` trials of a shared study inside one worker process.
 
     max_params: prune before training any model above this parameter count. With wide=True
@@ -283,7 +294,8 @@ def optuna_worker(arm: str, study_name: str, storage_path: str, n_trials: int, w
     in_dim = data["Xtr"].shape[1]
 
     def objective(trial: optuna.Trial) -> float:
-        params = suggest_params(trial, arm, wide=wide, search_shared=search_shared)
+        params = suggest_params(trial, arm, wide=wide, search_shared=search_shared,
+                                embed_space=embed_space)
         model = build_model(arm, params, in_dim, seed=0, task=task, output_dim=output_dim)
         n_params = model.num_parameters()
         trial.set_user_attr("n_params", n_params)

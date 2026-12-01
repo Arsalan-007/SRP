@@ -1,6 +1,7 @@
 # figures_v2 — the deck's figures redrawn in the TabPFN-3.5 style
 
-Nothing in here is wired into any `.tex` file yet. The decks still use `figures/`.
+`alternate2_final_presentation.tex` uses these. The other decks and the poster still
+point at `figures/`, which is untouched.
 
 ## What changed
 
@@ -52,13 +53,14 @@ Notebooks 18 and 19 never wrote a CSV, so `figv2/data.py` reads their 100 and 80
 log lines back out of the stored notebook outputs. Those reproduce the printed verdicts
 (+4.25% / +1.94% / +0.11% on California, +0.19% / +0.04% / −0.16% on Higgs) exactly.
 
-## If you adopt these
+## What this changed in the deck
 
-The deck renders in Computer Modern Sans, because Metropolis under pdflatex cannot reach
-Fira. These are Lato. To make them match, add to the preamble:
-
-```latex
-\usepackage[default]{lato}
-```
-
-`lato.sty` is already installed here (`/usr/share/texlive/texmf-dist/tex/latex/lato/`).
+* `\usepackage[default,scale=0.95]{lato}` — the deck is now set in the same face as the
+  figures. The 0.95 keeps Lato's large x-height from costing a line on tight slides.
+* Palette is the figures' palette: `DeckNavy` `#101075` for the frame-title bar,
+  `DeckRose` `#B6698D` for the progress bar and `\alert{}`, `DeckInk` `#101010` for text.
+  It replaced the plum `#42213A` / `#BE1E64` pair.
+* The architecture slide's hand-written TikZ is gone, replaced by
+  `architecture_bee.pdf`. The six colours and the `tikz` package it needed went with it.
+* Figure aspect ratios were flattened (a title block and a legend above the axes cost
+  height a 4:3 slide does not have), and the `\includegraphics` widths retuned to match.

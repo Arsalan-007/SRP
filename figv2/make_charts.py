@@ -36,7 +36,7 @@ def final_model():
         rows.append((k, gb, pb, ge, gs))
     rows.sort(key=lambda r: -r[1])
 
-    fig, ax = plt.subplots(figsize=(9.4, 4.9))
+    fig, ax = plt.subplots(figsize=(9.4, 4.2))
     for i, (k, gb, pb, ge, gs) in enumerate(rows):
         sig = pb < 0.05
         ax.barh(i, gb, height=0.56, color=S.NAVY if sig else S.LAV,
@@ -74,7 +74,7 @@ EXPECT_FINAL = {"CA": 4.840, "AD": 0.213, "HI": 0.577, "JA": 0.342,
 
 # =====================================================================  2
 def final_sigma():
-    fig, ax = plt.subplots(figsize=(9.0, 4.0))
+    fig, ax = plt.subplots(figsize=(9.2, 3.3))
     rows = D.SIGMA
     for i, (k, sg, g) in enumerate(rows):
         live = g > 0.05
@@ -109,7 +109,7 @@ def final_sigma():
 # =====================================================================  3
 def final_combiners():
     rows = D.COMBINERS
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 4.2),
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 3.5),
                                  gridspec_kw={"wspace": 0.30})
     y = np.arange(len(rows))
     h = 0.34
@@ -158,7 +158,7 @@ def weighting_null():
             ("conf_sigmoid", "Sigmoid weights", S.ROSE),
             ("conf_gumbel", "Gumbel weights", S.YELLOW)]
 
-    fig, ax = plt.subplots(figsize=(9.8, 4.6))
+    fig, ax = plt.subplots(figsize=(10.0, 3.9))
     w = 0.19
     for j, (arm, lab, col) in enumerate(arms):
         xs, vs = [], []
@@ -214,7 +214,7 @@ def blindness():
     # column overlap between two experts drawing a fraction f of d columns
     overlap = {"CA": [28, 37, 75, 100], "HI": [22, 38, 71, 100]}
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.3),
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.6),
                              gridspec_kw={"wspace": 0.28})
     for ax, k in zip(axes, ["CA", "HI"]):
         means = []
@@ -254,7 +254,7 @@ EXPECT_BLIND = {("CA", 0.2): 4.247, ("CA", 0.4): 1.942, ("CA", 0.7): 0.105,
 def budget():
     ours = D.our_trials()
     keys = [k for k in ["CA", "AD", "CO", "JA", "HI", "FB", "SA", "YE"] if k in ours]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 4.3),
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.6, 3.6),
                                  gridspec_kw={"width_ratios": [2.3, 1],
                                               "wspace": 0.30})
     h = 0.34

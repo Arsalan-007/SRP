@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.10.29)  1 DEC 2026 18:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.10.29)  1 DEC 2026 18:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -878,15 +878,15 @@ Package caption Info: Hyperref support is turned off
 )
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 42.
+(hyperref)                removing `\\' on input line 43.
 
 LaTeX Font Info:    Trying to load font information for T1+lato-TLF on input li
-ne 46.
+ne 47.
 (/usr/share/texlive/texmf-dist/tex/latex/lato/T1lato-TLF.fd
 File: T1lato-TLF.fd 2019/06/24 Font definitions for T1/lato-TLF.
 )
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.40245pt on input line 47.
 
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
@@ -896,24 +896,24 @@ File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 (./alternate2_final_presentation.aux)
 \openout1 = `alternate2_final_presentation.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 46.
-LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -971,7 +971,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 46.
+Package hyperref Info: Link coloring OFF on input line 47.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -984,71 +984,71 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count355
 )
-LaTeX Info: Redefining \ref on input line 46.
-LaTeX Info: Redefining \pageref on input line 46.
-LaTeX Info: Redefining \nameref on input line 46.
+LaTeX Info: Redefining \ref on input line 47.
+LaTeX Info: Redefining \pageref on input line 47.
+LaTeX Info: Redefining \nameref on input line 47.
 
 (./alternate2_final_presentation.out) (./alternate2_final_presentation.out)
 \@outlinefile=\write5
 \openout5 = `alternate2_final_presentation.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 46.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 46.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 47.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 46.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 46.
+(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 46.
+(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 46.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 46.
+(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 46.
+(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 46.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 46.
+(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 46.
+(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 46.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 46.
+(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 46.
+(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 46.
+(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 46.
+(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 46.
+(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 46.
+(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 46.
+(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 46.
+(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 46.
+(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 46.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 46.
+(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 47.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 47.
 LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 46
+(Font)              `pureletters' in the math version `normal' on input line 47
 .
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  T1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 46
+(Font)                  T1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 47
 .
 LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `bold' on input line 46.
+(Font)              `pureletters' in the math version `bold' on input line 47.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 46
+(Font)                  T1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 47
 .
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
 (Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
-ut line 46.
+ut line 47.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -1080,45 +1080,45 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
  (./alternate2_final_presentation.nav)
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 46.
+(Font)              scaled to size 5.69998pt on input line 47.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 7.59998pt on input line 47.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 48.
+(Font)              scaled to size 13.67995pt on input line 49.
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 48.
+(Font)              scaled to size 13.67995pt on input line 49.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 48.
+(Font)              scaled to size 11.39996pt on input line 49.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 48.
+(Font)              scaled to size 9.49997pt on input line 49.
 
-Overfull \vbox (15.63992pt too high) detected at line 48
+Overfull \vbox (15.63992pt too high) detected at line 49
  []
 
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 63.
+(Font)              scaled to size 11.39996pt on input line 64.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 4.0pt on input line 63.
+(Font)              scaled to size 3.79999pt on input line 64.
  [2
 
 ]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 66.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 67.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 66.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 67.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
-ut line 66.
+ut line 67.
 
 (/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
@@ -1128,17 +1128,17 @@ thkerncmss.
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+lato-TLF on input l
-ine 79.
+ine 80.
  (/usr/share/texlive/texmf-dist/tex/latex/lato/TS1lato-TLF.fd
 File: TS1lato-TLF.fd 2019/06/24 Font definitions for TS1/lato-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/lato-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 79.
+(Font)              scaled to size 10.40245pt on input line 80.
  [4
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 10.95pt on input line 96.
+(Font)              scaled to size 10.40245pt on input line 97.
  [5
 
 ]
@@ -1148,50 +1148,31 @@ LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 6.0pt on input line 147.
+(Font)              scaled to size 5.69998pt on input line 148.
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--147
-[]\T1/lato-TLF/b/n/6 FT-Transformer \T1/lato-TLF/m/n/6 (Gor-ish-niy
+Underfull \hbox (badness 3536) in paragraph at lines 148--148
+[]\T1/lato-TLF/b/n/6 PLR em-bed-dings \T1/lato-TLF/m/n/6 (Gor-ish-niy
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--147
-[]\T1/lato-TLF/b/n/6 TabM \T1/lato-TLF/m/n/6 (Gor-ish-niy et al.
- []
-
-
-Underfull \hbox (badness 3482) in paragraph at lines 147--147
-[]\T1/lato-TLF/b/n/6 Learner col-lu-sion \T1/lato-TLF/m/n/6 (Jef-fares
- []
-
-
-Underfull \hbox (badness 3260) in paragraph at lines 147--147
-[]\T1/lato-TLF/b/n/6 Ensemble se-lec-tion \T1/lato-TLF/m/n/6 (Caru-
- []
-
-
-Underfull \hbox (badness 6542) in paragraph at lines 147--147
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
 []\T1/lato-TLF/b/n/6 TabPack \T1/lato-TLF/m/n/6 (Gor-ish-niy et al.
  []
 
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 147.
+(Font)              scaled to size 8.54997pt on input line 148.
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 9.0pt on input line 147.
+(Font)              scaled to size 8.54997pt on input line 148.
 [8
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 173.
+(Font)              scaled to size 9.49997pt on input line 174.
 LaTeX Font Info:    Font shape `TS1/lato-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 173.
+(Font)              scaled to size 9.49997pt on input line 174.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/it' will be
-(Font)              scaled to size 10.0pt on input line 173.
-
-Overfull \vbox (11.58766pt too high) detected at line 173
- []
-
-[9
+(Font)              scaled to size 9.49997pt on input line 174.
+ [9
 
 ] [10
 
@@ -1201,132 +1182,117 @@ Overfull \vbox (11.58766pt too high) detected at line 173
 
 ] [13
 
-]
-Overfull \vbox (0.89395pt too high) detected at line 256
- []
-
-[14
+] [14
 
 ]
 <figures_v2/architecture_bee.pdf, id=136, 608.15205pt x 437.37802pt>
 File: figures_v2/architecture_bee.pdf Graphic file (type pdf)
 <use figures_v2/architecture_bee.pdf>
 Package pdftex.def Info: figures_v2/architecture_bee.pdf  used on input line 26
-6.
-(pdftex.def)             Requested size: 268.89615pt x 193.38792pt.
+7.
+(pdftex.def)             Requested size: 243.37714pt x 175.03487pt.
+ [15
 
-Overfull \vbox (17.29192pt too high) detected at line 266
- []
-
-[15
-
- <./figures_v2/architecture_bee.pdf>] [16
+ <./figures_v2/architecture_bee.pdf>]
+[16
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 319.
+(Font)              scaled to size 6.64998pt on input line 320.
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/n' will be
-(Font)              scaled to size 5.0pt on input line 319.
+(Font)              scaled to size 4.74998pt on input line 320.
  [17
 
 ] [18
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 348.
+(Font)              scaled to size 7.59998pt on input line 349.
  [19
 
 ]
-<figures_v2/final_weighting_null.pdf, id=314, 597.47214pt x 391.70845pt>
+<figures_v2/final_weighting_null.pdf, id=314, 608.67403pt x 338.9264pt>
 File: figures_v2/final_weighting_null.pdf Graphic file (type pdf)
 <use figures_v2/final_weighting_null.pdf>
 Package pdftex.def Info: figures_v2/final_weighting_null.pdf  used on input lin
-e 360.
-(pdftex.def)             Requested size: 276.559pt x 181.31174pt.
-
-Overfull \vbox (33.89908pt too high) detected at line 360
- []
-
-[20
+e 361.
+(pdftex.def)             Requested size: 251.97993pt x 140.30534pt.
+ [20
 
  <./figures_v2/final_weighting_null.pdf>] [21
 
 ]
-<figures_v2/feature_frac_sweep.pdf, id=403, 626.48991pt x 330.27094pt>
+<figures_v2/feature_frac_sweep.pdf, id=403, 637.22699pt x 289.75926pt>
 File: figures_v2/feature_frac_sweep.pdf Graphic file (type pdf)
 <use figures_v2/feature_frac_sweep.pdf>
 Package pdftex.def Info: figures_v2/feature_frac_sweep.pdf  used on input line 
-408.
-(pdftex.def)             Requested size: 172.08157pt x 90.71643pt.
+409.
+(pdftex.def)             Requested size: 208.95485pt x 95.01512pt.
  [22
 
  <./figures_v2/feature_frac_sweep.pdf>] [23
 
 ]
-<figures_v2/final_combiners.pdf, id=489, 648.6433pt x 343.42914pt>
+<figures_v2/final_combiners.pdf, id=489, 648.6433pt x 296.29533pt>
 File: figures_v2/final_combiners.pdf Graphic file (type pdf)
 <use figures_v2/final_combiners.pdf>
-Package pdftex.def Info: figures_v2/final_combiners.pdf  used on input line 454
+Package pdftex.def Info: figures_v2/final_combiners.pdf  used on input line 455
 .
-(pdftex.def)             Requested size: 221.24907pt x 117.14165pt.
+(pdftex.def)             Requested size: 215.10196pt x 98.25699pt.
 
-Overfull \vbox (23.68535pt too high) detected at line 454
+Overfull \vbox (2.96564pt too high) detected at line 455
  []
 
 [24
 
  <./figures_v2/final_combiners.pdf>]
-<figures_v2/final_sigma.pdf, id=579, 594.7987pt x 304.75697pt>
+<figures_v2/final_sigma.pdf, id=579, 606.00058pt x 262.29762pt>
 File: figures_v2/final_sigma.pdf Graphic file (type pdf)
 <use figures_v2/final_sigma.pdf>
-Package pdftex.def Info: figures_v2/final_sigma.pdf  used on input line 475.
-(pdftex.def)             Requested size: 178.22868pt x 91.3162pt.
+Package pdftex.def Info: figures_v2/final_sigma.pdf  used on input line 476.
+(pdftex.def)             Requested size: 184.3758pt x 79.80254pt.
 
-Overfull \vbox (16.30989pt too high) detected at line 475
+Overfull \vbox (2.86992pt too high) detected at line 476
  []
 
 [25
 
  <./figures_v2/final_sigma.pdf>]
-Overfull \vbox (2.94284pt too high) detected at line 505
+Overfull \vbox (0.68275pt too high) detected at line 506
  []
 
 [26
 
 ]
-<figures_v2/final_model.pdf, id=693, 634.80724pt x 345.74739pt>
+<figures_v2/final_model.pdf, id=693, 634.80724pt x 305.62524pt>
 File: figures_v2/final_model.pdf Graphic file (type pdf)
 <use figures_v2/final_model.pdf>
-Package pdftex.def Info: figures_v2/final_model.pdf  used on input line 519.
-(pdftex.def)             Requested size: 258.12236pt x 140.59142pt.
+Package pdftex.def Info: figures_v2/final_model.pdf  used on input line 520.
+(pdftex.def)             Requested size: 264.26947pt x 127.23315pt.
  [27
 
  <./figures_v2/final_model.pdf>] [28
 
 ]
-Overfull \vbox (3.08524pt too high) detected at line 580
+Overfull \vbox (1.01581pt too high) detected at line 581
  []
 
 [29
 
 ]
-Overfull \vbox (33.57657pt too high) detected at line 612
+Overfull \vbox (3.90166pt too high) detected at line 613
  []
 
 [30
 
 ]
-<figures_v2/budget_comparison.pdf, id=788, 665.8482pt x 349.39401pt>
+<figures_v2/budget_comparison.pdf, id=788, 677.05008pt x 302.26025pt>
 File: figures_v2/budget_comparison.pdf Graphic file (type pdf)
 <use figures_v2/budget_comparison.pdf>
 Package pdftex.def Info: figures_v2/budget_comparison.pdf  used on input line 6
-30.
-(pdftex.def)             Requested size: 307.28987pt x 161.24567pt.
-
-Overfull \vbox (40.57938pt too high) detected at line 630
- []
-
-[31
+31.
+(pdftex.def)             Requested size: 245.83282pt x 109.74524pt.
+ [31
 
  <./figures_v2/budget_comparison.pdf>] [32
 
@@ -1335,7 +1301,7 @@ Overfull \vbox (40.57938pt too high) detected at line 630
 ]
 
 LaTeX Font Warning: Font shape `T1/cmss/b/n' undefined
-(Font)              using `T1/cmss/m/n' instead on input line 667.
+(Font)              using `T1/cmss/m/n' instead on input line 668.
 
 [34
 
@@ -1345,7 +1311,7 @@ LaTeX Font Warning: Font shape `T1/cmss/b/n' undefined
 
 ]
 LaTeX Font Info:    Font shape `T1/lato-TLF/m/it' will be
-(Font)              scaled to size 6.0pt on input line 749.
+(Font)              scaled to size 5.69998pt on input line 750.
  [37
 
  </usr/share/texlive/texmf-dist/tex/latex/beamer/beamericonarticle.pdf>] [38
@@ -1373,8 +1339,8 @@ hanged.
  ) 
 Here is how much of TeX's memory you used:
  27809 strings out of 480171
- 563244 string characters out of 5894488
- 785094 words of memory out of 5000000
+ 563352 string characters out of 5894488
+ 786104 words of memory out of 5000000
  45055 multiletter control sequences out of 15000+600000
  916008 words of font info for 124 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
@@ -1407,7 +1373,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/symbols/msbm10.pfb>
-Output written on alternate2_final_presentation.pdf (39 pages, 539435 bytes).
+Output written on alternate2_final_presentation.pdf (39 pages, 539155 bytes).
 PDF statistics:
  1127 PDF objects out of 1200 (max. 8388607)
  429 compressed objects within 5 object streams

@@ -10,7 +10,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[default]{lato}  % the face the figures are set in
+\usepackage[default,scale=0.95]{lato}  % the face the figures are set in
 \usepackage{booktabs}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
@@ -29,6 +29,7 @@
 \setbeamercolor{title separator}{fg=DeckRose}
 \setbeamercolor{title}{fg=DeckNavy}
 \setbeamercolor{subtitle}{fg=DeckRose}
+\setbeamercolor{palette primary}{fg=white, bg=DeckNavy}  % standout slides
 \setbeamercolor{progress bar in head/foot}{fg=DeckRose, bg=DeckRose!30}
 \setbeamercolor{progress bar in section page}{fg=DeckRose, bg=DeckRose!30}
 \setbeamertemplate{caption}[numbered]
@@ -260,7 +261,7 @@
     \vspace{-0.3em}
     \begin{figure}
         \centering
-        \includegraphics[width=\linewidth, height=0.80\textheight, keepaspectratio]{figures_v2/architecture_bee.pdf}
+        \includegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]{figures_v2/architecture_bee.pdf}
         \caption{Bagged Expert Ensembles. The combination rule is what we vary.}
     \end{figure}
 \end{frame}
@@ -352,7 +353,7 @@
     \vspace{-0.2em}
     \begin{figure}
         \centering
-        \includegraphics[width=0.90\linewidth]{figures_v2/final_weighting_null.pdf}
+        \includegraphics[width=0.82\linewidth]{figures_v2/final_weighting_null.pdf}
         \caption{Four learned weighting rules against equal weights, 4 datasets, 5 seeds.}
     \end{figure}
     \vspace{-0.4em}
@@ -395,7 +396,7 @@
     \vspace{-0.4em}
     \begin{figure}
         \centering
-        \includegraphics[width=0.56\linewidth]{figures_v2/feature_frac_sweep.pdf}
+        \includegraphics[width=0.68\linewidth]{figures_v2/feature_frac_sweep.pdf}
         \caption{Advantage of weighted over equal aggregation, against how much each expert sees.}
     \end{figure}
     \vspace{-0.4em}
@@ -440,7 +441,7 @@
     \vspace{-0.4em}
     \begin{figure}
         \centering
-        \includegraphics[width=0.72\linewidth]{figures_v2/final_combiners.pdf}
+        \includegraphics[width=0.70\linewidth]{figures_v2/final_combiners.pdf}
         \caption{Trainable weights against plain averaging (left) and against greedy selection (right).}
     \end{figure}
     \vspace{-0.4em}
@@ -464,7 +465,7 @@
     \vspace{-0.2em}
     \begin{figure}
         \centering
-        \includegraphics[width=0.58\linewidth]{figures_v2/final_sigma.pdf}
+        \includegraphics[width=0.60\linewidth]{figures_v2/final_sigma.pdf}
         \caption{Per-dataset $\sigma$ against the single global $\sigma = 0.1$.}
     \end{figure}
     \vspace{-0.4em}
@@ -508,7 +509,7 @@
     \vspace{-0.2em}
     \begin{figure}
         \centering
-        \includegraphics[width=0.84\linewidth]{figures_v2/final_model.pdf}
+        \includegraphics[width=0.86\linewidth]{figures_v2/final_model.pdf}
         \caption{Tuned model, trained three times with different seeds and averaged.}
     \end{figure}
     \vspace{-0.4em}
@@ -616,7 +617,7 @@
     \vspace{-0.3em}
     \begin{figure}
         \centering
-        \includegraphics[width=\linewidth]{figures_v2/budget_comparison.pdf}
+        \includegraphics[width=0.80\linewidth]{figures_v2/budget_comparison.pdf}
         \caption{Trials and seeds, read from each paper's own source.}
     \end{figure}
     \vspace{-0.5em}

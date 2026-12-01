@@ -1,0 +1,28 @@
+14:59:10 device: cuda (NVIDIA RTX A4000) | key=CO | seeds=5 | budgets=[(1500, 20)] | 5 workers | log /media/homes/latif/SRP/v4/runs/29_progress_20261130_145910_2232807.log
+14:59:15   embeddings.py    exit 0, 15 PASS, 0 FAIL
+14:59:19   model.py         exit 0, 29 PASS, 0 FAIL
+14:59:19 self-tests passed
+14:59:19 tuned config (120 trials, reported 0.9686 +/- 0.0010):
+14:59:19     d_embedding        16
+14:59:19     depth              3
+14:59:19     dropout            0.1686430842370862
+14:59:19     embed_dim          32
+14:59:19     embedding_mode     periodic
+14:59:19     feature_frac       0.9929549569371385
+14:59:19     head_depth         1
+14:59:19     head_hidden        47
+14:59:19     hidden_dim         361
+14:59:19     lr                 0.0017640495290101022
+14:59:19     n_frequencies      32
+14:59:19     num_learners       9
+14:59:19     shared             True
+14:59:19     sigma              0.9180468874406522
+14:59:19     weight_decay       6.83284184403381e-05
+14:59:25 CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+14:59:25 5 runs: 0 reused from disk, 5 to train on 5 workers (cuda) ...
+15:29:02   [ 1/5] cap1500_p20    seed 0  test 0.9683  best epoch   56/  76  (29.5 min)
+15:37:13   [ 2/5] cap1500_p20    seed 1  test 0.9697  best epoch   98/ 118  (37.7 min)
+15:37:13   [ 3/5] cap1500_p20    seed 2  test 0.9694  best epoch   80/ 100  (35.1 min)
+15:37:13   [ 4/5] cap1500_p20    seed 3  test 0.9685  best epoch   79/  99  (34.9 min)
+15:37:13   [ 5/5] cap1500_p20    seed 4  test 0.9671  best epoch   56/  76  (29.6 min)
+15:37:13 5 run(s) trained in 37.8 min

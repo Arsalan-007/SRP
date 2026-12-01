@@ -1,0 +1,5 @@
+arm,seed,epochs_cap,patience,val,test,best_epoch,epochs_run,hit_cap,n_params,minutes,cached
+cap3_p2,0,3,2,0.513,0.495,3,3,1,681530,0.04374230702718099,False
+cap3_p2,1,3,2,0.513,0.495,3,3,1,681530,0.04552778402964274,False
+cap6_p3,0,6,3,0.617,0.622,6,6,1,681530,0.006132245063781738,False
+cap6_p3,1,6,3,0.576,0.563,6,6,1,681530,0.0056630094846089685,False

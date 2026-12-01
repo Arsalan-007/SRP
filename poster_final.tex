@@ -1,0 +1,369 @@
+% =====================================================================
+% SRP 2026 poster — A0 portrait, three columns.
+% Same layout as the v1 group's poster_SRP.pdf; content is this project's.
+%   pdflatex poster_final.tex   (twice)
+% =====================================================================
+\documentclass[final]{beamer}
+\usepackage[orientation=portrait, size=a0, scale=1.22]{beamerposter}
+\usetheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning, fit, backgrounds, arrows.meta, calc}
+\definecolor{BoxEdge}{RGB}{200, 206, 218}
+\definecolor{EmbBlue}{RGB}{220, 235, 247}
+\definecolor{Lilac}{RGB}{237, 231, 246}
+
+% Same palette as the presentation deck.
+\definecolor{PrimaryColor}{RGB}{12, 45, 89}
+\definecolor{SecondaryColor}{RGB}{0, 163, 224}
+\definecolor{LightGrey}{RGB}{240, 242, 245}
+\definecolor{WinGreen}{RGB}{216, 245, 227}
+\definecolor{LossRed}{RGB}{251, 218, 218}
+
+\usepackage[scaled]{helvet}
+\usepackage{sansmath}
+\usefonttheme{professionalfonts}
+\renewcommand{\familydefault}{\sfdefault}
+\sansmath
+
+\setbeamercolor{block title}{bg=PrimaryColor, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{block title}{size=\Large, series=\bfseries}
+\setbeamerfont{caption}{size=\small}
+\setlength{\parskip}{0.5em}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.45em, topsep=0.35em}
+
+\title{MLP Trees}
+\author{}
+
+\begin{document}
+\begin{frame}[t]{}
+
+% ---------------------------------------------------------------- banner
+\begin{beamercolorbox}[wd=\paperwidth, sep=1.2cm, center]{block title}
+    {\veryHuge \textbf{MLP Trees: Bagged Expert Ensembles for Tabular Data}}\\[0.7cm]
+    {\Large Hafiz Arslan Latif \quad Arsalan Jawed \quad Salman Ahmed Khan \quad
+            Abdullah Faseeh \quad Vincent Forson}\\[0.35cm]
+    {\large Supervisors: Prof.\ Dr.\ Niels Landwehr, \; Muhammad Abdur Rafae \quad\textbar\quad
+            University of Hildesheim, Student Research Project 2026}
+\end{beamercolorbox}
+
+\vspace{1.2cm}
+
+\begin{block}{Model Architecture}
+    \begin{columns}[c]
+    \begin{column}{0.615\paperwidth}
+        \centering
+        \resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  blk/.style   ={rounded corners=3pt, draw=BoxEdge, line width=0.8pt, fill=LightGrey,
+                 align=center, inner sep=5pt},
+  sub/.style   ={rounded corners=2pt, draw=BoxEdge, line width=0.6pt, fill=white,
+                 minimum width=2.5cm, minimum height=0.62cm, align=center,
+                 font=\sffamily\small},
+  hdr/.style   ={font=\sffamily\bfseries, text=PrimaryColor},
+  note/.style   ={font=\sffamily\small, text=gray, align=center},
+  go/.style    ={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.4pt, draw=PrimaryColor},
+  node distance=7mm,
+]
+
+% ---------------- 1 input
+\node[sub, minimum height=1.5cm, minimum width=2.3cm] (grid) {};
+\foreach \i in {0,1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0,-0.3*\i cm)$) -- ($(grid.north east)+(0,-0.3*\i cm)$);}
+\foreach \i in {1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0.575*\i cm,0)$) -- ($(grid.south west)+(0.575*\i cm,0)$);}
+\node[below=2mm of grid] (xdef) {$x \in \mathbb{R}^{\,n \times d}$};
+\node[note, below=1.5mm of xdef] (xcap) {numerical and\\categorical columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(grid)(xdef)(xcap), inner sep=7pt] (inp) {};
+\end{scope}
+\node[hdr, above=8mm of inp] {Tabular Input};
+
+% ---------------- 2 embedding
+\node[sub, right=78mm of grid, yshift=4mm] (c1) {column 1};
+\node[sub, below=3mm of c1] (c2) {column 2};
+\node[sub, below=3mm of c2] (c3) {column $d$};
+\node[note, below=5mm of c3] (ecap) {sin/cos features,\\then a linear layer};
+\begin{scope}[on background layer]
+  \node[blk, fill=EmbBlue, fit=(c1)(c3)(ecap), inner sep=7pt] (emb) {};
+\end{scope}
+\node[hdr, above=8mm of emb] {PLR Embedding};
+
+% ---------------- 3 bagging
+\node[sub, right=86mm of c1, fill=EmbBlue] (s1) {$S_1 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s1, fill=WinGreen] (s2) {$S_2 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s2, fill=Lilac] (s3) {$S_{16} \subset \{1,\dots,d\}$};
+\node[note, below=5mm of s3] (bcap) {a fixed random 70\%\\of the columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(s1)(s3)(bcap), inner sep=7pt] (bag) {};
+\end{scope}
+\node[hdr, above=8mm of bag] {Feature Bagging};
+
+% ---------------- 4 experts
+\node[sub, below=84mm of inp.west, anchor=west, xshift=4mm, minimum width=1.5cm, fill=EmbBlue] (m1) {MLP$_1$};
+\node[sub, right=2mm of m1, minimum width=1.3cm] (l1) {Linear};
+\node[sub, right=2mm of l1, minimum width=1.1cm] (g1) {GELU};
+\node[sub, right=2mm of g1, minimum width=0.8cm, fill=Lilac] (y1) {$\hat{y}_1$};
+
+\node[sub, below=3mm of m1, minimum width=1.5cm, fill=EmbBlue] (m2) {MLP$_2$};
+\node[sub, right=2mm of m2, minimum width=1.3cm] (l2) {Linear};
+\node[sub, right=2mm of l2, minimum width=1.1cm] (g2) {GELU};
+\node[sub, right=2mm of g2, minimum width=0.8cm, fill=Lilac] (y2) {$\hat{y}_2$};
+
+\node[below=1.5mm of m2, font=\large] (dots) {$\vdots$};
+
+\node[sub, below=1.5mm of dots, minimum width=1.5cm, fill=EmbBlue] (m3) {MLP$_{16}$};
+\node[sub, right=2mm of m3, minimum width=1.3cm] (l3) {Linear};
+\node[sub, right=2mm of l3, minimum width=1.1cm] (g3) {GELU};
+\node[sub, right=2mm of g3, minimum width=0.8cm, fill=Lilac] (y3) {$\hat{y}_{16}$};
+
+\node[note, below=5mm of m3, xshift=14mm] (mcap) {one hidden layer, 16 units};
+\begin{scope}[on background layer]
+  \node[rounded corners=3pt, draw=PrimaryColor, dashed, line width=1pt, fill=white,
+        fit=(m1)(y1)(m3)(y3)(mcap), inner sep=8pt] (exp) {};
+\end{scope}
+\node[hdr, above=8mm of exp.north west, anchor=south west] {16 MLP Experts};
+
+% ---------------- 5 combiner
+\node[sub, right=74mm of y1, minimum width=3.6cm, minimum height=1.05cm, fill=EmbBlue]
+      (k1) {\textbf{Simple average}\\[1pt] $\hat{y}=\frac{1}{16}\sum_i \hat{y}_i$};
+\node[sub, below=3mm of k1, minimum width=3.6cm, minimum height=1.05cm, fill=WinGreen]
+      (k2) {\textbf{Learned weights}\\[1pt] $\hat{y}=\sum_i \alpha_i \hat{y}_i$};
+\node[sub, below=3mm of k2, minimum width=3.6cm, minimum height=1.05cm, fill=Lilac]
+      (k3) {\textbf{Greedy selection}\\[1pt] $\hat{y}=\frac{1}{|S|}\sum_{i \in S} \hat{y}_i$};
+\node[note, below=5mm of k3] (kcap) {what this talk compares};
+\begin{scope}[on background layer]
+  \node[blk, fill=white, draw=PrimaryColor, line width=1pt,
+      fit=(k1)(k3)(kcap), inner sep=7pt] (comb) {};
+\end{scope}
+\node[hdr, above=8mm of comb] {Combining Them};
+
+% ---------------- 6 output
+\node[blk, fill=EmbBlue, draw=PrimaryColor, line width=1pt,
+      right=34mm of comb, minimum height=2cm] (out)
+      {\textbf{Final}\\\textbf{prediction}\\[4pt] {\Large$\hat{y}$}};
+
+% ---------------- arrows
+\draw[go] (inp.east)  -- (emb.west);
+\draw[go] (emb.east)  -- (bag.west);
+\draw[go] (bag.south) -- ++(0,-0.55) -| (exp.north);
+\draw[go] (exp.east)  -- (comb.west);
+\draw[go] (comb.east) -- (out.west);
+
+\end{tikzpicture}}
+    \end{column}
+    \begin{column}{0.295\paperwidth}
+        \begin{itemize}
+            \item \textbf{PLR embedding.} Every column becomes a short vector of its own, using
+            sine and cosine features followed by a small linear layer.
+            \item \textbf{Feature bagging.} Each expert gets a fixed random 70\% of the columns.
+            No column is ever left out entirely.
+            \item \textbf{16 MLP experts.} Each is deliberately small. On its own, an expert is
+            weak.
+            \item \textbf{All 16 train together} against a single loss on the combined
+            prediction, so no expert is rewarded for being good alone.
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{block}
+
+\vspace{0.6cm}
+
+\begin{columns}[t]
+
+% =====================================================================
+% COLUMN 1
+% =====================================================================
+\begin{column}{0.305\paperwidth}
+
+\begin{block}{Abstract}
+    Deep learning still trails gradient-boosted trees on tabular data. We build an ensemble of
+    \textbf{16 small MLP experts}, each given a random 70\% of the columns and each column
+    embedded separately, then combined into one prediction.
+
+    The combining rule is the open question. Averaging is the \emph{simplest} way to do it, so
+    we asked whether anything beats it: \textbf{six experiments}, same experts, splits and
+    budget, changing only that rule.
+
+    Four found nothing. The two that worked were \textbf{choosing} experts on held-out data and
+    \textbf{ensembling} the tuned model. The final model is ahead of a GBDT we tuned ourselves
+    on \textbf{5 of 8} benchmarks and the best published network on \textbf{6 of 8}.
+\end{block}
+
+
+\begin{block}{What We Already Knew}
+    \begin{itemize}
+        \item Feature bagging produces genuinely different experts: mean off-diagonal cosine
+        similarity between their representations is \textbf{0.108}.
+        \item PLR embeddings help, though not on every dataset.
+        \item Causal attention lost to plain averaging on \textbf{7 of 8} benchmarks.
+        \item Covertype stayed far behind the best published models.
+    \end{itemize}
+\end{block}
+
+\begin{block}{Six Experiments}
+    \centering
+    Every one uses the same experts, splits and budget. Only the combining rule changes.
+    \vspace{0.3cm}
+
+    \small\renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{p{0.44\linewidth} p{0.34\linewidth} c}
+        \rowcolor{PrimaryColor} \color{white}\textbf{Experiment} & \color{white}\textbf{Question} & \color{white}\textbf{Answer} \\
+        Learned confidence weights & Can the model learn whom to trust? & \cellcolor{LossRed}No \\
+        \rowcolor{LightGrey} Blindness sweep & Does weighting matter if experts see less? & \cellcolor{LossRed}No \\
+        Diverse experts + selection & Do differently-shaped experts help? & \cellcolor{LightGrey}Partly \\
+        \rowcolor{LightGrey} Trainable sparse layer & Is weighting better than choosing? & \cellcolor{WinGreen}Slightly \\
+        Embedding scale sweep & Was one global $\sigma$ the problem? & \cellcolor{LightGrey}Partly \\
+        \rowcolor{LightGrey} Ensembling the tuned model & Does it respond to ensembling? & \cellcolor{WinGreen}Yes \\
+    \end{tabular}
+\end{block}
+
+\end{column}
+
+% =====================================================================
+% COLUMN 2
+% =====================================================================
+\begin{column}{0.305\paperwidth}
+
+
+\begin{block}{Why Learned Weights Did Nothing}
+    Four weighting rules were learned alongside the experts. \textbf{None beat equal weights on
+    any dataset.} Two reasons:
+
+    \begin{itemize}
+        \item \textbf{The experts already fix it themselves.} All 16 train against one shared
+        loss, so an expert that is wrong on some rows learns to predict close to the average
+        anyway. There is no clearly bad expert left to turn down.
+        \item \textbf{The weights are measured on the wrong data.} They are learned from the
+        training set, so they record which expert did well on which \emph{training} rows. That
+        does not carry over. Jeffares et al.\ call this \textbf{learner collusion} [4].
+    \end{itemize}
+
+    The weights did move, so this is a real answer and not an untrained model: measuring how
+    uneven they became, where 1.00 means all equal, gives \textbf{softmax 0.98, sigmoid 0.99,
+    Gumbel 0.53}. Gumbel concentrated on about 4 experts of 16 and was the only rule that made
+    results \emph{worse}.
+\end{block}
+
+\begin{block}{Choosing Beats Averaging}
+    Freeze the experts, then rebuild the ensemble by \textbf{greedy selection} [5] on held-out
+    data: start from the best single expert and keep adding whichever most improves the
+    ensemble's validation score.
+
+    \vspace{0.4cm}
+    \centering
+    \small\renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{l c c c}
+        \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{All 16} & \color{white}\textbf{Chosen} & \color{white}\textbf{Gain} \\
+        California Housing (RMSE$\downarrow$) & 0.5196 & \textbf{0.4678} & \cellcolor{WinGreen}$+9.97\%$ \\
+        \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8652 & \textbf{0.8675} & \cellcolor{WinGreen}$+0.27\%$ \\
+        Jannis (acc$\uparrow$) & 0.7074 & \textbf{0.7224} & \cellcolor{WinGreen}$+2.13\%$ \\
+        \rowcolor{LightGrey} Higgs Small (acc$\uparrow$) & 0.7122 & \textbf{0.7199} & \cellcolor{WinGreen}$+1.07\%$ \\
+        YearPredictionMSD (RMSE$\downarrow$) & 8.9444 & \textbf{8.8268} & \cellcolor{WinGreen}$+1.31\%$ \\
+        \rowcolor{LightGrey} Covertype (acc$\uparrow$) & 0.8414 & \textbf{0.8714} & \cellcolor{WinGreen}$+3.57\%$ \\
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \raggedright
+    Choosing beats averaging on \textbf{6 of 6} datasets and \textbf{30 of 30} runs, while
+    throwing away three quarters of the experts.
+\end{block}
+
+\begin{block}{The Final Model}
+    Train the per-dataset tuned model \textbf{three times with different seeds and average
+    them}, over all 8 benchmarks.
+
+    \vspace{0.2cm}
+    \centering
+    \includegraphics[width=\linewidth]{figures/final_model_poster.pdf}
+
+    \vspace{0.2cm}
+    \raggedright
+    \textbf{7 of 8 datasets, 0 losses, 40 of 40 runs, $+1.87\%$}, at three times the cost.
+\end{block}
+
+\end{column}
+
+% =====================================================================
+% COLUMN 3
+% =====================================================================
+\begin{column}{0.305\paperwidth}
+
+
+\begin{block}{Where We Finally Stand}
+    \centering
+    \small\renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{l c c c}
+        \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Ours} & \color{white}\textbf{XGBoost} & \color{white}\textbf{Pub.\ NN} \\
+        California Housing (RMSE$\downarrow$) & 0.4412 & \textbf{0.4328} & 0.4590 \\
+        \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8657 & \textbf{0.8739} & 0.8590 \\
+        Jannis (acc$\uparrow$) & \cellcolor{WinGreen}\textbf{0.7317} & 0.7233 & 0.7320 \\
+        \rowcolor{LightGrey} Higgs Small (acc$\uparrow$) & \cellcolor{WinGreen}0.7267 & 0.7255 & \textbf{0.7280} \\
+        YearPredictionMSD (RMSE$\downarrow$) & \cellcolor{WinGreen}\textbf{8.7253} & 8.8647 & 8.7840 \\
+        \rowcolor{LightGrey} Covertype (acc$\uparrow$) & \cellcolor{WinGreen}\textbf{0.9734} & 0.9689 & 0.9640 \\
+        FB Comments (RMSE$\downarrow$) & 5.4525 & \textbf{5.4016} & 5.5250 \\
+        \rowcolor{LightGrey} Santander (acc$\uparrow$) & \cellcolor{WinGreen}\textbf{0.9247} & 0.9235 & 0.9240 \\
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \raggedright
+    Green marks where we are ahead of \emph{both} the GBDT we tuned ourselves and the best
+    published network. Ahead on \textbf{5 of 8} against our own XGBoost and \textbf{6 of 8}
+    against published networks; before ensembling it was 2 of 8 on both.
+
+    \vspace{0.3cm}
+    {\small Published numbers come from each paper's own protocol, which averages over 15 seeds
+    where we use 5. Our XGBoost reproduces the published XGBoost to within 0.002--0.05 on all
+    eight benchmarks, so the splits and preprocessing agree.}
+\end{block}
+
+\begin{block}{Conclusions}
+    \begin{itemize}
+        \item \textbf{When} you fit the combination matters more than \textbf{how}. Four rules
+        learned during training failed; the same idea fitted on held-out data worked.
+        \item \textbf{Choosing} a subset beats averaging all 16 on 6 of 6 datasets and 30 of 30
+        runs. Our most reliable result.
+        \item \textbf{Ensembling} the tuned model gave the largest gain of all. Covertype went
+        from $0.9324$ to $\mathbf{0.9734}$, past both our own XGBoost and published ResNet.
+        \item We spent six experiments trying to replace a simple average with something
+        cleverer, and it held up against all of them. What moved the numbers was more of the
+        model we already had.
+        \item \textbf{Limitations.} The final model costs three times as much to train and
+        serve, and seed-averaging is standard practice, not an idea of ours. Covertype's
+        remaining headroom is in the search, not training time.
+    \end{itemize}
+\end{block}
+
+\begin{block}{References}
+    {\footnotesize
+    \begin{itemize}
+        \item[{[1]}] Y.~Gorishniy et al., \textit{Revisiting Deep Learning Models for Tabular
+        Data}, NeurIPS 2021.
+        \item[{[2]}] Y.~Gorishniy et al., \textit{On Embeddings for Numerical Features in
+        Tabular Deep Learning}, NeurIPS 2022.
+        \item[{[3]}] Y.~Gorishniy et al., \textit{TabM: Parameter-Efficient Ensembling},
+        ICLR 2025.
+        \item[{[4]}] A.~Jeffares et al., \textit{Joint Training of Deep Ensembles Fails Due to
+        Learner Collusion}, NeurIPS 2023.
+        \item[{[5]}] R.~Caruana et al., \textit{Ensemble Selection from Libraries of Models},
+        ICML 2004.
+        \item[{[6]}] T.~Chen, C.~Guestrin, \textit{XGBoost: A Scalable Tree Boosting System},
+        KDD 2016.
+        \item[{[7]}] T.~K.~Ho, \textit{The Random Subspace Method}, IEEE TPAMI 1998.
+    \end{itemize}}
+\end{block}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+\end{document}

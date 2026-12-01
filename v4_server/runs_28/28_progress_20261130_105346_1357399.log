@@ -1,0 +1,7 @@
+10:53:46 device: cuda (NVIDIA RTX A4000) | keys=['CA'] | seeds=2 | n_ens=2 | epochs<=3 patience=2 | 3 workers | log /media/homes/latif/SRP/v4/runs/28_progress_20261130_105346_1357399.log
+10:53:46 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+10:53:51   embeddings.py      exit 0, 15 PASS, 0 FAIL
+10:53:55   model.py           exit 0, 29 PASS, 0 FAIL
+10:53:58   weak_learners.py   exit 0, 6 PASS, 0 FAIL
+10:53:58 self-tests passed
+10:53:58 loaded 1 tuned configurations from /media/homes/latif/SRP/v4/results/tuning

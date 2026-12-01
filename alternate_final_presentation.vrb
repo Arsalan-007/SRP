@@ -1,0 +1,100 @@
+\frametitle{The Architecture}
+\vspace{-0.15cm}
+\centering
+\resizebox{!}{0.78\textheight}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  blk/.style   ={rounded corners=3pt, draw=BoxEdge, line width=0.8pt, fill=LightGrey,
+                 align=center, inner sep=5pt},
+  sub/.style   ={rounded corners=2pt, draw=BoxEdge, line width=0.6pt, fill=white,
+                 minimum width=2.5cm, minimum height=0.62cm, align=center,
+                 font=\sffamily\small},
+  hdr/.style   ={font=\sffamily\bfseries\large, text=PrimaryColor},
+  note/.style   ={font=\sffamily\small, text=gray, align=center},
+  go/.style    ={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.4pt, draw=PrimaryColor},
+  node distance=7mm,
+]
+
+% ---------------- 1 input
+\node[sub, minimum height=1.5cm, minimum width=2.3cm] (grid) {};
+\foreach \i in {0,1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0,-0.3*\i cm)$) -- ($(grid.north east)+(0,-0.3*\i cm)$);}
+\foreach \i in {1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0.575*\i cm,0)$) -- ($(grid.south west)+(0.575*\i cm,0)$);}
+\node[below=2mm of grid] (xdef) {$x \in \mathbb{R}^{\,n \times d}$};
+\node[note, below=1.5mm of xdef] (xcap) {numerical and\\categorical columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(grid)(xdef)(xcap), inner sep=7pt] (inp) {};
+\end{scope}
+\node[hdr, above=2mm of inp] {Tabular Input};
+
+% ---------------- 2 embedding
+\node[sub, right=34mm of grid, yshift=4mm] (c1) {column 1};
+\node[sub, below=3mm of c1] (c2) {column 2};
+\node[sub, below=3mm of c2] (c3) {column $d$};
+\node[note, below=2.5mm of c3] (ecap) {sin/cos features,\\then a linear layer};
+\begin{scope}[on background layer]
+  \node[blk, fill=EmbBlue, fit=(c1)(c3)(ecap), inner sep=7pt] (emb) {};
+\end{scope}
+\node[hdr, above=2mm of emb] {PLR Embedding};
+
+% ---------------- 3 bagging
+\node[sub, right=38mm of c1, fill=EmbBlue] (s1) {$S_1 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s1, fill=WinGreen] (s2) {$S_2 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s2, fill=Lilac] (s3) {$S_{16} \subset \{1,\dots,d\}$};
+\node[note, below=2.5mm of s3] (bcap) {a fixed random 70\%\\of the columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(s1)(s3)(bcap), inner sep=7pt] (bag) {};
+\end{scope}
+\node[hdr, above=2mm of bag] {Feature Bagging};
+
+% ---------------- 4 experts
+\node[sub, below=40mm of inp.west, anchor=west, xshift=4mm, minimum width=1.5cm, fill=EmbBlue] (m1) {MLP$_1$};
+\node[sub, right=2mm of m1, minimum width=1.3cm] (l1) {Linear};
+\node[sub, right=2mm of l1, minimum width=1.1cm] (g1) {GELU};
+\node[sub, right=2mm of g1, minimum width=0.8cm, fill=Lilac] (y1) {$\hat{y}_1$};
+
+\node[sub, below=3mm of m1, minimum width=1.5cm, fill=EmbBlue] (m2) {MLP$_2$};
+\node[sub, right=2mm of m2, minimum width=1.3cm] (l2) {Linear};
+\node[sub, right=2mm of l2, minimum width=1.1cm] (g2) {GELU};
+\node[sub, right=2mm of g2, minimum width=0.8cm, fill=Lilac] (y2) {$\hat{y}_2$};
+
+\node[below=1.5mm of m2, font=\large] (dots) {$\vdots$};
+
+\node[sub, below=1.5mm of dots, minimum width=1.5cm, fill=EmbBlue] (m3) {MLP$_{16}$};
+\node[sub, right=2mm of m3, minimum width=1.3cm] (l3) {Linear};
+\node[sub, right=2mm of l3, minimum width=1.1cm] (g3) {GELU};
+\node[sub, right=2mm of g3, minimum width=0.8cm, fill=Lilac] (y3) {$\hat{y}_{16}$};
+
+\node[note, below=3mm of m3, xshift=14mm] (mcap) {one hidden layer, 16 units};
+\begin{scope}[on background layer]
+  \node[rounded corners=3pt, draw=PrimaryColor, dashed, line width=1pt, fill=white,
+        fit=(m1)(y1)(m3)(y3)(mcap), inner sep=8pt] (exp) {};
+\end{scope}
+\node[hdr, above=2mm of exp.north west, anchor=south west] {16 MLP Experts};
+
+% ---------------- 5 combiner
+\node[sub, right=34mm of y1, minimum width=3.6cm, minimum height=1.05cm, fill=EmbBlue]
+      (k1) {\textbf{Simple average}\\[1pt] $\hat{y}=\frac{1}{16}\sum_i \hat{y}_i$};
+\node[sub, below=3mm of k1, minimum width=3.6cm, minimum height=1.05cm, fill=WinGreen]
+      (k2) {\textbf{Learned weights}\\[1pt] $\hat{y}=\sum_i \alpha_i \hat{y}_i$};
+\node[sub, below=3mm of k2, minimum width=3.6cm, minimum height=1.05cm, fill=Lilac]
+      (k3) {\textbf{Greedy selection}\\[1pt] $\hat{y}=\frac{1}{|S|}\sum_{i \in S} \hat{y}_i$};
+\node[note, below=2.5mm of k3] (kcap) {what this talk compares};
+\begin{scope}[on background layer]
+  \node[blk, fill=white, draw=PrimaryColor, line width=1pt,
+      fit=(k1)(k3)(kcap), inner sep=7pt] (comb) {};
+\end{scope}
+\node[hdr, above=2mm of comb] {Combining Them};
+
+% ---------------- 6 output
+\node[blk, fill=EmbBlue, draw=PrimaryColor, line width=1pt,
+      right=14mm of comb, minimum height=2cm] (out)
+      {\textbf{Final}\\\textbf{prediction}\\[4pt] {\Large$\hat{y}$}};
+
+% ---------------- arrows
+\draw[go] (inp.east)  -- (emb.west);
+\draw[go] (emb.east)  -- (bag.west);
+\draw[go] (bag.south) -- ++(0,-0.55) -| (exp.north);
+\draw[go] (exp.east)  -- (comb.west);
+\draw[go] (comb.east) -- (out.west);
+
+\end{tikzpicture}}

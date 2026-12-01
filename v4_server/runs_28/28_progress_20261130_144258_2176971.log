@@ -1,0 +1,17 @@
+14:42:58 device: cpu (CPU only) | keys=['CA', 'AD', 'HI', 'JA', 'YE', 'FB', 'SA', 'CO'] | seeds=5 | n_ens=3 | epochs<=200 patience=20 | 8 workers | log /media/homes/latif/SRP/v4/runs/28_progress_20261130_144258_2176971.log
+14:43:04   embeddings.py      exit 0, 15 PASS, 0 FAIL
+14:43:08   model.py           exit 0, 29 PASS, 0 FAIL
+14:43:10   weak_learners.py   exit 0, 6 PASS, 0 FAIL
+14:43:10 self-tests passed
+14:43:10 loaded 8 tuned configurations from /media/homes/latif/SRP/v4/results/tuning
+14:43:11 CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+14:43:11 AD Adult              binary     features=108 train=26,048 val=6,513 test=16,281  classes=2
+14:43:12 HI Higgs Small        binary     features= 28 train=62,751 val=15,688 test=19,610  classes=2
+14:43:13 JA Jannis             multiclass features= 54 train=53,588 val=13,398 test=16,747  classes=4
+14:43:24 YE YearPredictionMSD  regression features= 90 train=370,972 val=92,743 test=51,630
+14:43:26 FB Facebook Comments  regression features=131 train=157,638 val=19,722 test=19,720
+14:43:38 SA Santander          binary     features=200 train=128,000 val=32,000 test=40,000  classes=2
+14:43:42 CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+14:43:45 240 models: 240 reused from disk, 0 to train on 8 workers (cpu) ...
+14:43:45 0 model(s) trained in 0.0 min
+14:43:45 160 arm-scores from 240 trained models

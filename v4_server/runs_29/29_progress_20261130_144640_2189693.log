@@ -1,0 +1,28 @@
+14:46:40 device: cuda (NVIDIA RTX A4000) | key=CO | seeds=2 | budgets=[(3, 2), (6, 3)] | 2 workers | log /media/homes/latif/SRP/v4/runs/29_progress_20261130_144640_2189693.log
+14:46:40 SMOKE TEST: 2000 rows per split -- numbers below are NOT real results.
+14:46:45   embeddings.py    exit 0, 15 PASS, 0 FAIL
+14:46:49   model.py         exit 0, 29 PASS, 0 FAIL
+14:46:49 self-tests passed
+14:46:49 tuned config (120 trials, reported 0.9686 +/- 0.0010):
+14:46:49     d_embedding        16
+14:46:49     depth              3
+14:46:49     dropout            0.1686430842370862
+14:46:49     embed_dim          32
+14:46:49     embedding_mode     periodic
+14:46:49     feature_frac       0.9929549569371385
+14:46:49     head_depth         1
+14:46:49     head_hidden        47
+14:46:49     hidden_dim         361
+14:46:49     lr                 0.0017640495290101022
+14:46:49     n_frequencies      32
+14:46:49     num_learners       9
+14:46:49     shared             True
+14:46:49     sigma              0.9180468874406522
+14:46:49     weight_decay       6.83284184403381e-05
+14:46:54 CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+14:46:54 4 runs: 0 reused from disk, 4 to train on 2 workers (cuda) ...
+14:47:02   [ 1/4] cap3_p2        seed 0  test 0.4950  best epoch    3/   3  (0.0 min)  <-- HIT THE CAP, still improving
+14:47:02   [ 2/4] cap3_p2        seed 1  test 0.4950  best epoch    3/   3  (0.0 min)  <-- HIT THE CAP, still improving
+14:47:02   [ 3/4] cap6_p3        seed 0  test 0.6220  best epoch    6/   6  (0.0 min)  <-- HIT THE CAP, still improving
+14:47:02   [ 4/4] cap6_p3        seed 1  test 0.5630  best epoch    6/   6  (0.0 min)  <-- HIT THE CAP, still improving
+14:47:02 4 run(s) trained in 0.1 min

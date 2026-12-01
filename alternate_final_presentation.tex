@@ -1,0 +1,699 @@
+% =====================================================================
+% FINAL PRESENTATION  —  MLP Trees / Bagged Expert Ensembles
+% Standalone beamer document.  Compile twice for the frame counter:
+%
+%   pdflatex final_presentation.tex
+%   pdflatex final_presentation.tex
+%
+% Covers everything since the second interim presentation:
+%   - learned confidence weights (softmax / sigmoid / Gumbel)
+%   - the feature_frac blindness sweep
+%   - heterogeneous experts + greedy validation selection
+%   - the trainable sparse ensemble layer
+%   - per-dataset Optuna tuning across all 8 benchmarks
+%
+% Figures used (all in figures/):
+%   architecture_diagram.png        (from the interim deck)
+%   final_weighting_null.pdf        learned weights vs equal weights
+%   feature_frac_sweep.pdf          the blindness sweep
+%   hetero_select_by_size.pdf       diverse experts + selection
+%   final_combiners.pdf             trainable layer vs greedy selection
+%   final_tuning_gap.pdf            per-dataset tuning vs XGBoost
+% =====================================================================
+\documentclass[aspectratio=169, xcolor=table]{beamer}
+
+% colortbl provides \rowcolor and \cellcolor. The xcolor=table class option normally
+% loads it; loading it explicitly makes this file portable across TeX distributions.
+\usepackage{colortbl}
+\usepackage{textpos}
+\usepackage{tikz}
+\usetikzlibrary{positioning, fit, backgrounds, arrows.meta, calc}
+
+% ---------------------------------------------------
+% CUSTOM COLORS & TYPOGRAPHY  (identical to the interim deck)
+% ---------------------------------------------------
+\definecolor{PrimaryColor}{RGB}{12, 45, 89}    % Deep Corporate Blue
+\definecolor{SecondaryColor}{RGB}{0, 163, 224} % Lighter Accent Blue
+\definecolor{LightGrey}{RGB}{240, 242, 245}
+\definecolor{WinGreen}{RGB}{216, 245, 227}
+\definecolor{LossRed}{RGB}{251, 218, 218}
+\definecolor{BoxEdge}{RGB}{200, 206, 218}
+\definecolor{EmbBlue}{RGB}{220, 235, 247}
+\definecolor{Lilac}{RGB}{237, 231, 246}
+
+\usefonttheme{professionalfonts}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------------------------------------------------
+% BEAMER STYLING OVERRIDES
+% ---------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamercolor{structure}{fg=PrimaryColor}
+\setbeamercolor{frametitle}{bg=PrimaryColor, fg=white}
+\setbeamercolor{title}{bg=PrimaryColor, fg=white}
+\setbeamercolor{block title}{bg=SecondaryColor, fg=white}
+\setbeamercolor{block body}{bg=LightGrey, fg=black}
+
+\setbeamertemplate{footline}{
+   \leavevmode%
+   \hbox{%
+   \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,left]{title in head/foot}%
+     \hspace*{2ex}\usebeamerfont{title in head/foot}\insertshorttitle
+   \end{beamercolorbox}%
+   \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+     \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+   \end{beamercolorbox}}%
+   \vskip0pt%
+}
+
+% ---------------------------------------------------
+% PRESENTATION METADATA
+% ---------------------------------------------------
+\title[MLP Trees]{MLP Trees}
+\subtitle{Bagged Expert Ensembles for Tabular Data}
+\author[Team]{Team: Hafiz Arslan Latif, Arsalan Jawed, Salman Ahmed Khan, \\ Abdullah Faseeh, Vincent Forson}
+\institute[Uni Hildesheim]{
+    \textbf{University of Hildesheim} \\
+    \vspace{0.2cm}
+    \textit{Final Presentation 2026} \\
+    \textit{Supervisors: Prof.\ Dr.\ Niels Landwehr, Muhammad Abdur Rafae}
+}
+\date{\today}
+
+
+% Re-show the outline at each section, with the current one highlighted.
+\AtBeginSection[]{
+  \begin{frame}{Where We Are}
+    \tableofcontents[currentsection, hideallsubsections]
+  \end{frame}
+}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Outline}
+    \vspace{0.4cm}
+    \large
+    \tableofcontents[hideallsubsections]
+\end{frame}
+
+% =====================================================================
+\section{The Model}
+% =====================================================================
+
+\begin{frame}[fragile]{The Architecture}
+\vspace{-0.15cm}
+\centering
+\resizebox{!}{0.78\textheight}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  blk/.style   ={rounded corners=3pt, draw=BoxEdge, line width=0.8pt, fill=LightGrey,
+                 align=center, inner sep=5pt},
+  sub/.style   ={rounded corners=2pt, draw=BoxEdge, line width=0.6pt, fill=white,
+                 minimum width=2.5cm, minimum height=0.62cm, align=center,
+                 font=\sffamily\small},
+  hdr/.style   ={font=\sffamily\bfseries\large, text=PrimaryColor},
+  note/.style   ={font=\sffamily\small, text=gray, align=center},
+  go/.style    ={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.4pt, draw=PrimaryColor},
+  node distance=7mm,
+]
+
+% ---------------- 1 input
+\node[sub, minimum height=1.5cm, minimum width=2.3cm] (grid) {};
+\foreach \i in {0,1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0,-0.3*\i cm)$) -- ($(grid.north east)+(0,-0.3*\i cm)$);}
+\foreach \i in {1,2,3}{\draw[BoxEdge] ($(grid.north west)+(0.575*\i cm,0)$) -- ($(grid.south west)+(0.575*\i cm,0)$);}
+\node[below=2mm of grid] (xdef) {$x \in \mathbb{R}^{\,n \times d}$};
+\node[note, below=1.5mm of xdef] (xcap) {numerical and\\categorical columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(grid)(xdef)(xcap), inner sep=7pt] (inp) {};
+\end{scope}
+\node[hdr, above=2mm of inp] {Tabular Input};
+
+% ---------------- 2 embedding
+\node[sub, right=34mm of grid, yshift=4mm] (c1) {column 1};
+\node[sub, below=3mm of c1] (c2) {column 2};
+\node[sub, below=3mm of c2] (c3) {column $d$};
+\node[note, below=2.5mm of c3] (ecap) {sin/cos features,\\then a linear layer};
+\begin{scope}[on background layer]
+  \node[blk, fill=EmbBlue, fit=(c1)(c3)(ecap), inner sep=7pt] (emb) {};
+\end{scope}
+\node[hdr, above=2mm of emb] {PLR Embedding};
+
+% ---------------- 3 bagging
+\node[sub, right=38mm of c1, fill=EmbBlue] (s1) {$S_1 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s1, fill=WinGreen] (s2) {$S_2 \subset \{1,\dots,d\}$};
+\node[sub, below=3mm of s2, fill=Lilac] (s3) {$S_{16} \subset \{1,\dots,d\}$};
+\node[note, below=2.5mm of s3] (bcap) {a fixed random 70\%\\of the columns};
+\begin{scope}[on background layer]
+  \node[blk, fit=(s1)(s3)(bcap), inner sep=7pt] (bag) {};
+\end{scope}
+\node[hdr, above=2mm of bag] {Feature Bagging};
+
+% ---------------- 4 experts
+\node[sub, below=40mm of inp.west, anchor=west, xshift=4mm, minimum width=1.5cm, fill=EmbBlue] (m1) {MLP$_1$};
+\node[sub, right=2mm of m1, minimum width=1.3cm] (l1) {Linear};
+\node[sub, right=2mm of l1, minimum width=1.1cm] (g1) {GELU};
+\node[sub, right=2mm of g1, minimum width=0.8cm, fill=Lilac] (y1) {$\hat{y}_1$};
+
+\node[sub, below=3mm of m1, minimum width=1.5cm, fill=EmbBlue] (m2) {MLP$_2$};
+\node[sub, right=2mm of m2, minimum width=1.3cm] (l2) {Linear};
+\node[sub, right=2mm of l2, minimum width=1.1cm] (g2) {GELU};
+\node[sub, right=2mm of g2, minimum width=0.8cm, fill=Lilac] (y2) {$\hat{y}_2$};
+
+\node[below=1.5mm of m2, font=\large] (dots) {$\vdots$};
+
+\node[sub, below=1.5mm of dots, minimum width=1.5cm, fill=EmbBlue] (m3) {MLP$_{16}$};
+\node[sub, right=2mm of m3, minimum width=1.3cm] (l3) {Linear};
+\node[sub, right=2mm of l3, minimum width=1.1cm] (g3) {GELU};
+\node[sub, right=2mm of g3, minimum width=0.8cm, fill=Lilac] (y3) {$\hat{y}_{16}$};
+
+\node[note, below=3mm of m3, xshift=14mm] (mcap) {one hidden layer, 16 units};
+\begin{scope}[on background layer]
+  \node[rounded corners=3pt, draw=PrimaryColor, dashed, line width=1pt, fill=white,
+        fit=(m1)(y1)(m3)(y3)(mcap), inner sep=8pt] (exp) {};
+\end{scope}
+\node[hdr, above=2mm of exp.north west, anchor=south west] {16 MLP Experts};
+
+% ---------------- 5 combiner
+\node[sub, right=34mm of y1, minimum width=3.6cm, minimum height=1.05cm, fill=EmbBlue]
+      (k1) {\textbf{Simple average}\\[1pt] $\hat{y}=\frac{1}{16}\sum_i \hat{y}_i$};
+\node[sub, below=3mm of k1, minimum width=3.6cm, minimum height=1.05cm, fill=WinGreen]
+      (k2) {\textbf{Learned weights}\\[1pt] $\hat{y}=\sum_i \alpha_i \hat{y}_i$};
+\node[sub, below=3mm of k2, minimum width=3.6cm, minimum height=1.05cm, fill=Lilac]
+      (k3) {\textbf{Greedy selection}\\[1pt] $\hat{y}=\frac{1}{|S|}\sum_{i \in S} \hat{y}_i$};
+\node[note, below=2.5mm of k3] (kcap) {what this talk compares};
+\begin{scope}[on background layer]
+  \node[blk, fill=white, draw=PrimaryColor, line width=1pt,
+      fit=(k1)(k3)(kcap), inner sep=7pt] (comb) {};
+\end{scope}
+\node[hdr, above=2mm of comb] {Combining Them};
+
+% ---------------- 6 output
+\node[blk, fill=EmbBlue, draw=PrimaryColor, line width=1pt,
+      right=14mm of comb, minimum height=2cm] (out)
+      {\textbf{Final}\\\textbf{prediction}\\[4pt] {\Large$\hat{y}$}};
+
+% ---------------- arrows
+\draw[go] (inp.east)  -- (emb.west);
+\draw[go] (emb.east)  -- (bag.west);
+\draw[go] (bag.south) -- ++(0,-0.55) -| (exp.north);
+\draw[go] (exp.east)  -- (comb.west);
+\draw[go] (comb.east) -- (out.west);
+
+\end{tikzpicture}}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{What Each Block Does}
+    \small
+    \vspace{0.25cm}
+    \begin{itemize}
+        \setlength\itemsep{0.55em}
+        \item \textbf{PLR embedding}\,{\scriptsize[2]}. Every column is turned into a short
+        vector of its own, using sine and cosine features followed by a small linear layer.
+        \item \textbf{Feature bagging}\,{\scriptsize[10]}. Each expert is given a random 70\%
+        of the columns and keeps that set for its whole life. No column is ever left out
+        entirely.
+        \item \textbf{16 MLP experts.} Each one is deliberately small: a single hidden layer of
+        16 units. On its own an expert is weak.
+        \item \textbf{Combining them.} Each expert makes its own prediction, and one rule turns
+        16 predictions into one.
+    \end{itemize}
+    \vspace{0.45cm}
+    \begin{block}{All 16 train together}
+        They share a single loss on the combined prediction, so an expert is never rewarded for
+        being good on its own.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{What We Already Knew}
+    \vspace{0.3cm}
+    \large
+    From the two interim presentations:
+    \vspace{0.45cm}
+    \begin{itemize}
+        \setlength\itemsep{0.55em}
+        \item Feature bagging does produce genuinely different experts
+        \item PLR embeddings help, though not on every dataset
+        \item Causal attention lost to plain averaging on 7 of 8 benchmarks
+        \item Covertype stayed far behind the best published models
+    \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{The Question This Talk Answers}
+    \vspace{1.6cm}
+    \centering
+    {\LARGE Averaging the experts is the \textbf{simplest}\\[0.4cm]
+    way to combine them.}
+    \\[1.2cm]
+    {\LARGE\color{PrimaryColor}\textbf{Is it the best one?}}
+    \vfill
+\end{frame}
+
+% =====================================================================
+\section{Can Anything Beat Averaging?}
+% =====================================================================
+
+\begin{frame}{Six Experiments, One Rule Changed at a Time}
+    \small
+    Every experiment uses the \textbf{same experts, the same data splits and the same training
+    budget}. Only the rule that combines the experts changes.
+    \vspace{0.35cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.3}
+        \footnotesize
+        \begin{tabular}{l | l | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Experiment} & \color{white}\textbf{Question it asks} & \color{white}\textbf{Answer} \\
+            Learned confidence weights & Can the model learn which expert to trust? & \cellcolor{LossRed}No \\
+            \rowcolor{LightGrey} Blindness sweep & Does weighting matter if experts see less? & \cellcolor{LossRed}No \\
+            Diverse experts + selection & Do differently-shaped experts help? & \cellcolor{LightGrey}Partly \\
+            \rowcolor{LightGrey} Trainable sparse layer & Is weighting better than choosing? & \cellcolor{WinGreen}Slightly \\
+            Embedding scale sweep & Was one global $\sigma$ the problem? & \cellcolor{LightGrey}Partly \\
+            \rowcolor{LightGrey} Ensembling the tuned model & Does the architecture respond to it? & \cellcolor{WinGreen}Yes \\
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Attempt 1: Let the Model Learn Each Expert's Weight}
+    \small
+    Each expert also outputs a \textbf{confidence score}, and that score becomes its weight in
+    the average. We tried four ways of turning scores into weights, all learned alongside the
+    experts.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.80\linewidth]{figures/final_weighting_null.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \textbf{None of the four beat equal weights on any dataset.}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Why the Weights Did Nothing}
+    \small
+    \vspace{0.3cm}
+    \textbf{1. The experts already fix it themselves.}
+    \\[0.2cm]
+    All 16 train together against one shared loss, so an expert that is wrong on some rows
+    learns to predict close to the average anyway. By the end there is no clearly bad expert
+    left to turn down.
+    \vspace{0.7cm}
+
+    \textbf{2. The weights are measured on the wrong data.}
+    \\[0.2cm]
+    They are learned from the training set, at the same time as the experts, so they record
+    which expert did well on which \emph{training} rows. That is a fact about our sample, not
+    about the problem, and it does not carry over to new data. Jeffares et al.\ call this
+    \textbf{learner collusion}\,{\scriptsize[14]}.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{But the Weights Really Did Move}
+    \small
+    \vspace{0.4cm}
+    If the weights had stayed equal, this result would mean nothing: the model would simply
+    never have tried. So we measured how uneven they became, where $1.00$ means all 16 are
+    equal.
+    \vspace{0.5cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.35}
+        \small
+        \begin{tabular}{l | c | l}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Weighting rule} & \color{white}\textbf{How uneven} & \color{white}\textbf{Effect on accuracy} \\
+            Softmax & 0.98 & none \\
+            \rowcolor{LightGrey} Sigmoid & 0.99 & none \\
+            Gumbel-softmax\,{\scriptsize[15]} & \textbf{0.53} & \cellcolor{LossRed}worse \\
+        \end{tabular}
+    \end{table}
+    \vspace{0.5cm}
+    Gumbel put nearly all its weight on about 4 experts out of 16. It was the only version that
+    changed the answer, and it changed it for the worse.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Attempt 1b: Does Weighting Matter If the Experts See Less?}
+    \small
+    Maybe the weights found nothing because the experts were too alike. At 70\% of the columns,
+    any two share roughly three quarters of their inputs. So we gave each expert 20\%, 40\%,
+    70\% or 100\% instead.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.66\linewidth]{figures/feature_frac_sweep.pdf}
+    \end{center}
+    \vspace{-0.25cm}
+    \textbf{Weighting does help more as the experts see less}, on both datasets. But at every
+    setting, including 20\%, the gain is smaller than the variation between repeated runs.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{So We Tried the Opposite}
+    \vspace{1.3cm}
+    \centering
+    {\Large The weights failed because they were learned\\[0.3cm]
+    \textbf{from training data, while the experts were still changing.}}
+    \\[1.1cm]
+    {\Large\color{PrimaryColor}\textbf{So: freeze the experts, and fit the weights\\[0.3cm]
+    on data they have never seen.}}
+    \vfill
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Attempt 2: Diverse Experts, Chosen on Validation Data}
+    \small
+    Following TabPack\,{\scriptsize[5]}, every expert now gets its \textbf{own} depth, dropout,
+    learning rate, weight decay and PLR $\sigma$. After training we rebuild the ensemble by
+    \textbf{greedy selection}\,{\scriptsize[13]}: start with the best single expert, then keep
+    adding whichever one most improves the ensemble's validation score.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.70\linewidth]{figures/hetero_select_by_size.pdf}
+    \end{center}
+    \vspace{-0.25cm}
+    \textbf{2 wins, 2 losses, 2 ties} against plain averaging. Pooled over all 30 runs the
+    difference is indistinguishable from zero.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{But Choosing the Experts Was a Clear Win}
+    \small
+    The last slide asked whether making the experts \emph{different} helps. The better question
+    is whether \emph{choosing} some of them beats \emph{averaging} all of them.
+    \vspace{0.25cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.18}
+        \footnotesize
+        \begin{tabular}{l | c | c | c | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Average all 16} & \color{white}\textbf{Selected subset} & \color{white}\textbf{Gain} & \color{white}\textbf{Experts kept} \\
+            California Housing (RMSE$\downarrow$) & 0.5196 & \textbf{0.4678} & \cellcolor{WinGreen}$+9.97\%$ & 4--5 / 16 \\
+            \rowcolor{LightGrey} Adult (accuracy$\uparrow$) & 0.8652 & \textbf{0.8675} & \cellcolor{WinGreen}$+0.27\%$ & 1--5 / 16 \\
+            Jannis (accuracy$\uparrow$) & 0.7074 & \textbf{0.7224} & \cellcolor{WinGreen}$+2.13\%$ & 3--5 / 16 \\
+            \rowcolor{LightGrey} Higgs Small (accuracy$\uparrow$) & 0.7122 & \textbf{0.7199} & \cellcolor{WinGreen}$+1.07\%$ & 3--5 / 16 \\
+            YearPredictionMSD (RMSE$\downarrow$) & 8.9444 & \textbf{8.8268} & \cellcolor{WinGreen}$+1.31\%$ & 3--7 / 16 \\
+            \rowcolor{LightGrey} Covertype (accuracy$\uparrow$) & 0.8414 & \textbf{0.8714} & \cellcolor{WinGreen}$+3.57\%$ & 3--5 / 16 \\
+        \end{tabular}
+    \end{table}
+    \vspace{0.2cm}
+    \begin{block}{What this tells us}
+        Choosing beats averaging on \textbf{6 of 6} datasets and \textbf{30 of 30} runs, while
+        throwing away \textbf{three quarters} of the experts.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Attempt 3: If Choosing Works, Does Weighting Work Too?}
+    \footnotesize
+    Greedy selection already weights the experts, just coarsely: an expert picked twice counts
+    twice. We replaced that with a \textbf{trainable layer} of proper weights, fitted on the
+    validation set\,{\scriptsize[11,12]}. The experts themselves stay \textbf{frozen}.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.82\linewidth]{figures/final_combiners.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \begin{block}{Does fitting on validation data simply memorise it?}
+        We checked. The gap between how good the weights look and how good they are is
+        \textbf{under $0.1\%$ on the four largest datasets}. It reaches $0.76\%$ only on
+        California Housing, which has fewer than 5{,}000 validation rows.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\section{How Good Can This Model Get?}
+% =====================================================================
+
+\begin{frame}{Tuning Each Dataset Separately}
+    \footnotesize
+    A separate Optuna search\,{\scriptsize[18]} for each benchmark, 40 to 120 trials, over a much
+    wider space than before: up to 512 hidden units, depth 3, and TabM-style weight
+    sharing\,{\scriptsize[4,19]} as something the search could pick.
+    \vspace{0.15cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.14}
+        \scriptsize
+        \begin{tabular}{l | c | c | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Before tuning} & \color{white}\textbf{After tuning (5 seeds)} & \color{white}\textbf{Change} \\
+            California Housing (RMSE$\downarrow$) & 0.5404 & $\mathbf{0.4634} \pm 0.0075$ & \cellcolor{WinGreen}$+14.25\%$ \\
+            \rowcolor{LightGrey} Covertype (acc$\uparrow$) & 0.9324 & $\mathbf{0.9686} \pm 0.0010$ & \cellcolor{WinGreen}$+3.88\%$ \\
+            Facebook Comments (RMSE$\downarrow$) & 5.9443 & $\mathbf{5.8053} \pm 0.0965$ & \cellcolor{WinGreen}$+2.34\%$ \\
+            \rowcolor{LightGrey} Santander (acc$\uparrow$) & 0.9147 & $\mathbf{0.9239} \pm 0.0002$ & \cellcolor{WinGreen}$+1.01\%$ \\
+            Jannis (acc$\uparrow$) & 0.7195 & $\mathbf{0.7259} \pm 0.0017$ & \cellcolor{WinGreen}$+0.89\%$ \\
+            \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8589 & $\mathbf{0.8637} \pm 0.0018$ & \cellcolor{WinGreen}$+0.56\%$ \\
+            Higgs Small (acc$\uparrow$) & 0.7215 & $\mathbf{0.7239} \pm 0.0034$ & \cellcolor{WinGreen}$+0.33\%$ \\
+            \rowcolor{LightGrey} YearPredictionMSD (RMSE$\downarrow$) & \textbf{8.8293} & $8.8655 \pm 0.0379$ & \cellcolor{LossRed}$-0.41\%$ \\
+        \end{tabular}
+    \end{table}
+    \vspace{0.15cm}
+    \textbf{7 of 8 improved.} Covertype, our long-standing weak spot, gained the most.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{The Final Model: Train It Three Times and Average}
+    \footnotesize
+    Our last experiment adds the one change that costs nothing but compute: train the tuned
+    model \textbf{three times with different seeds and average them}.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.68\linewidth]{figures/final_model.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \begin{block}{Our biggest gain, and our least original one}
+        \textbf{7 of 8 datasets, 0 losses, 40 of 40 runs, $+1.87\%$ overall}, at three times the
+        cost.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Embeddings: $\sigma$ Matters Until the Model Gets Wide}
+    \footnotesize
+    We had always used one embedding scale, $\sigma=0.1$, everywhere. We swept seven values on
+    all eight benchmarks and chose $\sigma$ per dataset on validation data.
+    \vspace{-0.1cm}
+    \begin{center}
+        \includegraphics[width=0.66\linewidth]{figures/final_sigma.pdf}
+    \end{center}
+    \vspace{-0.3cm}
+    \begin{block}{So it was the setting, not the embedding}
+        \textbf{4 wins, 0 losses.} But only while the model is narrow. Putting the same $\sigma$
+        into the \emph{tuned} models gained nothing. A wide model learns what the embedding was
+        doing for it.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\section{Where We Finally Stand}
+% =====================================================================
+
+\begin{frame}{How We Compare to Other Methods}
+    \vspace{-0.1cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.28}
+        \footnotesize
+        \begin{tabular}{l | c | c | c | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Tuned} & \color{white}\textbf{Final model} & \color{white}\textbf{Our XGBoost} & \color{white}\textbf{Best published NN} \\
+            California Housing (RMSE$\downarrow$) & 0.4634 & 0.4412 & \textbf{0.4328} & 0.4590 \,{\scriptsize FT-T\,[1]} \\
+            \rowcolor{LightGrey} Adult (acc$\uparrow$) & 0.8637 & 0.8657 & \textbf{0.8739} & 0.8590 \,{\scriptsize FT-T\,[1]} \\
+            Jannis (acc$\uparrow$) & 0.7259 & \cellcolor{WinGreen}\textbf{0.7317} & 0.7233 & 0.7320 \,{\scriptsize FT-T\,[1]} \\
+            \rowcolor{LightGrey} Higgs Small (acc$\uparrow$) & 0.7239 & \cellcolor{WinGreen}0.7267 & 0.7255 & \textbf{0.7280} \,{\scriptsize MLP-PLR\,[2]} \\
+            YearPredictionMSD (RMSE$\downarrow$) & 8.8655 & \cellcolor{WinGreen}\textbf{8.7253} & 8.8647 & 8.7840 \,{\scriptsize NODE\,[1]} \\
+            \rowcolor{LightGrey} Covertype (acc$\uparrow$) & 0.9686 & \cellcolor{WinGreen}\textbf{0.9734} & 0.9689 & 0.9640 \,{\scriptsize ResNet\,[1]} \\
+            Facebook Comments (RMSE$\downarrow$) & 5.8053 & 5.4525 & \textbf{5.4016} & 5.5250 \,{\scriptsize MLP-PLR\,[2]} \\
+            \rowcolor{LightGrey} Santander (acc$\uparrow$) & 0.9239 & \cellcolor{WinGreen}\textbf{0.9247} & 0.9235 & 0.9240 \,{\scriptsize MLP-PLR\,[2]} \\
+        \end{tabular}
+    \end{table}
+    \vspace{0.25cm}
+    \footnotesize
+    Green marks where our final model is ahead of both the GBDT we tuned ourselves and the best
+    published neural network.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Reading That Table}
+    \small
+    \vspace{0.3cm}
+    \begin{columns}[t]
+        \column{0.48\textwidth}
+        \textbf{Against our own XGBoost}
+        \vspace{0.25cm}
+
+        Same splits, same search, same seeds. A fair comparison.
+        \vspace{0.35cm}
+        \begin{itemize}
+            \setlength\itemsep{0.35em}
+            \item Ahead on \textbf{5 of 8}
+            \item Before the ensemble it was 2 of 8
+        \end{itemize}
+
+        \column{0.48\textwidth}
+        \textbf{Against published networks}
+        \vspace{0.25cm}
+
+        Taken from the papers, so the effort is not matched to ours.
+        \vspace{0.35cm}
+        \begin{itemize}
+            \setlength\itemsep{0.35em}
+            \item Ahead on \textbf{6 of 8}
+            \item Before the ensemble it was 2 of 8
+        \end{itemize}
+    \end{columns}
+    \vspace{0.6cm}
+    \begin{block}{About the published numbers}
+        Those papers average over 15 seeds where we use 5. What we can check is the pipeline:
+        our own XGBoost matches the published one to within 0.002 to 0.05 everywhere, so the
+        splits agree.
+    \end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Conclusions}
+    \small
+    \vspace{0.3cm}
+    \begin{itemize}
+        \setlength\itemsep{0.6em}
+        \item \textbf{When} you fit the combination matters more than \textbf{how}. Four rules
+        learned during training failed. The same idea fitted on held-out data worked.
+        \item \textbf{Choosing} a subset beats averaging all 16 on \textbf{6 of 6} datasets and
+        \textbf{30 of 30} runs. Our most reliable result.
+        \item \textbf{Ensembling} the tuned model gave the largest gain of all, $+1.87\%$ over
+        $7/8$ datasets, at three times the cost.
+        \item The final model is ahead of \textbf{our own XGBoost on 5 of 8} and the best
+        published network on \textbf{6 of 8}. Covertype went from $0.9324$ to $\mathbf{0.9734}$.
+    \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Limitations}
+    \small
+    \vspace{0.3cm}
+    \begin{itemize}
+        \setlength\itemsep{0.6em}
+        \item Covertype's headroom is in the \textbf{search}, not training time. Its best trial
+        was \#120 of 120, and raising the epoch cap from 200 to 1500 changed nothing.
+        \item The published comparisons are \textbf{not matched for effort}: 15 seeds there
+        against our 5, and a bigger search on three datasets.
+        \item The final model costs \textbf{three times} as much to train, store and serve, and
+        averaging seeds is standard practice, not an idea of ours.
+        \item On Jannis and YearPrediction the diversity gain is no bigger than the error of the
+        selection method itself.
+    \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[plain]
+    \vfill
+    \centering
+    {\Huge\color{PrimaryColor}\textbf{Thank you}}
+    \\[0.8cm]
+    {\large Questions?}
+    \vfill
+\end{frame}
+
+% =====================================================================
+\begin{frame}{References (1/2) --- Architectures and Benchmarks}
+    \tiny
+    \begin{enumerate}
+        \setlength\itemsep{0.3em}
+        \item[{[1]}] Y.~Gorishniy, I.~Rubachev, V.~Khrulkov, A.~Babenko. \textit{Revisiting Deep Learning Models for Tabular Data.} NeurIPS 2021. arXiv:2106.11959. \hfill\textcolor{gray}{FT-Transformer, ResNet, NODE; published splits and baselines}
+        \item[{[2]}] Y.~Gorishniy, I.~Rubachev, A.~Babenko. \textit{On Embeddings for Numerical Features in Tabular Deep Learning.} NeurIPS 2022. arXiv:2203.05556. \hfill\textcolor{gray}{PLR embeddings; MLP-PLR results}
+        \item[{[3]}] Y.~Gorishniy, I.~Rubachev, N.~Kartashev, D.~Shlenskii, A.~Kotelnikov, A.~Babenko. \textit{TabR: Tabular Deep Learning Meets Nearest Neighbors.} ICLR 2024. arXiv:2307.14338. \hfill\textcolor{gray}{Covertype / California reference numbers}
+        \item[{[4]}] Y.~Gorishniy, A.~Kotelnikov, A.~Babenko. \textit{TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling.} ICLR 2025. arXiv:2410.24210. \hfill\textcolor{gray}{Weight-sharing ensembles; Covertype reference}
+        \item[{[5]}] Y.~Gorishniy et al. \textit{TabPack.} ICML 2026. arXiv:2607.05380. \hfill\textcolor{gray}{Heterogeneous per-expert hyperparameters; validation-based ensemble selection}
+        \item[{[6]}] L.~Grinsztajn, E.~Oyallon, G.~Varoquaux. \textit{Why do tree-based models still outperform deep learning on typical tabular data?} NeurIPS 2022 Datasets \& Benchmarks. arXiv:2207.08815. \hfill\textcolor{gray}{Rotation-invariance diagnostic}
+        \item[{[7]}] T.~Chen, C.~Guestrin. \textit{XGBoost: A Scalable Tree Boosting System.} KDD 2016. \hfill\textcolor{gray}{Our tuned GBDT baseline}
+        \item[{[8]}] L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V.~Dorogush, A.~Gulin. \textit{CatBoost: unbiased boosting with categorical features.} NeurIPS 2018.
+        \item[{[9]}] Y.~Liu, X.~Yao. \textit{Ensemble learning via negative correlation.} Neural Networks 12(10), 1999. \hfill\textcolor{gray}{Negative Correlation Learning}
+        \item[{[10]}] T.~K.~Ho. \textit{The Random Subspace Method for Constructing Decision Forests.} IEEE TPAMI 20(8), 1998. \hfill\textcolor{gray}{Feature bagging}
+    \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{References (2/2) --- Ensembling and Optimisation}
+    \tiny
+    \begin{enumerate}
+        \setlength\itemsep{0.3em}
+        \item[{[11]}] D.~H.~Wolpert. \textit{Stacked Generalization.} Neural Networks 5(2), 1992. \hfill\textcolor{gray}{Fitting a combiner on held-out predictions}
+        \item[{[12]}] L.~Breiman. \textit{Stacked Regressions.} Machine Learning 24(1), 1996. \hfill\textcolor{gray}{Non-negativity constraint on stacking weights}
+        \item[{[13]}] R.~Caruana, A.~Niculescu-Mizil, G.~Crew, A.~Ksikes. \textit{Ensemble Selection from Libraries of Models.} ICML 2004. \hfill\textcolor{gray}{Greedy forward selection with replacement}
+        \item[{[14]}] A.~Jeffares, T.~Liu, J.~Crabb\'e, M.~van der Schaar. \textit{Joint Training of Deep Ensembles Fails Due to Learner Collusion.} NeurIPS 2023. arXiv:2301.11323. \hfill\textcolor{gray}{Why training-time aggregation weights do not generalise}
+        \item[{[15]}] E.~Jang, S.~Gu, B.~Poole. \textit{Categorical Reparameterization with Gumbel-Softmax.} ICLR 2017. arXiv:1611.01144. \hfill\textcolor{gray}{The Gumbel weighting arm}
+        \item[{[16]}] R.~Tibshirani. \textit{Regression Shrinkage and Selection via the Lasso.} JRSS-B 58(1), 1996. \hfill\textcolor{gray}{$L_1$ penalty on the ensemble layer}
+        \item[{[17]}] H.~Zou. \textit{The Adaptive Lasso and Its Oracle Properties.} JASA 101(476), 2006. \hfill\textcolor{gray}{Per-expert penalty weights (adaptive variant)}
+        \item[{[18]}] T.~Akiba, S.~Sano, T.~Yanase, T.~Ohta, M.~Koyama. \textit{Optuna: A Next-generation Hyperparameter Optimization Framework.} KDD 2019. \hfill\textcolor{gray}{TPE search with median pruning}
+        \item[{[19]}] Y.~Wen, D.~Tran, J.~Ba. \textit{BatchEnsemble: An Alternative Approach to Efficient Ensemble and Lifelong Learning.} ICLR 2020. arXiv:2002.06715. \hfill\textcolor{gray}{Rank-1 weight sharing used by TabM}
+        \item[{[20]}] A.~Krogh, J.~Vedelsby. \textit{Neural Network Ensembles, Cross Validation, and Active Learning.} NeurIPS 1995. \hfill\textcolor{gray}{Ambiguity decomposition: accuracy vs diversity}
+        \item[{[21]}] T.~Hastie, R.~Tibshirani, J.~Friedman. \textit{The Elements of Statistical Learning,} 2nd ed., Springer 2009. \hfill\textcolor{gray}{One-standard-error rule for choosing the penalty}
+        \item[{[22]}] D.~Wood, T.~Mu, A.~Webb, H.~Reeve, M.~Luj\'an, G.~Brown. \textit{A Unified Theory of Diversity in Ensemble Learning.} JMLR 24(359), 2023. \hfill\textcolor{gray}{Centroid combiner; exact ambiguity decomposition for cross-entropy}
+    \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Appendix: What the Tuning Search Chose}
+    \vspace{-0.1cm}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.08}
+        \scriptsize
+        \begin{tabular}{l | c | c | c | c | c}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Experts $K$} & \color{white}\textbf{Width} & \color{white}\textbf{Weights} & \color{white}\textbf{Embeddings} & \color{white}\textbf{Parameters} \\
+            California Housing & 48 & 74 & shared & linear & 206{,}033 \\
+            \rowcolor{LightGrey} Adult & 9 & 49 & shared & PLR & 245{,}316 \\
+            Jannis & 14 & 27 & shared & none & 33{,}544 \\
+            \rowcolor{LightGrey} Higgs Small & 29 & 166 & shared & none & 104{,}601 \\
+            YearPredictionMSD & 31 & 108 & independent & none & 1{,}575{,}931 \\
+            \rowcolor{LightGrey} Covertype & 9 & 361 & shared & PLR & 681{,}530 \\
+            Facebook Comments & 6 & 287 & shared & linear & 710{,}089 \\
+            \rowcolor{LightGrey} Santander & 25 & 8 & independent & PLR & 296{,}077 \\
+        \end{tabular}
+    \end{table}
+    \vspace{0.1cm}
+    \small
+    \begin{block}{Few wide experts, or many narrow ones? The data decides}
+        The chosen shape varies by two orders of magnitude: 48 experts of width 74 on California
+        Housing against 9 of width 361 on Covertype. TabM-style weight sharing was chosen on 6 of
+        8 datasets; PLR embeddings on only 3, plain linear on 2, and none at all on 3.
+        reproducing our earlier finding that PLR is not universal.
+    \end{block}
+    \vspace{0.05cm}
+    \tiny Total compute: 15.9 GPU-hours for the tuning, 15.5 for the diversity study, 8.1 for the trainable layer.
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Appendix: Datasets}
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.15}
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{l r r l l}
+            \rowcolor{PrimaryColor} \color{white}\textbf{Dataset} & \color{white}\textbf{Rows} & \color{white}\textbf{Features} & \color{white}\textbf{Task} & \color{white}\textbf{Description} \\
+            California Housing & 20,640 & 8 & Regression & Median house value per district (1990 US census) \\
+            \rowcolor{LightGrey} Adult & 48,842 & 108$^{*}$ & Binary & Does a person earn over \$50k a year? (US census) \\
+            Jannis & 83,733 & 54 & 4-class & Anonymised benchmark from the ChaLearn AutoML challenge \\
+            \rowcolor{LightGrey} Higgs Small & 98,049 & 28 & Binary & Particle physics: Higgs-boson signal vs.\ background \\
+            Facebook Comments & 197,080 & 131$^{*}$ & Regression & Number of comments a Facebook post will receive \\
+            \rowcolor{LightGrey} Santander & 200,000 & 200 & Binary & Will a bank customer make a transaction? (90\% one class) \\
+            YearPredictionMSD & 515,345 & 90 & Regression & Release year of a song from its audio features \\
+            \rowcolor{LightGrey} Covertype & 581,012 & 54 & 7-class & Forest cover type from terrain features \\
+        \end{tabular}}
+    \end{table}
+    \vspace{0.2cm}
+    \scriptsize
+    All eight use their exact published train/validation/test splits\,{\scriptsize[1,2]}, so our
+    results compare directly with published numbers. Regression scores are reported in the
+    original target units.\\[0.15cm]
+    $^{*}$After one-hot encoding the categorical columns.
+\end{frame}
+
+
+\end{document}

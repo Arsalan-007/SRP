@@ -1,0 +1,13 @@
+{
+ "arm": "cap1500_p50",
+ "seed": 0,
+ "epochs_cap": 1500,
+ "patience": 50,
+ "val": 0.9678040489662443,
+ "test": 0.9683054654354879,
+ "best_epoch": 56,
+ "epochs_run": 106,
+ "hit_cap": 0,
+ "n_params": 681530,
+ "minutes": 42.05094103813171
+}

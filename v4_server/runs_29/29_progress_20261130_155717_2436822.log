@@ -1,0 +1,23 @@
+15:57:17 device: cpu (CPU only) | key=CO | seeds=5 | budgets=[(200, 20), (1500, 20), (1500, 50)] | 8 workers | log /media/homes/latif/SRP/v4/runs/29_progress_20261130_155717_2436822.log
+15:57:23   embeddings.py    exit 0, 15 PASS, 0 FAIL
+15:57:27   model.py         exit 0, 29 PASS, 0 FAIL
+15:57:27 self-tests passed
+15:57:27 tuned config (120 trials, reported 0.9686 +/- 0.0010):
+15:57:27     d_embedding        16
+15:57:27     depth              3
+15:57:27     dropout            0.1686430842370862
+15:57:27     embed_dim          32
+15:57:27     embedding_mode     periodic
+15:57:27     feature_frac       0.9929549569371385
+15:57:27     head_depth         1
+15:57:27     head_hidden        47
+15:57:27     hidden_dim         361
+15:57:27     lr                 0.0017640495290101022
+15:57:27     n_frequencies      32
+15:57:27     num_learners       9
+15:57:27     shared             True
+15:57:27     sigma              0.9180468874406522
+15:57:27     weight_decay       6.83284184403381e-05
+15:57:32 CO Covertype          multiclass features= 54 train=371,847 val=92,962 test=116,203  classes=7
+15:57:32 15 runs: 15 reused from disk, 0 to train on 8 workers (cpu) ...
+15:57:32 0 run(s) trained in 0.0 min

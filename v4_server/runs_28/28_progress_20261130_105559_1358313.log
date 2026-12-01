@@ -1,0 +1,19 @@
+10:55:59 device: cuda (NVIDIA RTX A4000) | keys=['CA'] | seeds=2 | n_ens=2 | epochs<=3 patience=2 | 3 workers | log /media/homes/latif/SRP/v4/runs/28_progress_20261130_105559_1358313.log
+10:55:59 SMOKE TEST: 1500 rows per split -- numbers below are NOT real results.
+10:56:04   embeddings.py      exit 0, 15 PASS, 0 FAIL
+10:56:08   model.py           exit 0, 29 PASS, 0 FAIL
+10:56:11   weak_learners.py   exit 0, 6 PASS, 0 FAIL
+10:56:11 self-tests passed
+10:56:11 loaded 1 tuned configurations from /media/homes/latif/SRP/v4/results/tuning
+10:56:11 CA California Housing regression features=  8 train=13,209 val=3,303 test=4,128
+10:56:11 8 models: 0 reused from disk, 8 to train on 3 workers (cuda) ...
+10:56:19   [  1/8] CA tuned        seed    0  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  2/8] CA tuned        seed    1  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  3/8] CA tuned        seed  100  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  4/8] CA tuned        seed  101  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  5/8] CA tuned_sigma  seed    0  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  6/8] CA tuned_sigma  seed    1  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  7/8] CA tuned_sigma  seed  100  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19   [  8/8] CA tuned_sigma  seed  101  best epoch   3/  3  (0.0 min)  elapsed 0.1 min
+10:56:19 8 model(s) trained in 0.1 min
+10:56:19 8 arm-scores from 8 trained models

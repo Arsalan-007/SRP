@@ -1,0 +1,71 @@
+11:00:33 device: cuda (NVIDIA RTX A4000) | keys=['FB', 'SA'] | seeds=5 | n_ens=3 | epochs<=200 patience=20 | 4 workers | log /media/homes/latif/SRP/v4/runs/28_progress_20261130_110033_1360604.log
+11:00:39   embeddings.py      exit 0, 15 PASS, 0 FAIL
+11:00:42   model.py           exit 0, 29 PASS, 0 FAIL
+11:00:45   weak_learners.py   exit 0, 6 PASS, 0 FAIL
+11:00:45 self-tests passed
+11:00:45 loaded 2 tuned configurations from /media/homes/latif/SRP/v4/results/tuning
+11:00:48 FB Facebook Comments  regression features=131 train=157,638 val=19,722 test=19,720
+11:00:57 SA Santander          binary     features=200 train=128,000 val=32,000 test=40,000  classes=2
+11:00:57 60 models: 0 reused from disk, 60 to train on 4 workers (cuda) ...
+11:05:43   [  1/60] FB tuned        seed    0  best epoch  38/ 58  (4.7 min)  elapsed 4.8 min
+11:05:43   [  2/60] FB tuned        seed    1  best epoch  30/ 50  (4.0 min)  elapsed 4.8 min
+11:05:43   [  3/60] FB tuned        seed    2  best epoch  27/ 47  (3.8 min)  elapsed 4.8 min
+11:07:19   [  4/60] FB tuned        seed  100  best epoch  58/ 78  (6.3 min)  elapsed 6.4 min
+11:09:56   [  5/60] FB tuned        seed  101  best epoch  44/ 64  (5.1 min)  elapsed 9.0 min
+11:09:56   [  6/60] FB tuned        seed  102  best epoch  38/ 58  (4.6 min)  elapsed 9.0 min
+11:10:46   [  7/60] FB tuned        seed  200  best epoch  43/ 63  (5.0 min)  elapsed 9.8 min
+11:12:23   [  8/60] FB tuned        seed  201  best epoch  43/ 63  (5.1 min)  elapsed 11.4 min
+11:16:22   [  9/60] FB tuned        seed  202  best epoch  63/ 83  (6.6 min)  elapsed 15.4 min
+11:16:22   [ 10/60] FB tuned        seed  300  best epoch  20/ 40  (3.2 min)  elapsed 15.4 min
+11:16:22   [ 11/60] FB tuned        seed  301  best epoch  35/ 55  (4.4 min)  elapsed 15.4 min
+11:16:38   [ 12/60] FB tuned        seed  302  best epoch  33/ 53  (4.2 min)  elapsed 15.7 min
+11:18:33   [ 13/60] FB tuned        seed  400  best epoch  50/ 70  (5.4 min)  elapsed 17.6 min
+11:20:20   [ 14/60] FB tuned        seed  401  best epoch  52/ 72  (5.2 min)  elapsed 19.4 min
+11:20:20   [ 15/60] FB tuned        seed  402  best epoch  34/ 54  (3.8 min)  elapsed 19.4 min
+11:21:55   [ 16/60] FB tuned_sigma  seed    0  best epoch  28/ 48  (5.3 min)  elapsed 21.0 min
+11:24:03   [ 17/60] FB tuned_sigma  seed    1  best epoch  36/ 56  (5.5 min)  elapsed 23.1 min
+11:25:15   [ 18/60] FB tuned_sigma  seed    2  best epoch  33/ 53  (5.1 min)  elapsed 24.3 min
+11:26:10   [ 19/60] FB tuned_sigma  seed  100  best epoch  40/ 60  (5.8 min)  elapsed 25.2 min
+11:26:10   [ 20/60] FB tuned_sigma  seed  101  best epoch  22/ 42  (4.1 min)  elapsed 25.2 min
+11:30:47   [ 21/60] FB tuned_sigma  seed  102  best epoch  52/ 72  (6.7 min)  elapsed 29.8 min
+11:30:47   [ 22/60] FB tuned_sigma  seed  200  best epoch  31/ 51  (5.0 min)  elapsed 29.8 min
+11:31:42   [ 23/60] FB tuned_sigma  seed  201  best epoch  39/ 59  (5.7 min)  elapsed 30.7 min
+11:35:26   [ 24/60] FB tuned_sigma  seed  202  best epoch  74/ 94  (9.3 min)  elapsed 34.5 min
+11:35:26   [ 25/60] FB tuned_sigma  seed  300  best epoch  32/ 52  (4.9 min)  elapsed 34.5 min
+11:36:11   [ 26/60] FB tuned_sigma  seed  301  best epoch  39/ 59  (5.4 min)  elapsed 35.2 min
+11:37:31   [ 27/60] FB tuned_sigma  seed  302  best epoch  42/ 62  (5.8 min)  elapsed 36.6 min
+11:40:34   [ 28/60] FB tuned_sigma  seed  400  best epoch  40/ 60  (5.4 min)  elapsed 39.6 min
+11:40:34   [ 29/60] FB tuned_sigma  seed  401  best epoch  25/ 45  (4.2 min)  elapsed 39.6 min
+11:41:05   [ 30/60] FB tuned_sigma  seed  402  best epoch  37/ 57  (4.9 min)  elapsed 40.1 min
+11:41:05   [ 31/60] SA tuned        seed    0  best epoch   3/ 23  (2.9 min)  elapsed 40.1 min
+11:42:09   [ 32/60] SA tuned        seed    1  best epoch   3/ 23  (2.5 min)  elapsed 41.2 min
+11:42:57   [ 33/60] SA tuned        seed    2  best epoch   4/ 24  (2.5 min)  elapsed 42.0 min
+11:42:57   [ 34/60] SA tuned        seed  100  best epoch   2/ 22  (2.2 min)  elapsed 42.0 min
+11:43:24   [ 35/60] SA tuned        seed  101  best epoch   3/ 23  (2.3 min)  elapsed 42.5 min
+11:44:35   [ 36/60] SA tuned        seed  102  best epoch   4/ 24  (2.4 min)  elapsed 43.6 min
+11:45:07   [ 37/60] SA tuned        seed  200  best epoch   3/ 23  (2.3 min)  elapsed 44.2 min
+11:45:17   [ 38/60] SA tuned        seed  201  best epoch   3/ 23  (2.3 min)  elapsed 44.3 min
+11:45:48   [ 39/60] SA tuned        seed  202  best epoch   4/ 24  (2.4 min)  elapsed 44.8 min
+11:46:59   [ 40/60] SA tuned        seed  300  best epoch   4/ 24  (2.4 min)  elapsed 46.0 min
+11:47:21   [ 41/60] SA tuned        seed  301  best epoch   2/ 22  (2.2 min)  elapsed 46.4 min
+11:47:48   [ 42/60] SA tuned        seed  302  best epoch   5/ 25  (2.5 min)  elapsed 46.9 min
+11:48:09   [ 43/60] SA tuned        seed  400  best epoch   3/ 23  (2.3 min)  elapsed 47.2 min
+11:49:13   [ 44/60] SA tuned        seed  401  best epoch   2/ 22  (2.2 min)  elapsed 48.3 min
+11:50:08   [ 45/60] SA tuned        seed  402  best epoch   6/ 26  (2.8 min)  elapsed 49.2 min
+11:50:22   [ 46/60] SA tuned_sigma  seed    0  best epoch   3/ 23  (2.6 min)  elapsed 49.4 min
+11:50:36   [ 47/60] SA tuned_sigma  seed    1  best epoch   3/ 23  (2.4 min)  elapsed 49.6 min
+11:51:44   [ 48/60] SA tuned_sigma  seed    2  best epoch   4/ 24  (2.5 min)  elapsed 50.8 min
+11:52:29   [ 49/60] SA tuned_sigma  seed  100  best epoch   2/ 22  (2.3 min)  elapsed 51.5 min
+11:52:48   [ 50/60] SA tuned_sigma  seed  101  best epoch   2/ 22  (2.4 min)  elapsed 51.9 min
+11:53:13   [ 51/60] SA tuned_sigma  seed  102  best epoch   4/ 24  (2.6 min)  elapsed 52.3 min
+11:54:08   [ 52/60] SA tuned_sigma  seed  200  best epoch   3/ 23  (2.4 min)  elapsed 53.2 min
+11:54:58   [ 53/60] SA tuned_sigma  seed  201  best epoch   3/ 23  (2.5 min)  elapsed 54.0 min
+11:55:27   [ 54/60] SA tuned_sigma  seed  202  best epoch   4/ 24  (2.6 min)  elapsed 54.5 min
+11:55:46   [ 55/60] SA tuned_sigma  seed  300  best epoch   4/ 24  (2.5 min)  elapsed 54.8 min
+11:56:28   [ 56/60] SA tuned_sigma  seed  301  best epoch   2/ 22  (2.3 min)  elapsed 55.5 min
+11:57:41   [ 57/60] SA tuned_sigma  seed  302  best epoch   5/ 25  (2.7 min)  elapsed 56.7 min
+11:57:53   [ 58/60] SA tuned_sigma  seed  400  best epoch   3/ 23  (2.4 min)  elapsed 56.9 min
+11:58:10   [ 59/60] SA tuned_sigma  seed  401  best epoch   4/ 24  (2.4 min)  elapsed 57.2 min
+11:58:49   [ 60/60] SA tuned_sigma  seed  402  best epoch   6/ 26  (2.3 min)  elapsed 57.9 min
+11:58:49 60 model(s) trained in 57.9 min
+11:58:49 40 arm-scores from 60 trained models

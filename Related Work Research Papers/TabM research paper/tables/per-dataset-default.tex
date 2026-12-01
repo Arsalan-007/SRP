@@ -1,0 +1,431 @@
+
+\newcommand{\topalign}[1]{%
+\vtop{\vskip 0pt #1}}
+
+\begin{longtable}{p{0.5\textwidth}p{0.5\textwidth}}
+\caption{
+Extended results for the main benchmark.
+Results are grouped by datasets.
+One ensemble consists of five models trained independently under different random seeds.
+}\\
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{churn \textuparrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.8553 \pm 0.0029$} & {\footnotesize$0.8582 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & {\footnotesize$0.8624 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.8545 \pm 0.0044$} & {\footnotesize$0.8565 \pm 0.0035$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.8567 \pm 0.0020$} & {\footnotesize$0.8570 \pm 0.0017$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.8506 \pm 0.0051$} & {\footnotesize$0.8533 \pm 0.0033$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.8600 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.8607 \pm 0.0047$} & {\footnotesize$0.8622 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.8592 \pm 0.0036$} & {\footnotesize$0.8630 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.8618 \pm 0.0023$} & {\footnotesize$0.8625 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.8603 \pm 0.0029$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.8593 \pm 0.0028$} & {\footnotesize$0.8598 \pm 0.0025$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.8613 \pm 0.0015$} & -- \\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.8624 \pm 0.0010$} & {\footnotesize$0.8638 \pm 0.0012$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.8624 \pm 0.0026$} & {\footnotesize$0.8640 \pm 0.0010$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.8580 \pm 0.0028$} & {\footnotesize$0.8605 \pm 0.0018$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.8605 \pm 0.0022$} & {\footnotesize$0.8608 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.8600 \pm 0.0008$} & {\footnotesize$0.8600 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.8582 \pm 0.0017$} & {\footnotesize$0.8588 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.8599 \pm 0.0025$} & {\footnotesize$0.8620 \pm 0.0023$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.8625 \pm 0.0021$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.8595 \pm 0.0028$} & {\footnotesize$0.8615 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.8606 \pm 0.0032$} & {\footnotesize$0.8607 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.8613 \pm 0.0025$} & {\footnotesize$0.8615 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.8605 \pm 0.0016$} & {\footnotesize$0.8612 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.8609 \pm 0.0024$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.8633 \pm 0.0018$} & {\footnotesize$0.8638 \pm 0.0012$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.8606 \pm 0.0023$} & {\footnotesize$0.8630 \pm 0.0030$}\\ 
+\bottomrule
+\end{tabular}}
+
+&
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{california \textdownarrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.4948 \pm 0.0058$} & {\footnotesize$0.4880 \pm 0.0022$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.4915 \pm 0.0031$} & {\footnotesize$0.4862 \pm 0.0017$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.4971 \pm 0.0122$} & {\footnotesize$0.4779 \pm 0.0022$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.5033 \pm 0.0075$} & {\footnotesize$0.4933 \pm 0.0035$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.4579 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.4682 \pm 0.0063$} & {\footnotesize$0.4490 \pm 0.0028$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.4746 \pm 0.0056$} & {\footnotesize$0.4509 \pm 0.0029$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.4544 \pm 0.0048$} & {\footnotesize$0.4350 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.4680 \pm 0.0048$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.4635 \pm 0.0048$} & {\footnotesize$0.4515 \pm 0.0016$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.4640 \pm 0.0100$} & {\footnotesize$0.4462 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.4652 \pm 0.0045$} & {\footnotesize$0.4549 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.4597 \pm 0.0058$} & {\footnotesize$0.4482 \pm 0.0026$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.4530 \pm 0.0029$} & {\footnotesize$0.4491 \pm 0.0010$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.4327 \pm 0.0016$} & {\footnotesize$0.4316 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.4352 \pm 0.0019$} & {\footnotesize$0.4339 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.4294 \pm 0.0012$} & {\footnotesize$0.4265 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.4030 \pm 0.0023$} & {\footnotesize$0.3964 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.3998 \pm 0.0033$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.4239 \pm 0.0012$} & {\footnotesize$0.4231 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.4142 \pm 0.0031$} & {\footnotesize$0.4071 \pm 0.0029$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.4509 \pm 0.0032$} & {\footnotesize$0.4490 \pm 0.0018$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.4414 \pm 0.0012$} & {\footnotesize$0.4402 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.4413 \pm 0.0020$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.4479 \pm 0.0022$} & {\footnotesize$0.4461 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.4275 \pm 0.0024$} & {\footnotesize$0.4244 \pm 0.0006$}\\ 
+\bottomrule
+\end{tabular}}
+
+\\
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{house \textdownarrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$3.1117 \pm 0.0294$} & {\footnotesize$3.0706 \pm 0.0140$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$3.1143 \pm 0.0258$} & {\footnotesize$3.0706 \pm 0.0098$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$3.3327 \pm 0.0878$} & {\footnotesize$3.1303 \pm 0.0410$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$3.2176 \pm 0.0376$} & {\footnotesize$3.1320 \pm 0.0155$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$3.0638 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$3.2157 \pm 0.0436$} & {\footnotesize$3.1261 \pm 0.0095$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$3.1871 \pm 0.0519$} & {\footnotesize$3.0184 \pm 0.0086$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$3.2460 \pm 0.0685$} & {\footnotesize$3.1097 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$3.2424 \pm 0.0595$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$3.1823 \pm 0.0460$} & {\footnotesize$3.0974 \pm 0.0334$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$3.1613 \pm 0.0320$} & {\footnotesize$3.0982 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$3.0633 \pm 0.0248$} & {\footnotesize$3.0170 \pm 0.0070$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$3.0775 \pm 0.0336$} & {\footnotesize$3.0268 \pm 0.0170$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$3.0999 \pm 0.0351$} & {\footnotesize$3.0401 \pm 0.0071$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$3.1773 \pm 0.0102$} & {\footnotesize$3.1644 \pm 0.0068$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$3.1774 \pm 0.0087$} & {\footnotesize$3.1672 \pm 0.0050$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$3.1172 \pm 0.0125$} & {\footnotesize$3.1058 \pm 0.0022$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$3.0667 \pm 0.0403$} & {\footnotesize$2.9958 \pm 0.0270$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$3.1048 \pm 0.0410$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$3.0884 \pm 0.0286$} & {\footnotesize$3.0538 \pm 0.0072$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$3.0704 \pm 0.0388$} & {\footnotesize$3.0149 \pm 0.0308$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$3.0002 \pm 0.0182$} & {\footnotesize$2.9796 \pm 0.0024$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$3.0038 \pm 0.0097$} & {\footnotesize$2.9906 \pm 0.0026$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$3.0082 \pm 0.0184$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$3.0394 \pm 0.0139$} & {\footnotesize$3.0206 \pm 0.0128$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$2.9976 \pm 0.0196$} & {\footnotesize$2.9854 \pm 0.0076$}\\ 
+\bottomrule
+\end{tabular}}
+
+&
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{adult \textuparrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.8540 \pm 0.0018$} & {\footnotesize$0.8559 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.8554 \pm 0.0011$} & {\footnotesize$0.8562 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.8582 \pm 0.0011$} & {\footnotesize$0.8593 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.8582 \pm 0.0009$} & {\footnotesize$0.8603 \pm 0.0012$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.8590 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.8592 \pm 0.0016$} & {\footnotesize$0.8612 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.8598 \pm 0.0013$} & {\footnotesize$0.8617 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.8613 \pm 0.0024$} & {\footnotesize$0.8641 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.8601 \pm 0.0019$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.8588 \pm 0.0015$} & {\footnotesize$0.8608 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.8601 \pm 0.0011$} & {\footnotesize$0.8622 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.8693 \pm 0.0007$} & {\footnotesize$0.8702 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.8694 \pm 0.0011$} & {\footnotesize$0.8704 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.8603 \pm 0.0009$} & {\footnotesize$0.8616 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.8720 \pm 0.0006$} & {\footnotesize$0.8723 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.8713 \pm 0.0007$} & {\footnotesize$0.8721 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.8714 \pm 0.0012$} & {\footnotesize$0.8723 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.8646 \pm 0.0022$} & {\footnotesize$0.8680 \pm 0.0019$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.8699 \pm 0.0011$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.8677 \pm 0.0018$} & {\footnotesize$0.8696 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.8717 \pm 0.0008$} & {\footnotesize$0.8742 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.8582 \pm 0.0011$} & {\footnotesize$0.8588 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.8575 \pm 0.0008$} & {\footnotesize$0.8583 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.8572 \pm 0.0010$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.8598 \pm 0.0011$} & {\footnotesize$0.8604 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.8700 \pm 0.0007$} & {\footnotesize$0.8701 \pm 0.0003$}\\ 
+\bottomrule
+\end{tabular}}
+
+\\
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{diamond \textdownarrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.1404 \pm 0.0012$} & {\footnotesize$0.1362 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.1396 \pm 0.0029$} & {\footnotesize$0.1361 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.1420 \pm 0.0032$} & {\footnotesize$0.1374 \pm 0.0020$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.1473 \pm 0.0057$} & {\footnotesize$0.1424 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.1391 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.1392 \pm 0.0014$} & {\footnotesize$0.1361 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.1400 \pm 0.0025$} & {\footnotesize$0.1378 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.1766 \pm 0.0023$} & {\footnotesize$0.1712 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.1369 \pm 0.0019$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.1376 \pm 0.0013$} & {\footnotesize$0.1360 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.1372 \pm 0.0011$} & {\footnotesize$0.1346 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.1342 \pm 0.0008$} & {\footnotesize$0.1325 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.1337 \pm 0.0010$} & {\footnotesize$0.1317 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.1323 \pm 0.0010$} & {\footnotesize$0.1301 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.1368 \pm 0.0004$} & {\footnotesize$0.1363 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.1359 \pm 0.0002$} & {\footnotesize$0.1358 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.1335 \pm 0.0006$} & {\footnotesize$0.1327 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.1327 \pm 0.0010$} & {\footnotesize$0.1311 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.1333 \pm 0.0013$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.1370 \pm 0.0018$} & {\footnotesize$0.1348 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.1327 \pm 0.0012$} & {\footnotesize$0.1315 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.1342 \pm 0.0017$} & {\footnotesize$0.1327 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.1310 \pm 0.0007$} & {\footnotesize$0.1307 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.1309 \pm 0.0008$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.1323 \pm 0.0007$} & {\footnotesize$0.1317 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.1315 \pm 0.0006$} & {\footnotesize$0.1312 \pm 0.0001$}\\ 
+\bottomrule
+\end{tabular}}
+
+&
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{otto \textuparrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.8175 \pm 0.0022$} & {\footnotesize$0.8222 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & {\footnotesize$0.7408 \pm 0.0028$}\\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.8174 \pm 0.0021$} & {\footnotesize$0.8198 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.8064 \pm 0.0021$} & {\footnotesize$0.8208 \pm 0.0023$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.8087 \pm 0.0020$} & {\footnotesize$0.8156 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.8093 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.8050 \pm 0.0034$} & {\footnotesize$0.8111 \pm 0.0020$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.8092 \pm 0.0040$} & {\footnotesize$0.8136 \pm 0.0010$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.8102 \pm 0.0022$} & {\footnotesize$0.8220 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.8119 \pm 0.0018$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.8133 \pm 0.0033$} & {\footnotesize$0.8221 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.8161 \pm 0.0019$} & {\footnotesize$0.8272 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.8190 \pm 0.0021$} & {\footnotesize$0.8271 \pm 0.0015$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.8189 \pm 0.0015$} & {\footnotesize$0.8253 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.8205 \pm 0.0021$} & {\footnotesize$0.8290 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.8297 \pm 0.0011$} & {\footnotesize$0.8316 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.8302 \pm 0.0009$} & {\footnotesize$0.8316 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.8250 \pm 0.0013$} & {\footnotesize$0.8268 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.8179 \pm 0.0022$} & {\footnotesize$0.8236 \pm 0.0009$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.8246 \pm 0.0018$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.8275 \pm 0.0012$} & {\footnotesize$0.8313 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.8265 \pm 0.0015$} & {\footnotesize$0.8304 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.8268 \pm 0.0014$} & {\footnotesize$0.8300 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.8275 \pm 0.0014$} & {\footnotesize$0.8284 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.8254 \pm 0.0022$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.8282 \pm 0.0014$} & {\footnotesize$0.8299 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.8342 \pm 0.0012$} & {\footnotesize$0.8356 \pm 0.0004$}\\ 
+\bottomrule
+\end{tabular}}
+
+\\
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{higgs-small \textuparrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.7180 \pm 0.0027$} & {\footnotesize$0.7192 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & {\footnotesize$0.6727 \pm 0.0034$}\\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.7256 \pm 0.0020$} & {\footnotesize$0.7307 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.7164 \pm 0.0030$} & {\footnotesize$0.7237 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.7142 \pm 0.0024$} & {\footnotesize$0.7171 \pm 0.0020$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.7262 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.7240 \pm 0.0028$} & {\footnotesize$0.7287 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.7248 \pm 0.0023$} & {\footnotesize$0.7334 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.7262 \pm 0.0017$} & {\footnotesize$0.7329 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.7236 \pm 0.0019$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.7281 \pm 0.0016$} & {\footnotesize$0.7334 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.7352 \pm 0.0037$} & {\footnotesize$0.7400 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.7260 \pm 0.0017$} & {\footnotesize$0.7304 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.7261 \pm 0.0010$} & {\footnotesize$0.7270 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.7210 \pm 0.0016$} & {\footnotesize$0.7252 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.7246 \pm 0.0015$} & {\footnotesize$0.7264 \pm 0.0013$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.7256 \pm 0.0009$} & {\footnotesize$0.7263 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.7260 \pm 0.0011$} & {\footnotesize$0.7273 \pm 0.0010$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.7223 \pm 0.0010$} & {\footnotesize$0.7257 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.7294 \pm 0.0014$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.7263 \pm 0.0023$} & {\footnotesize$0.7292 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.7300 \pm 0.0020$} & {\footnotesize$0.7348 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.7383 \pm 0.0028$} & {\footnotesize$0.7409 \pm 0.0010$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.7394 \pm 0.0018$} & {\footnotesize$0.7409 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.7392 \pm 0.0016$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.7338 \pm 0.0011$} & {\footnotesize$0.7345 \pm 0.0008$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.7361 \pm 0.0011$} & {\footnotesize$0.7383 \pm 0.0008$}\\ 
+\bottomrule
+\end{tabular}}
+
+&
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{black-friday \textdownarrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.6955 \pm 0.0004$} & {\footnotesize$0.6942 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.6929 \pm 0.0008$} & {\footnotesize$0.6907 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.6968 \pm 0.0013$} & {\footnotesize$0.6936 \pm 0.0007$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.6996 \pm 0.0013$} & {\footnotesize$0.6978 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.6983 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.6994 \pm 0.0082$} & {\footnotesize$0.6927 \pm 0.0021$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.6905 \pm 0.0021$} & {\footnotesize$0.6851 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.6947 \pm 0.0016$} & {\footnotesize$0.6908 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.6934 \pm 0.0009$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.6987 \pm 0.0192$} & {\footnotesize$0.6879 \pm 0.0023$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.6887 \pm 0.0046$} & {\footnotesize$0.6832 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.6849 \pm 0.0006$} & {\footnotesize$0.6824 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.6857 \pm 0.0004$} & {\footnotesize$0.6838 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.6836 \pm 0.0006$} & {\footnotesize$0.6812 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.6806 \pm 0.0001$} & {\footnotesize$0.6805 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.6799 \pm 0.0003$} & {\footnotesize$0.6795 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.6822 \pm 0.0003$} & {\footnotesize$0.6813 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.6899 \pm 0.0004$} & {\footnotesize$0.6883 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.6761 \pm 0.0009$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.6893 \pm 0.0004$} & {\footnotesize$0.6883 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.6885 \pm 0.0007$} & {\footnotesize$0.6863 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.6875 \pm 0.0015$} & {\footnotesize$0.6866 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.6869 \pm 0.0004$} & {\footnotesize$0.6865 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.6865 \pm 0.0005$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.6863 \pm 0.0006$} & {\footnotesize$0.6856 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.6781 \pm 0.0004$} & {\footnotesize$0.6773 \pm 0.0001$}\\ 
+\bottomrule
+\end{tabular}}
+
+\\
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{covtype2 \textuparrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.9630 \pm 0.0012$} & {\footnotesize$0.9664 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & {\footnotesize$0.7606 \pm 0.0022$}\\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.9638 \pm 0.0005$} & {\footnotesize$0.9685 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.9622 \pm 0.0019$} & {\footnotesize$0.9673 \pm 0.0011$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.9636 \pm 0.0010$} & {\footnotesize$0.9677 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.9286 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.9614 \pm 0.0016$} & {\footnotesize$0.9696 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.9663 \pm 0.0019$} & {\footnotesize$0.9699 \pm 0.0014$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.9606 \pm 0.0018$} & {\footnotesize$0.9670 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.9669 \pm 0.0010$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.9698 \pm 0.0008$} & {\footnotesize$0.9731 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.9668 \pm 0.0008$} & {\footnotesize$0.9708 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.9690 \pm 0.0008$} & {\footnotesize$0.9721 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.9713 \pm 0.0006$} & {\footnotesize$0.9758 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.9697 \pm 0.0008$} & {\footnotesize$0.9721 \pm 0.0005$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.9710 \pm 0.0002$} & {\footnotesize$0.9713 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.9709 \pm 0.0003$} & -- \\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.9670 \pm 0.0003$} & {\footnotesize$0.9680 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.9737 \pm 0.0005$} & {\footnotesize$0.9745 \pm 0.0006$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.9752 \pm 0.0003$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.9724 \pm 0.0003$} & {\footnotesize$0.9729 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.9747 \pm 0.0002$} & {\footnotesize$0.9747 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.9712 \pm 0.0008$} & {\footnotesize$0.9729 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.9735 \pm 0.0004$} & {\footnotesize$0.9743 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.9730 \pm 0.0005$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.9710 \pm 0.0007$} & {\footnotesize$0.9727 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.9755 \pm 0.0003$} & {\footnotesize$0.9762 \pm 0.0001$}\\ 
+\bottomrule
+\end{tabular}}
+
+&
+
+\topalign{
+\setlength\tabcolsep{2.5pt}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{lll}
+
+\multicolumn{3}{c}{\small{microsoft \textdownarrow}} \\
+\toprule
+{\small Method} & {\small Single model} & {\small Ensemble} \\
+\midrule\\[-0.7cm]
+\multicolumn{3}{c}{} \\[0.05cm]
+{\footnotesize $\mathrm{MLP}$ } & {\footnotesize$0.7475 \pm 0.0003$} & {\footnotesize$0.7460 \pm 0.0003$}\\ 
+{\footnotesize $\mathrm{TabPFN}$ } & -- & -- \\ 
+{\footnotesize $\mathrm{ResNet}$ } & {\footnotesize$0.7472 \pm 0.0004$} & {\footnotesize$0.7452 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{DCN2}$ } & {\footnotesize$0.7499 \pm 0.0003$} & {\footnotesize$0.7477 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{SNN}$ } & {\footnotesize$0.7488 \pm 0.0004$} & {\footnotesize$0.7470 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{Trompt}$ } & {\footnotesize$0.7476 \pm nan$} & -- \\ 
+{\footnotesize $\mathrm{AutoInt}$ } & {\footnotesize$0.7482 \pm 0.0005$} & {\footnotesize$0.7455 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{MLP\texttt{-}Mixer}$ } & {\footnotesize$0.7482 \pm 0.0008$} & {\footnotesize$0.7436 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{Excel^*}$ } & {\footnotesize$0.7479 \pm 0.0007$} & {\footnotesize$0.7442 \pm nan$}\\ 
+{\footnotesize $\mathrm{SAINT}$ } & {\footnotesize$0.7625 \pm 0.0066$} & -- \\ 
+{\footnotesize $\mathrm{FT\texttt{-}T}$ } & {\footnotesize$0.7460 \pm 0.0007$} & {\footnotesize$0.7422 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{T2G}$ } & {\footnotesize$0.7460 \pm 0.0006$} & {\footnotesize$0.7427 \pm nan$}\\ 
+{\footnotesize $\mathrm{MLP^{\ddagger-lite}}$ } & {\footnotesize$0.7446 \pm 0.0002$} & {\footnotesize$0.7434 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{MLP^\ddagger}$ } & {\footnotesize$0.7444 \pm 0.0003$} & {\footnotesize$0.7429 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{MLP^\dagger}$ } & {\footnotesize$0.7465 \pm 0.0005$} & {\footnotesize$0.7448 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{XGBoost}$ } & {\footnotesize$0.7413 \pm 0.0001$} & {\footnotesize$0.7410 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{LightGBM}$ } & {\footnotesize$0.7417 \pm 0.0001$} & {\footnotesize$0.7413 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{CatBoost}$ } & {\footnotesize$0.7412 \pm 0.0001$} & {\footnotesize$0.7406 \pm 0.0000$}\\ 
+{\footnotesize $\mathrm{TabR}$ } & {\footnotesize$0.7503 \pm 0.0006$} & {\footnotesize$0.7485 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabR^\ddagger}$ } & {\footnotesize$0.7501 \pm 0.0005$} & -- \\ 
+{\footnotesize $\mathrm{MNCA}$ } & {\footnotesize$0.7458 \pm 0.0003$} & {\footnotesize$0.7448 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{MNCA^\ddagger}$ } & {\footnotesize$0.7460 \pm 0.0008$} & {\footnotesize$0.7435 \pm 0.0004$}\\ 
+{\footnotesize $\mathrm{TabM^{\spadesuit}}$ } & {\footnotesize$0.7434 \pm 0.0003$} & {\footnotesize$0.7424 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{TabM}$ } & {\footnotesize$0.7432 \pm 0.0004$} & {\footnotesize$0.7426 \pm 0.0001$}\\ 
+{\footnotesize $\mathrm{TabM[G]}$ } & {\footnotesize$0.7432 \pm 0.0004$} & -- \\ 
+{\footnotesize $\mathrm{TabM_{mini}}$ } & {\footnotesize$0.7436 \pm 0.0002$} & {\footnotesize$0.7430 \pm 0.0002$}\\ 
+{\footnotesize $\mathrm{TabM_{mini}^\dagger}$ } & {\footnotesize$0.7423 \pm 0.0002$} & {\footnotesize$0.7416 \pm 0.0001$}\\ 
+\bottomrule
+\end{tabular}}
+
+\\
+\end{longtable}

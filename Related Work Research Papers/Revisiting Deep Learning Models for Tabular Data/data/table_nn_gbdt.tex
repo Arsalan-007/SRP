@@ -1,0 +1,18 @@
+\begin{tabular}{lccccccccccc}
+\toprule
+{} & CA \textdownarrow & AD \textuparrow & HE \textuparrow & JA \textuparrow & HI \textuparrow & AL \textuparrow & EP \textuparrow & YE \textdownarrow & CO \textuparrow & YA \textdownarrow & MI \textdownarrow \\
+\midrule
+\multicolumn{12}{c}{Default hyperparameters}\\
+\midrule
+XGBoost         & $0.462$ & $\mathbf{0.874}$ & $0.348$ & $0.711$ & $0.717$ & $0.924$ & $0.8799$ & $9.192$ & $0.964$ & $0.761$ & $0.751$ \\
+CatBoost        & $\mathbf{0.428}$ & $0.873$ & $0.386$ & $0.724$ & $0.728$ & $0.948$ & $0.8893$ & $8.885$ & $0.910$ & $0.749$ & $0.744$ \\
+FT-Transformer  & $0.454$ & $0.860$ & $\mathbf{0.395}$ & $\mathbf{0.734}$ & $\mathbf{0.731}$ & $\mathbf{0.966}$ & $\mathbf{0.8969}$ & $\mathbf{8.727}$ & $\mathbf{0.973}$ & $\mathbf{0.747}$ & $\mathbf{0.742}$ \\
+\midrule
+\multicolumn{12}{c}{Tuned hyperparameters}\\
+\midrule
+XGBoost         & $0.431$ & $0.872$ & $0.377$ & $0.724$ & $0.728$ & -- & $0.8861$ & $8.819$ & $0.969$ & $\mathbf{0.732}$ & $0.742$ \\
+CatBoost        & $\mathbf{0.423}$ & $\mathbf{0.874}$ & $0.388$ & $0.727$ & $0.729$ & -- & $0.8898$ & $8.837$ & $0.968$ & $0.740$ & $\mathbf{0.741}$ \\
+ResNet          & $0.478$ & $0.857$ & $0.398$ & $0.734$ & $0.731$ & $0.966$ & $0.8976$ & $8.770$ & $0.967$ & $0.751$ & $0.745$ \\
+FT-Transformer  & $0.448$ & $0.860$ & $\mathbf{0.398}$ & $\mathbf{0.739}$ & $\mathbf{0.731}$ & $\mathbf{0.967}$ & $\mathbf{0.8984}$ & $\mathbf{8.751}$ & $\mathbf{0.973}$ & $0.747$ & $0.743$ \\
+\bottomrule
+\end{tabular}

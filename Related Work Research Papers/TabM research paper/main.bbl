@@ -1,0 +1,248 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Akiba et~al.(2019)Akiba, Sano, Yanase, Ohta, and Koyama]{akiba2019optuna}
+Takuya Akiba, Shotaro Sano, Toshihiko Yanase, Takeru Ohta, and Masanori Koyama.
+\newblock Optuna: A next-generation hyperparameter optimization framework.
+\newblock In \emph{KDD}, 2019.
+
+\bibitem[Allen-Zhu \& Li(2023)Allen-Zhu and Li]{allenzhu2023towards}
+Zeyuan Allen-Zhu and Yuanzhi Li.
+\newblock Towards understanding ensemble, knowledge distillation and self-distillation in deep learning.
+\newblock In \emph{ICLR}, 2023.
+
+\bibitem[Ansel et~al.(2024)Ansel, Yang, He, Gimelshein, Jain, Voznesensky, Bao, Bell, Berard, Burovski, Chauhan, Chourdia, Constable, Desmaison, DeVito, Ellison, Feng, Gong, Gschwind, Hirsh, Huang, Kalambarkar, Kirsch, Lazos, Lezcano, Liang, Liang, Lu, Luk, Maher, Pan, Puhrsch, Reso, Saroufim, Siraichi, Suk, Zhang, Suo, Tillet, Zhao, Wang, Zhou, Zou, Wang, Mathews, Wen, Chanan, Wu, and Chintala]{ansel2024pytorch2}
+Jason Ansel, Edward Yang, Horace He, Natalia Gimelshein, Animesh Jain, Michael Voznesensky, Bin Bao, Peter Bell, David Berard, Evgeni Burovski, Geeta Chauhan, Anjali Chourdia, Will Constable, Alban Desmaison, Zachary DeVito, Elias Ellison, Will Feng, Jiong Gong, Michael Gschwind, Brian Hirsh, Sherlock Huang, Kshiteej Kalambarkar, Laurent Kirsch, Michael Lazos, Mario Lezcano, Yanbo Liang, Jason Liang, Yinghai Lu, C.~K. Luk, Bert Maher, Yunjie Pan, Christian Puhrsch, Matthias Reso, Mark Saroufim, Marcos~Yukio Siraichi, Helen Suk, Shunting Zhang, Michael Suo, Phil Tillet, Xu~Zhao, Eikan Wang, Keren Zhou, Richard Zou, Xiaodong Wang, Ajit Mathews, William Wen, Gregory Chanan, Peng Wu, and Soumith Chintala.
+\newblock Pytorch 2: Faster machine learning through dynamic python bytecode transformation and graph compilation.
+\newblock In \emph{ASPLOS}, 2024.
+
+\bibitem[Antor{á}n et~al.(2020)Antor{á}n, Allingham, and Hernández-Lobato]{antoran2020depth}
+Javier Antor{á}n, James~Urquhart Allingham, and Jos{é}~Miguel Hernández-Lobato.
+\newblock Depth uncertainty in neural networks.
+\newblock In \emph{NeurIPS}, 2020.
+
+\bibitem[Arik \& Pfister(2020)Arik and Pfister]{arik2020tabnet}
+Sercan~O. Arik and Tomas Pfister.
+\newblock Tab{N}et: Attentive interpretable tabular learning.
+\newblock \emph{arXiv}, 1908.07442v5, 2020.
+
+\bibitem[Badirli et~al.(2020)Badirli, Liu, Xing, Bhowmik, Doan, and Keerthi]{badirli2020gradient}
+Sarkhan Badirli, Xuanqing Liu, Zhengming Xing, Avradeep Bhowmik, Khoa Doan, and Sathiya~S. Keerthi.
+\newblock Gradient boosting neural networks: Grow{N}et.
+\newblock \emph{arXiv}, 2002.07971v2, 2020.
+
+\bibitem[Bahri et~al.(2021)Bahri, Jiang, Tay, and Metzler]{bahri2021scarf}
+Dara Bahri, Heinrich Jiang, Yi~Tay, and Donald Metzler.
+\newblock {SCARF}: Self-supervised contrastive learning using random feature corruption.
+\newblock In \emph{ICLR}, 2021.
+
+\bibitem[Chen et~al.(2023{\natexlab{a}})Chen, Yan, Chen, and Wu]{chen2023excelformer}
+Jintai Chen, Jiahuan Yan, Danny~Ziyi Chen, and Jian Wu.
+\newblock Excel{F}ormer: {A} neural network surpassing gbdts on tabular data.
+\newblock \emph{arXiv}, 2301.02819v1, 2023{\natexlab{a}}.
+
+\bibitem[Chen et~al.(2023{\natexlab{b}})Chen, Chiang, Chou, Chen, and Chang]{chen2023trompt}
+Kuan{-}Yu Chen, Ping{-}Han Chiang, Hsin{-}Rung Chou, Ting{-}Wei Chen, and Tien{-}Hao Chang.
+\newblock Trompt: Towards a better deep neural network for tabular data.
+\newblock In \emph{{ICML}}, 2023{\natexlab{b}}.
+
+\bibitem[Chen \& Guestrin(2016)Chen and Guestrin]{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGB}oost: A scalable tree boosting system.
+\newblock In \emph{SIGKDD}, 2016.
+
+\bibitem[Fort et~al.(2020)Fort, Hu, and Lakshminarayanan]{fort2020deep}
+Stanislav Fort, Huiyi Hu, and Balaji Lakshminarayanan.
+\newblock Deep ensembles: A loss landscape perspective.
+\newblock \emph{arXiv}, 1912.02757v2, 2020.
+
+\bibitem[Garipov et~al.(2018)Garipov, Izmailov, Podoprikhin, Vetrov, and Wilson]{garipov2018loss}
+Timur Garipov, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry~P. Vetrov, and Andrew~Gordon Wilson.
+\newblock Loss surfaces, mode connectivity, and fast ensembling of dnns.
+\newblock In \emph{NeurIPS}, 2018.
+
+\bibitem[Gorishniy et~al.(2021)Gorishniy, Rubachev, Khrulkov, and Babenko]{gorishniy2021revisiting}
+Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, and Artem Babenko.
+\newblock Revisiting deep learning models for tabular data.
+\newblock In \emph{NeurIPS}, 2021.
+
+\bibitem[Gorishniy et~al.(2022)Gorishniy, Rubachev, and Babenko]{gorishniy2022embeddings}
+Yury Gorishniy, Ivan Rubachev, and Artem Babenko.
+\newblock On embeddings for numerical features in tabular deep learning.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Gorishniy et~al.(2024)Gorishniy, Rubachev, Kartashev, Shlenskii, Kotelnikov, and Babenko]{gorishniy2023tabr}
+Yury Gorishniy, Ivan Rubachev, Nikolay Kartashev, Daniil Shlenskii, Akim Kotelnikov, and Artem Babenko.
+\newblock Tab{R}: Tabular deep learning meets nearest neighbors.
+\newblock In \emph{ICLR}, 2024.
+
+\bibitem[Grinsztajn et~al.(2022)Grinsztajn, Oyallon, and Varoquaux]{grinsztajn2022why}
+Leo Grinsztajn, Edouard Oyallon, and Gael Varoquaux.
+\newblock Why do tree-based models still outperform deep learning on typical tabular data?
+\newblock In \emph{NeurIPS, the "Datasets and Benchmarks" track}, 2022.
+
+\bibitem[Havasi et~al.(2021)Havasi, Jenatton, Fort, Liu, Snoek, Lakshminarayanan, Dai, and Tran]{havasi2020training}
+Marton Havasi, Rodolphe Jenatton, Stanislav Fort, Jeremiah~Zhe Liu, Jasper Snoek, Balaji Lakshminarayanan, Andrew~Mingbo Dai, and Dustin Tran.
+\newblock Training independent subnetworks for robust prediction.
+\newblock In \emph{{ICLR}}, 2021.
+
+\bibitem[Hollmann et~al.(2023)Hollmann, Müller, Eggensperger, and Hutter]{hollmann2022tabpfn}
+Noah Hollmann, Samuel Müller, Katharina Eggensperger, and Frank Hutter.
+\newblock Tab{PFN}: A transformer that solves small tabular classification problems in a second.
+\newblock In \emph{ICLR}, 2023.
+
+\bibitem[Holzmüller et~al.(2024)Holzmüller, Grinsztajn, and Steinwart]{holzmüller2024better}
+David Holzmüller, Léo Grinsztajn, and Ingo Steinwart.
+\newblock Better by default: Strong pre-tuned mlps and boosted trees on tabular data.
+\newblock \emph{arXiv}, 2407.04491v1, 2024.
+
+\bibitem[Jeffares et~al.(2023{\natexlab{a}})Jeffares, Liu, Crabbé, Imrie, and van~der Schaar]{jeffares2023tangos}
+Alan Jeffares, Tennison Liu, Jonathan Crabbé, Fergus Imrie, and Mihaela van~der Schaar.
+\newblock {TANGOS}: Regularizing tabular neural networks through gradient orthogonalization and specialization.
+\newblock In \emph{ICLR}, 2023{\natexlab{a}}.
+
+\bibitem[Jeffares et~al.(2023{\natexlab{b}})Jeffares, Liu, Crabbé, and van~der Schaar]{jeffares2023joint}
+Alan Jeffares, Tennison Liu, Jonathan Crabbé, and Mihaela van~der Schaar.
+\newblock Joint training of deep ensembles fails due to learner collusion.
+\newblock In \emph{NeurIPS}, 2023{\natexlab{b}}.
+
+\bibitem[Kadra et~al.(2021)Kadra, Lindauer, Hutter, and Grabocka]{kadra2021well}
+Arlind Kadra, Marius Lindauer, Frank Hutter, and Josif Grabocka.
+\newblock Well-tuned simple nets excel on tabular datasets.
+\newblock In \emph{NeurIPS}, 2021.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu]{ke2017lightgbm}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu.
+\newblock Light{GBM}: A highly efficient gradient boosting decision tree.
+\newblock \emph{Advances in neural information processing systems}, 30:\penalty0 3146--3154, 2017.
+
+\bibitem[Kim et~al.(2024)Kim, Grinsztajn, and Varoquaux]{kim2024carte}
+Myung~Jun Kim, Léo Grinsztajn, and Ga{ë}l Varoquaux.
+\newblock {CARTE}: pretraining and transfer for tabular learning.
+\newblock \emph{arXiv}, abs/2402.16785v1, 2024.
+
+\bibitem[Klambauer et~al.(2017)Klambauer, Unterthiner, Mayr, and Hochreiter]{klambauer2017self}
+G{ü}nter Klambauer, Thomas Unterthiner, Andreas Mayr, and Sepp Hochreiter.
+\newblock Self-normalizing neural networks.
+\newblock In \emph{NIPS}, 2017.
+
+\bibitem[Kossen et~al.(2021)Kossen, Band, Lyle, Gomez, Rainforth, and Gal]{kossen2021self}
+Jannik Kossen, Neil Band, Clare Lyle, Aidan~N. Gomez, Tom Rainforth, and Yarin Gal.
+\newblock Self-attention between datapoints: Going beyond individual input-output pairs in deep learning.
+\newblock In \emph{NeurIPS}, 2021.
+
+\bibitem[Lakshminarayanan et~al.(2017)Lakshminarayanan, Pritzel, and Blundell]{lakshminarayanan2017simple}
+Balaji Lakshminarayanan, Alexander Pritzel, and Charles Blundell.
+\newblock Simple and scalable predictive uncertainty estimation using deep ensembles.
+\newblock In \emph{NeurIPS}, 2017.
+
+\bibitem[Laurent et~al.(2023)Laurent, Lafage, Tartaglione, Daniel, Martinez, Bursuc, and Franchi]{laurent2022packed}
+Olivier Laurent, Adrien Lafage, Enzo Tartaglione, Geoffrey Daniel, Jean{-}Marc Martinez, Andrei Bursuc, and Gianni Franchi.
+\newblock Packed ensembles for efficient uncertainty estimation.
+\newblock In \emph{{ICLR}}, 2023.
+
+\bibitem[Lee et~al.(2015)Lee, Purushwalkam, Cogswell, Crandall, and Batra]{lee2015why}
+Stefan Lee, Senthil Purushwalkam, Michael Cogswell, David~J. Crandall, and Dhruv Batra.
+\newblock Why {M} heads are better than one: Training a diverse ensemble of deep networks.
+\newblock \emph{arXiv}, abs/1511.06314, 2015.
+
+\bibitem[Loshchilov \& Hutter(2019)Loshchilov and Hutter]{loshchilov2019decoupled}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{ICLR}, 2019.
+
+\bibitem[Marton et~al.(2024)Marton, Lüdtke, Bartelt, and Stuckenschmidt]{marton2024grande}
+Sascha Marton, Stefan Lüdtke, Christian Bartelt, and Heiner Stuckenschmidt.
+\newblock {GRANDE}: Gradient-based decision tree ensembles for tabular data.
+\newblock In \emph{ICLR}, 2024.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan, Killeen, Lin, Gimelshein, Antiga, Desmaison, K{\"{o}}pf, Yang, DeVito, Raison, Tejani, Chilamkurthy, Steiner, Fang, Bai, and Chintala]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas K{\"{o}}pf, Edward~Z. Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu~Fang, Junjie Bai, and Soumith Chintala.
+\newblock Py{T}orch: An imperative style, high-performance deep learning library.
+\newblock In \emph{NeurIPS}, 2019.
+
+\bibitem[Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay]{pedregosa2011scikit}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel, M.~Blondel, P.~Prettenhofer, R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos, D.~Cournapeau, M.~Brucher, M.~Perrot, and E.~Duchesnay.
+\newblock Scikit-learn: Machine learning in {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 2825--2830, 2011.
+
+\bibitem[Popov et~al.(2020)Popov, Morozov, and Babenko]{popov2020neural}
+Sergei Popov, Stanislav Morozov, and Artem Babenko.
+\newblock Neural oblivious decision ensembles for deep learning on tabular data.
+\newblock In \emph{ICLR}, 2020.
+
+\bibitem[Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush, and Gulin]{prokhorenkova2018catboost}
+Liudmila Prokhorenkova, Gleb Gusev, Aleksandr Vorobev, Anna~Veronika Dorogush, and Andrey Gulin.
+\newblock Cat{B}oost: unbiased boosting with categorical features.
+\newblock In \emph{NeurIPS}, 2018.
+
+\bibitem[Qin \& Liu(2013)Qin and Liu]{microsoft}
+Tao Qin and Tie{-}Yan Liu.
+\newblock Introducing {LETOR} 4.0 datasets.
+\newblock \emph{arXiv}, 1306.2597v1, 2013.
+
+\bibitem[Rubachev et~al.(2022)Rubachev, Alekberov, Gorishniy, and Babenko]{rubachev2022revisiting}
+Ivan Rubachev, Artem Alekberov, Yury Gorishniy, and Artem Babenko.
+\newblock Revisiting pretraining objectives for tabular deep learning.
+\newblock \emph{arXiv}, 2207.03208v1, 2022.
+
+\bibitem[Rubachev et~al.(2024)Rubachev, Kartashev, Gorishniy, and Babenko]{rubachev2024tabred}
+Ivan Rubachev, Nikolay Kartashev, Yury Gorishniy, and Artem Babenko.
+\newblock {TabReD: Analyzing Pitfalls and Filling the Gaps in Tabular Deep Learning Benchmarks}.
+\newblock \emph{arXiv}, 2406.19380v4, 2024.
+
+\bibitem[Somepalli et~al.(2021)Somepalli, Goldblum, Schwarzschild, Bruss, and Goldstein]{somepalli2021saint}
+Gowthami Somepalli, Micah Goldblum, Avi Schwarzschild, C.~Bayan Bruss, and Tom Goldstein.
+\newblock {SAINT:} improved neural networks for tabular data via row attention and contrastive pre-training.
+\newblock \emph{arXiv}, 2106.01342v1, 2021.
+
+\bibitem[Song et~al.(2019)Song, Shi, Xiao, Duan, Xu, Zhang, and Tang]{song2019autoint}
+Weiping Song, Chence Shi, Zhiping Xiao, Zhijian Duan, Yewen Xu, Ming Zhang, and Jian Tang.
+\newblock Autoint: Automatic feature interaction learning via self-attentive neural networks.
+\newblock In \emph{CIKM}, 2019.
+
+\bibitem[Srivastava et~al.(2014)Srivastava, Hinton, Krizhevsky, Sutskever, and Salakhutdinov]{srivastava2014dropout}
+Nitish Srivastava, Geoffrey~E. Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdinov.
+\newblock Dropout: a simple way to prevent neural networks from overfitting.
+\newblock \emph{Journal of Machine Learning Research}, 15\penalty0 (1):\penalty0 1929--1958, 2014.
+
+\bibitem[Tolstikhin et~al.(2021)Tolstikhin, Houlsby, Kolesnikov, Beyer, Zhai, Unterthiner, Yung, Steiner, Keysers, Uszkoreit, Lucic, and Dosovitskiy]{tolstikhin2021mlp}
+Ilya~O. Tolstikhin, Neil Houlsby, Alexander Kolesnikov, Lucas Beyer, Xiaohua Zhai, Thomas Unterthiner, Jessica Yung, Andreas Steiner, Daniel Keysers, Jakob Uszkoreit, Mario Lucic, and Alexey Dosovitskiy.
+\newblock Mlp-mixer: An all-mlp architecture for vision.
+\newblock In \emph{NeurIPS}, 2021.
+
+\bibitem[Turkoglu et~al.(2022)Turkoglu, Becker, G{\"{u}}nd{\"{u}}z, Rezaei, Bischl, Daudt, D'Aronco, Wegner, and Schindler]{turkoglu2022film}
+Mehmet~Ozgur Turkoglu, Alexander Becker, H{\"{u}}seyin~Anil G{\"{u}}nd{\"{u}}z, Mina Rezaei, Bernd Bischl, Rodrigo~Caye Daudt, Stefano D'Aronco, Jan~D. Wegner, and Konrad Schindler.
+\newblock Film-ensemble: Probabilistic deep learning via feature-wise linear modulation.
+\newblock In \emph{NeurIPS 2022}, 2022.
+
+\bibitem[Wang et~al.(2020)Wang, Shivanna, Cheng, Jain, Lin, Hong, and Chi]{wang2020dcn2}
+Ruoxi Wang, Rakesh Shivanna, Derek~Z. Cheng, Sagar Jain, Dong Lin, Lichan Hong, and Ed~H. Chi.
+\newblock Dcn v2: Improved deep \& cross network and practical lessons for web-scale learning to rank systems.
+\newblock \emph{arXiv}, 2008.13535v2, 2020.
+
+\bibitem[Wen et~al.(2020)Wen, Tran, and Ba]{wen2020batchensemble}
+Yeming Wen, Dustin Tran, and Jimmy Ba.
+\newblock Batchensemble: an alternative approach to efficient ensemble and lifelong learning.
+\newblock In \emph{{ICLR}}, 2020.
+
+\bibitem[Yan et~al.(2023)Yan, Chen, Wu, Chen, and Wu]{yan2023t2g}
+Jiahuan Yan, Jintai Chen, Yixuan Wu, Danny~Z. Chen, and Jian Wu.
+\newblock {T2G-FORMER:} organizing tabular features into relation graphs promotes heterogeneous feature interaction.
+\newblock In \emph{{AAAI}}, 2023.
+
+\bibitem[Ye et~al.(2024)Ye, Yin, and Zhan]{ye2024modern}
+Han-Jia Ye, Huai-Hong Yin, and De-Chuan Zhan.
+\newblock Modern neighborhood components analysis: A deep tabular baseline two decades later.
+\newblock \emph{arXiv}, 2407.03257v1, 2024.
+
+\bibitem[Zhang et~al.(2020)Zhang, Liu, and Yan]{zhang2020diversified}
+Shaofeng Zhang, Meng Liu, and Junchi Yan.
+\newblock The diversified ensemble neural network.
+\newblock In \emph{{NeurIPS}}, 2020.
+
+\end{thebibliography}

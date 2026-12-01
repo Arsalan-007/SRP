@@ -1,0 +1,65 @@
+% \newcommand{\comment}[1]{}
+\newcommand{\todo}[1]{\textbf{\textcolor{red}{[TODO] {#1}}}}
+% \newcommand{\todo}[1]{\textbf{\textcolor{red}{[TODO]}}}
+
+\newcommand{\wipimage}[2]{%
+\begin{figure}[h]%
+    \centering%
+    \includegraphics[scale= #1]{data/wip.jpg}%
+    \caption{fig:#2}%
+    \label{fig:#2}%
+\end{figure}%
+}
+
+\newcommand{\model}{\mbox{\text{TabM}}}
+\newcommand{\modelemb}{\mbox{$\model^\dagger$}}
+\newcommand{\modelk}[1]{$\model_{k=#1}$}
+
+\newcommand{\modelmini}{\mbox{$\model_\text{mini}$}}
+\newcommand{\modelpacked}{\mbox{$\model_\text{packed}$}}
+\newcommand{\modelminiemb}{\mbox{$\model_\text{mini}^\dagger$}}
+\newcommand{\modelminiembensfive}{\mbox{$\model_\text{mini}^{\dagger \times 5}$}}
+\newcommand{\modelminiembopt}{\mbox{$\model_\text{mini}^{\dagger *}$}}
+\newcommand{\modelminik}[1]{\mbox{$\model_\text{mini}^{k=#1}$}}
+
+\newcommand{\modelspade}{\mbox{\text{TabM}\textsuperscript{$\spadesuit$}}}
+\newcommand{\modelminiembspade}{\mbox{$\model_\text{mini}^{\dagger \spadesuit}$}}
+\newcommand{\modelminiembspadeopt}{\mbox{$\model_\text{mini}^{\dagger \spadesuit *}$}}
+% \newcommand{\modelspade}{\mbox{\text{TabM}\textsuperscript{S}}}
+% \newcommand{\modelminiembspade}{\mbox{$\model_\text{mini}^{\dagger \text{S}}$}}
+% \newcommand{\modelminiembspadeopt}{\mbox{$\model_\text{mini}^{\dagger \text{S} *}$}}
+
+\newcommand{\modelnaive}{\mbox{\model\textsubscript{naive}}}
+\newcommand{\modelbad}{\mbox{\model\textsubscript{bad}}}
+
+\newcommand{\modelbesthead}{$\text{\model}[\text{B}]$}
+\newcommand{\modelgreedyheads}{$\text{\model}[\text{G}]$}
+
+\newcommand{\mlpxk}{$\text{MLP}^{\times k}$}
+
+\newcommand{\ndatasets}{46}
+\newcommand{\nrandomsplits}{37}
+\newcommand{\ndomainawaresplits}{9}
+
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\Linear}{\texttt{Linear}}
+\newcommand{\LinearBE}{$\text{Linear}_\text{BE}$}
+\newcommand{\ReLU}{\texttt{ReLU}}
+\newcommand{\Dropout}{\texttt{Dropout}}
+\newcommand{\Norm}{\texttt{Norm}}
+\newcommand{\LayerNorm}{\texttt{LayerNorm}}
+\newcommand{\Block}{\texttt{Block}}
+\newcommand{\Head}{\texttt{Head}}
+\newcommand{\MLP}{\texttt{MLP}}
+\newcommand{\FFN}{\texttt{FFN}}
+
+\newcommand{\lrb}[1]{\left[ {#1} \right]}
+\newcommand{\lrf}[1]{\left\{ {#1} \right\}}
+\newcommand{\lrp}[1]{\left( {#1} \right)}
+
+\definecolor{steelblue}{rgb}{0.27, 0.51, 0.71}
+\definecolor{crimson}{rgb}{0.86, 0.08, 0.24}
+
+\newcommand{\repository}{https://github.com/yandex-research/tabm}

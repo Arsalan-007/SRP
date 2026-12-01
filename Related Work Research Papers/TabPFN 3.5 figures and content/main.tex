@@ -1,0 +1,196 @@
+\pdfoutput=1
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress,sort}{natbib}
+\usepackage{natbib}
+
+\usepackage{wrapfig}
+\usepackage[utf8]{inputenc} %
+\usepackage[T1]{fontenc}    %
+\usepackage{url}            %
+\usepackage{booktabs}       %
+\usepackage{longtable}
+\usepackage{amsfonts}       %
+\usepackage{nicefrac}       %
+\usepackage{xspace}         %
+\usepackage[
+  protrusion=true,
+  expansion=true,
+  final,
+  factor=1100,
+  stretch=20,
+  shrink=20
+]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[rightcaption,raggedright]{sidecap}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{todonotes}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{titletoc}      %
+
+\usepackage[a4paper,margin=1in]{geometry}
+
+\usepackage[table]{xcolor}  %
+
+\definecolor{medalGold}{HTML}{FFE89C}    %
+\definecolor{medalSilver}{HTML}{FFD2A6}  %
+\definecolor{medalBronze}{HTML}{E8C49C}  %
+
+\definecolor{gold}{RGB}{218,165,32}
+\definecolor{silver}{RGB}{160,160,160}
+\definecolor{bronze}{RGB}{205,127,50}
+
+\definecolor{priorlight}{RGB}{247,248,250} %
+\definecolor{priorAccent}{HTML}{4A3FB7}    %
+
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+\usepackage[most]{tcolorbox}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\tcbset{
+  colback=priorlight,
+  colframe=black!15,
+  boxrule=0.5pt,
+  arc=6pt,
+  left=16pt,right=16pt,top=14pt,bottom=14pt,
+  enhanced,
+}
+
+\newcommand{\field}[2]{%
+  \par\noindent
+  {\small\color{black!55}\textsc{#1}}\quad #2\par\addvspace{2pt}}
+
+\newcommand{\klemens}[1]{\textcolor{violet}{[Klemens: #1]}}
+\newcommand{\adrian}[1]{\textcolor{blue}{[Adrian: #1]}}
+\newcommand{\ben}[1]{\textcolor{orange}{[Ben: #1]}}
+\newcommand{\jan}[1]{\textcolor{cyan}{[Jan: #1]}}
+\newcommand{\alan}[1]{\textcolor{red}{[Alan: #1]}}
+\newcommand{\leo}[1]{\textcolor{red}{[Leo: #1]}}
+\newcommand{\anurag}[1]{\textcolor{blue}{[Anurag: #1]}}
+\newcommand{\frank}[1]{\textcolor{green}{[Frank: #1]}}
+
+\newenvironment{redblock}{\par\begingroup\color{red}}{\endgroup\par}
+
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  fit,
+  shapes.geometric,
+  shapes.symbols,
+  shapes.misc,
+  shapes.multipart,
+  matrix,
+  backgrounds,
+  calc,
+  decorations.pathreplacing,
+  decorations.markings
+}
+
+\pgfdeclarelayer{midground}
+\pgfsetlayers{background,midground,main}
+
+\colorlet{groupCyan}{cyan!15}
+\colorlet{groupGreen}{green!15}
+\colorlet{groupOrange}{orange!15}
+\colorlet{groupPurple}{violet!12}
+\definecolor{darkgreen}{RGB}{0,100,0}
+
+\definecolor{groupCyanEdge}{RGB}{ 30, 110, 135}
+\definecolor{groupGreenEdge}{RGB}{ 60, 120,  55}
+\definecolor{groupOrangeEdge}{RGB}{180,  95,  20}
+\definecolor{groupPurpleEdge}{RGB}{ 95,  60, 140}
+\definecolor{groupGray}{RGB}{238, 238, 240}
+\definecolor{groupGrayEdge}{RGB}{ 90,  90,  95}
+
+\usepackage{caption}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=period,
+  justification=raggedright,
+  singlelinecheck=false,
+}
+\captionsetup[sub]{font=footnotesize, labelfont=bf}
+
+\newcommand{\jonas}[1]{\textcolor{teal}{\textbf{[Jonas: #1]}}}
+
+
+\newcommand{\ourmodel}{\mbox{TabPFN-3.5}\xspace}
+\newcommand{\ourmodelfast}{\mbox{TabPFN-3.5-Fast}\xspace}
+\newcommand{\ourmodelplus}{\mbox{TabPFN-3.5-Plus}\xspace}
+\newcommand{\ourmodelthinking}{\mbox{TabPFN-3.5-Thinking}\xspace}
+\newcommand{\ourmodelthree}{\mbox{TabPFN-3}\xspace}
+\newcommand{\ourmodelthreeplus}{\mbox{TabPFN-3-Plus}\xspace}
+\newcommand{\ourmodeltwofive}{\mbox{TabPFN-2.5}\xspace}
+\newcommand{\rtzero}{$\text{RT}_{\text{zero}}$}
+\newcommand{\RelArena}{RelArena-$\alpha$\xspace}
+
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\besterr}{\operatorname{best\_err}}
+
+\begin{document}
+
+\vspace*{-1cm}
+\begin{tcolorbox}
+
+\vspace{-0.35em}\hspace*{-0.2cm}\includegraphics[width=0.2\linewidth]{figures/prior-logo.png}
+
+{\LARGE\bfseries TabPFN-3.5: Technical Report\par}
+
+\vspace{0.35em}
+{\large \hyperref[app:contributors]{Prior Labs Team}} (see Appendix \ref{app:contributors} for the list of contributors)
+
+\vspace{1.5em}
+We introduce \textbf{\ourmodel{}}, our new flagship Tabular Foundation Model. It significantly outperforms its predecessor, \ourmodelthree{} \citep{grinsztajn2026tabpfn3technicalreport}, and all existing baselines across a broad range of tabular problems. \ourmodel{} sets a new state of the art on standard tabular prediction in TabArena \citep{erickson2025tabarena}, and extends it to the data practitioners encounter in practice: non-i.i.d.\ data with temporal or grouped splits \citep{purucker2026beyond}, tables with strings \citep{blayer2026strable}, text and images \citep{arazi2026multabenchbenchmarkingmultimodaltabular}, high-cardinality categorical features, and wide tables with many features \citep{purucker2026beyond}. These gains carry over to our task-specific harnesses: state of the art on relational data \citep{hayler2026relarena} and stronger time-series forecasting \citep{shchur2025fev}. For faster inference, our variant  \textbf{\ourmodelfast{}} runs up to $3\times$ faster than \ourmodelthree{} while keeping most of the accuracy gains. In addition, we upgrade \textbf{\ourmodelplus{}}, expanding our multimodal capabilities with advanced text and date handling alongside proprietary inference optimizations. Finally, we release a new version of our Thinking mode, \textbf{\ourmodelthinking{}}, which scales inference-time computation to push the state of the art further. It benefits from our stronger base model and from inference-time improvements that make it up to $12\times$ faster than \ourmodelthree{}-Thinking.
+
+
+
+
+
+
+
+
+\vspace{.5em}
+
+\vspace{0.5em}
+
+\field{Date}{September 14th 2026}
+\field{License}{Code: Apache 2.0; weights: TABPFN-3.5 License v1.0 (see \Cref{sec:license})}
+\field{Docs}{\url{https://docs.priorlabs.ai}}
+
+\end{tcolorbox}
+
+
+\vspace{0.5cm}
+\input{sections/family_winrates_table_tiny_no_hindsight_named}
+
+\newpage
+{
+  \setcounter{tocdepth}{2}
+  \tableofcontents
+}
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/03_experimental_results}
+\input{sections/02_tabpfn35}
+\input{sections/04_license}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_contributors}
+\input{sections/B_acknowledgements}
+\input{sections/C_more_experimental_results}
+
+\end{document}

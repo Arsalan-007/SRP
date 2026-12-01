@@ -1,0 +1,34 @@
+\begin{tabular}{llccrr}
+\toprule
+\textbf{Model} & \textbf{Elo ($\uparrow$)} & \textbf{\#wins ($\uparrow$)} & \textbf{Improva-} & \textbf{Train time} & \textbf{Predict time} \\
+ &  &  & \textbf{bility ($\downarrow$)} & \textbf{per 1K [s]} & \textbf{per 1K [s]} \\
+\midrule
+TabPFN-3.5-Thinking & \textcolor{gold}{\textbf{1910${}_{-82,+135}$}} & \textcolor{gold}{\textbf{13.6}} & \textcolor{gold}{\textbf{4.8\%}} & 2.00 & 1.47 \\
+TabPFN-3.5 & \textcolor{silver}{\textbf{1866${}_{-65,+87}$}} & 3.3 & 7.0\% & 1.83 & 0.44 \\
+TabFM+ & \textcolor{bronze}{\textbf{1823${}_{-81,+104}$}} & \textcolor{silver}{\textbf{8.4}} & \textcolor{silver}{\textbf{5.8\%}} & 9.24 & 7.63 \\
+AutoGluon 1.6 (noncommercial, 4h) & 1786${}_{-57,+97}$ & 0.8 & 8.2\% & 14.48 & 0.82 \\
+TabPFN-3.5-Fast & 1780${}_{-59,+83}$ & 0.7 & 8.3\% & 0.78 & 0.16 \\
+TabFM (D) & 1780${}_{-95,+99}$ & \textcolor{bronze}{\textbf{8.0}} & \textcolor{bronze}{\textbf{6.1\%}} & 17.11 & 7.00 \\
+TabPFN-3-Thinking & 1748${}_{-50,+72}$ & 1.0 & 8.9\% & 36.84 & 2.43 \\
+EXAONE-Tabular (D) & 1747${}_{-54,+70}$ & 2.3 & 9.0\% & 1.94 & 0.59 \\
+AutoGluon 1.6 (extreme, 4h) & 1737${}_{-51,+86}$ & 0.7 & 8.8\% & 11.58 & 0.61 \\
+TabPFN-3.5-Fast (1 est.) & 1703${}_{-54,+66}$ & 1.0 & 9.4\% & 0.30 & 0.05 \\
+TabPFN-3 (D) & 1631${}_{-48,+66}$ & 0.2 & 11.0\% & 1.33 & 0.38 \\
+TabPFN-2.6 (D) & 1579${}_{-43,+57}$ & 0.1 & 12.3\% & 5.48 & 0.55 \\
+TabICLv2 (D) & 1565${}_{-54,+64}$ & 0.3 & 11.8\% & 0.66 & 0.13 \\
+RealMLP (T+E) & 1474${}_{-41,+43}$ & 0.2 & 14.3\% & 2950.72 & 11.97 \\
+TabDPT-Turbo (D) & 1434${}_{-45,+49}$ & 0.3 & 15.4\% & 0.65 & 0.18 \\
+LightGBM (T+E) & 1404${}_{-28,+28}$ & 0.0 & 16.4\% & 417.05 & 2.64 \\
+RealMLP (T) & 1401${}_{-47,+38}$ & 0.1 & 15.6\% & 2950.72 & 0.66 \\
+CatBoost (T+E) & 1394${}_{-33,+33}$ & 0.1 & 16.1\% & 1346.21 & 0.34 \\
+CatBoost (T) & 1382${}_{-33,+30}$ & 0.0 & 16.3\% & 1346.21 & 0.04 \\
+LightGBM (T) & 1362${}_{-26,+25}$ & 0.0 & 17.1\% & 417.05 & 0.33 \\
+CatBoost (D) & 1355${}_{-39,+39}$ & 0.0 & 16.9\% & 5.88 & 0.02 \\
+XGBoost (T+E) & 1352${}_{-30,+28}$ & 0.0 & 17.1\% & 693.49 & 1.69 \\
+TabSwift (D) & 1333${}_{-48,+60}$ & 0.0 & 17.4\% & 0.55 & 0.07 \\
+XGBoost (T) & 1329${}_{-28,+29}$ & 0.0 & 17.4\% & 693.49 & 0.31 \\
+RealMLP (D) & 1217${}_{-38,+33}$ & 0.1 & 19.8\% & 10.06 & 1.69 \\
+XGBoost (D) & 1203${}_{-35,+34}$ & 0.0 & 20.1\% & 1.94 & 0.12 \\
+LightGBM (D) & 1178${}_{-29,+32}$ & 0.0 & 20.6\% & 1.96 & 0.14 \\
+\bottomrule
+\end{tabular}

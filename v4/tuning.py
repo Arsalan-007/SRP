@@ -113,6 +113,17 @@ def suggest_params(trial: optuna.Trial, arm: str, k_range=(2, 64), wide: bool = 
     else:
         raise ValueError(f"unknown arm {arm!r}; choose from {NN_ARMS}")
 
+    if arm in ("expert_beta", "conf_beta"):
+        # Weight on the per-expert accountability term. A CPU run on California (5 seeds,
+        # step-3 defaults) put the optimum near 0.3: +3.47% over conf_uniform at beta=0.3
+        # against +1.93% at 0.1 and +2.45% at 1.0, so the useful range is roughly a decade
+        # either side of 0.3 and log spacing resolves it better than uniform.
+        # The floor is 1e-3, not 0.0, because make_arm() REJECTS beta<=0 for these arms
+        # (model.py) -- a sampled 0.0 would crash the trial, not disable the term. At 1e-3
+        # the term contributes ~0.1% of the loss, which is "off" for practical purposes,
+        # so the search can still walk back to the conf_uniform behaviour on its own.
+        p["expert_loss_beta"] = trial.suggest_float("expert_loss_beta", 1e-3, 1.0, log=True)
+
     # Per-feature embeddings (embeddings.py) are now part of the architecture, so a real
     # hyperparameter search has to cover them too — searching everything else with the
     # embedding frozen at one setting would just find the best config FOR that setting.

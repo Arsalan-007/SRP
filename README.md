@@ -1,13 +1,32 @@
-# SRP — Sequential Residual Predictor
+# SRP — MLP Trees: Bagged Expert Ensembles for Tabular Data
 
-A neural architecture for tabular data: an ensemble of small "weak learner" MLPs
-produces a sequence of feature tokens, which a causal transformer (attention) block
-then combines into a final prediction — an end-to-end, differentiable analogue of
-gradient-boosted trees (weak learners + sequential refinement) built in PyTorch.
+A neural architecture for tabular data: K small "weak learner" MLPs, each shown a random
+subset of the columns, combined into one prediction — a differentiable analogue of
+gradient-boosted trees, built in PyTorch. The project's research question is **how those
+experts should be combined**, which is the part the literature usually fixes in advance.
 
-See [main.tex](main.tex) for the full presentation (slides source) and
-[q-dev-chat-2026-05-10.md](q-dev-chat-2026-05-10.md) for the original design rationale
-and diversity-regularization ideas behind the architecture.
+The original design (v1–v3) combined the experts with a causal transformer block; v4
+tested that fairly at matched size and found it does not earn its place, and the project
+moved to combination rules that add no parameters at all.
+
+## Start here
+
+| You want | Read |
+|---|---|
+| The project's full logic and every experiment | **[v4/README.md](v4/README.md)** — the project guide |
+| To understand or deliver the final presentation | **[PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md)** |
+| The final presentation itself | `alternate2_final_presentation.pdf` (source: `.tex`) |
+| The deck's figures, and how they are generated | [figures_v2/](figures_v2/), [figv2/](figv2/) |
+| The poster | `poster_final.pdf` |
+| What is still open / not yet done | **[TODO.md](TODO.md)** |
+| The original design rationale | [q-dev-chat-2026-05-10.md](q-dev-chat-2026-05-10.md) |
+
+**Headline result:** per-dataset tuning plus 3-seed ensembling beats our own
+same-budget XGBoost on 5 of 8 benchmarks and the best published neural network on 6 of 8
+(from 2 of 8 on both before ensembling). The project's most reliable finding is that
+**choosing** a subset of experts on held-out data beats **averaging** all of them on
+6 of 6 datasets and 30 of 30 runs — while four ways of learning the combination *during*
+training all returned nothing.
 
 ## Layout
 
@@ -20,14 +39,16 @@ and diversity-regularization ideas behind the architecture.
   similarity analysis, grid search, joint-training variants) that fed into later
   design decisions.
 
-- **`v4/`** — the current, most rigorous iteration. Compares several ways of
-  aggregating weak-learner outputs (mean pooling, bidirectional attention, causal
-  attention, causal + deep supervision) under matched capacity and shared training
-  code, benchmarked against the published Gorishniy et al. (2022) numbers. See
-  `v4/model.py` for the arm definitions and `v4/v1/README.md` for known quirks of
-  the V1 reference implementation. Numbered notebooks (`01`–`07`) are the benchmark,
-  ablation, and diagnostic runs; `v4_server/07_v4_vs_v1_gpu.ipynb` is the same
-  notebook with full GPU run outputs.
+- **`v4/`** — the current, most rigorous iteration, and where all the real work is.
+  Every idea is built as an isolated, switchable piece and measured against a baseline
+  before being trusted. Numbered notebooks `01`–`29` are the experiments, each with its
+  findings computed from the run rather than hand-typed; `v4_server/` holds the same
+  notebooks with their full GPU/server run outputs. **Read `v4/README.md` first** — it
+  logs every experiment in order, with its parameters and its verdict.
+
+- **`figv2/` and `figures_v2/`** — the presentation's figures and the scripts that build
+  them. Each script self-checks its numbers against the notebooks and CSVs they came from
+  and fails rather than draw a number it cannot reproduce.
 
 ## Data
 

@@ -567,8 +567,7 @@
             TabPFN-2.5\,{\scriptsize[10]} & TabArena, 51            & --- & none & \textbf{none} \\
             \bottomrule
         \end{tabular}
-        \caption{Read from each paper's own \LaTeX\ source. ``Trials'' is 100, or 50 on the
-        large datasets including Covertype.}
+        \caption{Comparison of evaluation protocols.}
     \end{table}
     \vspace{-0.3em}
     \small
@@ -590,16 +589,17 @@
             \toprule
             \textbf{Ensembles} & \textbf{California $\downarrow$} & \textbf{Adult $\uparrow$} & \textbf{Higgs $\uparrow$} & \textbf{Covertype $\uparrow$} \\
             \midrule
-            \textbf{Ours} (3 seeds)     & 0.4412 & \textbf{0.8657} & 0.7267 & 0.9734 \\
-            TabM (5 seeds)              & 0.4402 & 0.8583 & \textbf{0.7409} & 0.9743 \\
-            TabR (5 seeds)              & \textbf{0.3964} & 0.8680 & 0.7257 & \textbf{0.9745} \\
+            \textbf{Ours} (3 models)    & 0.4412 & \textbf{0.8657} & 0.7267 & 0.9734 \\
+            TabM (5 models)             & 0.4402 & 0.8583 & \textbf{0.7409} & 0.9743 \\
+            TabR (5 models)             & \textbf{0.3964} & 0.8680 & 0.7257 & \textbf{0.9745} \\
             TabPFN                      & --- & --- & 0.6727 & 0.7606 \\
             \midrule
             Our XGBoost                 & 0.4328 & 0.8739 & 0.7255 & 0.9689 \\
             Their XGBoost               & 0.4327 & 0.8720 & 0.7246 & 0.9710 \\
             \bottomrule
         \end{tabular}
-        \caption{The four datasets where their splits match ours. Numbers from TabM's own results table.}
+        \caption{The four datasets where their splits match ours. The count is how many
+        trained models each prediction averages, not the number of evaluation runs.}
     \end{table}
     \vspace{-0.3em}
     \small

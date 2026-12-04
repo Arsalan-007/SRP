@@ -11,6 +11,16 @@ next to the old version under an identical protocol, and let the numbers say yes
 This file exists so you (or anyone else) can re-read the project's logic without having to
 re-derive it from the conversation history.
 
+**Where to look for what:**
+
+| You want | Read |
+|---|---|
+| Why each experiment was run and what it found | §3 below — the step-by-step log |
+| What a parameter means / what the defaults are | §1, §4, and `weak_learners.py::default_ens()` |
+| To understand or deliver the final presentation | `../PRESENTATION_GUIDE.md` |
+| The final numbers as presented | §7 below |
+| The deck's figures and how they are generated | `../figures_v2/`, `../figv2/` |
+
 ---
 
 ## 1. The architecture, in plain terms
@@ -91,6 +101,17 @@ v4/
 ├── ncl.py                 Negative Correlation Learning (Liu & Yao, 1999): a per-learner
 │                         penalty rewarding deviation from the ensemble mean. Requires
 │                         model.py's pool_level="output" (predict-then-average). §3 Step 10.
+├── hetero.py              Heterogeneous expert pools: each expert gets its own
+│                         hyperparameters, trained independently. §3 Step 19.
+├── stacking.py            Greedy ensemble selection (Caruana et al. 2004) and the convex
+│                         sparse combination layer. The post-hoc combiners. §3 Steps 19-20.
+├── muon.py                The Muon optimizer, for the §3 Step 21 comparison. Not adopted.
+├── tune_all.py            Drives per-dataset Optuna studies across all 8 benchmarks and
+│                         writes results/tuning/<KEY>/<arm>/summary.json. §3 Step 25.
+│                         --embed-space {default,final} picks the search space.
+├── cli.py                 Single-run entry point used by the tuning workers.
+├── plotting.py            Shared matplotlib style for in-notebook figures. (The DECK's
+│                         figures are generated separately — see ../figv2/.)
 ├── v1/                    Your predecessors' code, copied UNCHANGED (do not edit).
 ├── v1_runner.py           Wrapper to run V1 under the same protocol as v4.
 ├── results.py              Structured, on-disk results — TabR-inspired report.json-per-run
@@ -126,6 +147,32 @@ printed at the end, computed from the actual run — never hand-typed):
   14_causal_order_permutation.ipynb  does causal ordering mean anything? answer: no — both
                                   attention arms overfit to an arbitrary learner order
                                   (CPU, ~15 min)
+  15_attention_fair_test.ipynb    attention vs averaging AT MATCHED SIZE. answer: no —
+                                  1 of 4 datasets, which is the pre-registered fail (GPU)
+  16_feature_bagging_collapse.ipynb  does bagging prevent expert collapse? answer: it keeps
+                                  them slightly more different, but they never collapse anyway
+  17_confidence_weighting.ipynb   first pass at learned expert weights (static/dynamic)
+  18_confidence_weighting_v2.ipynb  the real test: 4 weighting rules vs equal weights, with
+                                  an entropy check. answer: null, and a REAL null (§3 Step 17)
+  19_feature_frac_sweep.ipynb     does weighting matter once experts are blind? answer: the
+                                  trend is real, the level never is (§3 Step 18)
+  20_hetero_select.ipynb          TabPack-style diverse experts + greedy selection.
+                                  answer: selection yes (+3.05%), the package no (§3 Step 19)
+  20_tabm_weight_sharing.ipynb    TabM-style shared weights vs independent experts.
+                                  answer: a crossover, not an adoption (§3 Step 16)
+  21_trainable_ensemble_layer.ipynb  a convex sparse layer instead of greedy selection.
+                                  answer: beats averaging hugely, beats greedy by <=0.6%
+  22_muon_sweep.ipynb             Muon vs AdamW. answer: +0.30% median at 4.3x the time — no
+  22_mixed_coupling_portfolio.ipynb  pool jointly-trained AND independently-trained experts,
+                                  then select. answer: succeeds, 5/5 (§3 Step 22)
+  23_tabpack_embedding.ipynb      720-run sigma sweep, 8 datasets x 9 arms x 10 seeds.
+                                  answer: sigma is per-dataset, 4 wins 0 losses (§3 Step 23)
+  24_validation_reuse.ipynb       audit: have we overfitted the validation split by
+                                  selecting on it? answer: no measurable drift (§3 Step 24)
+  28_final_model.ipynb            2x2 factorial: swept sigma x 3-seed ensembling, 240 models.
+                                  answer: the ensemble carries it, +1.87% (§3 Step 26)
+  29_covertype_ceiling.ipynb      is Covertype's score limited by the training budget?
+                                  answer: no — it is limited by the search (§3 Step 27)
 ```
 
 ---
@@ -553,6 +600,426 @@ either paper's benchmark suite.
 
 ---
 
+### Step 14 — Attention, tested fairly: at the SAME size as averaging (notebook 15)
+
+Steps 2 and 12 compared attention to mean-pooling, but attention arms carry an extra
+block of parameters, so a win could always have been capacity rather than attention. This
+notebook gives the mean-pool control **the same parameter count** by widening its head,
+and adds a "big head, no attention" arm to isolate capacity on its own.
+
+Arms: `meanpool` (same-size control), `bidirectional`, `causal`, `causal_ds` (deep
+supervision), plus a capacity-only arm. 4 datasets (CA, AD, HI, JA), 5 seeds.
+
+**Findings:**
+* `causal` and `bidirectional` each beat same-size averaging on **1 of 4** and lose on
+  **1 of 4**. `causal_ds` wins on **0 of 4**.
+* Capacity alone (big head, no attention) helps on 1 of 4 — i.e. about as much as
+  attention does.
+* **Verdict: attention does not earn its place.** The pre-registered rule needed wins on
+  a majority; it got one. This is what closed the attention line for the project and
+  turned it towards combination rules that add no parameters at all.
+
+### Step 15 — Does feature bagging actually prevent expert collapse? (notebook 16)
+
+Feature bagging is the project's diversity mechanism, and the justification has always
+been "it stops the experts learning the same thing." That had never been measured. Train
+with `feature_frac=0.7` and with `feature_frac=1.0` (no bagging), paired by seed, and
+measure the cosine similarity between expert outputs before and after training.
+
+| Dataset | Similarity with bagging | Without | p | Test score effect |
+|---|---|---|---|---|
+| California Housing | +0.072 | +0.091 | 0.056 | 0.5012 vs 0.5018, p = 0.71 |
+| Higgs Small | +0.036 | +0.051 | **0.019** | 0.7194 vs 0.7157, p = 0.054 |
+
+**Findings:**
+* Bagging does keep experts measurably more different on Higgs — but **the experts never
+  collapse either way.** Post-training similarity is under 0.1 in every condition.
+* So the mechanism's stated purpose is real but small, and it is **not** what makes the
+  ensemble work. Useful context for Step 17: if the experts are already diverse and
+  jointly trained, there is less for a weighting rule to discover than one would assume.
+
+### Step 16 — TabM-style weight sharing vs independent experts (notebook 20_tabm_weight_sharing)
+
+TabM (Gorishniy et al. 2025) replaces K independent experts with **one shared weight
+matrix plus rank-1 per-expert adapters** — far fewer parameters for the same K. Added as
+`WeakLearnerConfig(shared=True)` / `SharedWeightEnsemble`. Four arms: `control`
+(independent), `matched` (shared, parameters matched), `wide` (shared, savings spent on
+width), `widebag` (wide + bagging). CA, HI, CO.
+
+| Dataset | matched vs control | wide vs control |
+|---|---|---|
+| California Housing | −1.42% | −0.23% |
+| Higgs Small | −0.48% | −0.55% |
+| Covertype | **+1.48%** | **+1.83%** |
+
+**Findings:**
+* **A crossover, not an adoption.** Independent experts win on the smaller datasets;
+  shared adapters win on Covertype, where capacity is the binding constraint.
+* **Secondary:** once weights are shared, our feature bagging adds nothing — `wide+bag`
+  never beats `wide`.
+* **What we did with it:** rather than pick a side, `shared` was added to the Optuna
+  search space (`search_shared=True`) so the per-dataset tuning in Step 25 chooses it
+  per dataset. That is what a crossover result should turn into.
+
+### Step 17 — Can the model learn which expert to trust? (notebooks 17, 18)
+
+**The idea.** The baseline weights all K experts equally. On any given row, some experts
+have been shown the columns that matter and some have not. Letting the model learn
+per-expert weights costs K parameters and should be free improvement.
+
+**Setup (notebook 18, the definitive run).** 4 datasets (CA, AD, HI, SA) x 5 arms x
+5 seeds = **100 runs**, epochs <= 400, patience 20. Architecture held at the step-3
+defaults (K=16, hidden 16, depth 1, `feature_frac` 0.7, PLR at the global sigma = 0.1),
+all experts trained **jointly** on one combined loss. Only the combiner differs. The
+notebook asserts every weighted arm is **within 64 parameters** of the control, so no arm
+can win on capacity.
+
+| Arm | Rule |
+|---|---|
+| `conf_uniform` | **control** — predict with each expert, average equally |
+| `meanpool` | average in embedding space, then one shared head |
+| `conf_dynamic` | `alpha = softmax(z)` from a per-expert confidence logit |
+| `conf_sigmoid` | `alpha_i = sigmoid(z_i)`, renormalised — weights need not compete |
+| `conf_gumbel` | `alpha = softmax((z + g)/tau)`, `g ~ Gumbel(0,1)` — a soft argmax |
+
+**Result: % difference from equal weights.**
+
+| Dataset | Mean-pool | Softmax | Sigmoid | Gumbel |
+|---|---|---|---|---|
+| California Housing | −1.41% | +0.11% | −0.53% | **−3.92%** |
+| Adult | −0.09% | −0.07% | −0.05% | +0.07% |
+| Higgs Small | −0.01% | −0.17% | −0.12% | −0.75% |
+| Santander | +0.04% | ±0.00% | +0.01% | −0.03% |
+
+Pooled Wilcoxon vs the control: softmax **p = 0.65**, sigmoid **p = 0.20**, Gumbel
+**p = 0.006 (significantly worse)**.
+
+**The entropy check — why this is a real null.** Normalised weight entropy
+`H = mean(-sum a_i ln a_i / ln K)`; 1.00 = all weights equal, 0.00 = one expert takes
+everything. Effective expert count is `K^H`.
+
+| Rule | Entropy | Effective experts |
+|---|---|---|
+| Softmax | 0.982 | ~15 of 16 |
+| Sigmoid | 0.990 | ~15 of 16 |
+| Gumbel | **0.532** | **~4 of 16** |
+
+Softmax and sigmoid were free to concentrate and essentially declined to. Gumbel
+concentrated hard and was the only rule that hurt. **The mechanism worked; the model chose
+uniform.**
+
+**Why.** The experts are trained jointly on the combined loss (`model.py:418` returns
+`criterion(out["pred"], y)`), so gradient descent has already shrunk a weak expert's
+contribution inside its own weights. Down-weighting it afterwards does the same job twice.
+Gumbel's damage has a second mechanism: the noise shrinks the effective ensemble, the
+selected experts get more gradient, they train more, and the gap widens.
+
+### Step 18 — Does weighting start to matter once experts are genuinely blind? (notebook 19)
+
+The obvious objection to Step 17: at `feature_frac` 0.7 two experts share ~75% of their
+columns, so they are nearly interchangeable and there is nothing to discover. Sweep
+`feature_frac` and find out. CA and HI, `feature_frac` in {0.2, 0.4, 0.7, 1.0},
+`conf_uniform` vs `conf_dynamic`, 5 seeds = **80 runs**.
+
+| | 0.2 | 0.4 | 0.7 | 1.0 |
+|---|---|---|---|---|
+| California (expert overlap) | 28% | 37% | 75% | 100% |
+| California (weighting gain) | +4.25% (p=0.076) | +1.94% (p=0.068) | +0.11% | −0.15% |
+| Higgs (expert overlap) | 22% | 38% | 71% | 100% |
+| Higgs (weighting gain) | +0.19% (p=0.155) | +0.04% | −0.16% | −0.21% |
+
+**Findings:**
+* **The trend is real and significant:** rank correlation between `feature_frac` and the
+  weighting advantage is **−0.582 (p=0.0071)** on California and **−0.520 (p=0.0189)** on
+  Higgs. Blinder experts do make weighting matter more.
+* **The level never is.** Not one individual setting reaches significance — even at 28%
+  overlap the advantage is smaller than the spread between seeds.
+* This upgrades Step 17 from "a null at one configuration" to "a null across the whole
+  range of configurations that could have rescued it."
+
+### Step 19 — Diverse experts and greedy selection (notebook 20_hetero_select)
+
+Two TabPack ideas, tested together and then separated: **diversity** (each expert gets its
+own hyperparameters) and **selection** (train independently, then pick a subset on
+validation with Caruana et al.'s greedy procedure).
+
+**Setup.** 6 datasets (CA, AD, JA, HI, YE, CO) x 3 arms x 5 seeds = **90 runs**, 311
+minutes. This is the one experiment where the architecture itself changes: the `*_select`
+arms train the 16 experts **independently** (16 losses, not one), and each carries its own
+embedding and its own head — which is exactly why `hetero` vs `homo` is the clean test of
+diversity, since those two have identical structure.
+
+| Comparison | What it isolates | Result |
+|---|---|---|
+| `hetero_select` vs `meanpool` | the whole package vs today's model | −0.86%, p = 0.58 — **no** |
+| `hetero` vs `homo` | diversity alone | +1.02%, p = 0.0145 — **yes** |
+| `homo_select` vs `meanpool` | selection without diversity | −1.81%, p = 0.60 — no |
+| `hetero_select` vs averaging its own 16 | **selection alone** | **+3.05%, p < 0.0001** |
+
+Per dataset against the control: Adult +0.94% (p=0.002) and Jannis +0.42% (p=0.019) win;
+Higgs −0.71% (p=0.041) and Covertype −8.15% (p<0.001) lose. Verdict: **size-dependent —
+wins on small and medium, loses on large.**
+
+**The fourth row is the project's most reliable result.** Within the pool, choosing beats
+averaging on **6 of 6 datasets and 30 of 30 runs**, while discarding about three quarters
+of the experts:
+
+| Dataset | Average all 16 | Greedy subset | Gain | Kept |
+|---|---|---|---|---|
+| California Housing (RMSE ↓) | 0.5196 | **0.4678** | +9.97% | 4–5 |
+| Adult (acc ↑) | 0.8652 | **0.8675** | +0.27% | 1–5 |
+| Jannis | 0.7074 | **0.7224** | +2.13% | 3–5 |
+| Higgs Small | 0.7122 | **0.7199** | +1.07% | 3–5 |
+| YearPrediction (RMSE ↓) | 8.9444 | **8.8268** | +1.31% | 3–7 |
+| Covertype | 0.8414 | **0.8714** | +3.57% | 3–5 |
+
+**The caveat that must travel with this result:** Covertype's `hetero_select` scores
+0.8714 while the *tuned jointly-trained* model scores 0.9569. The independently-trained
+pool is far below the model we actually ship. The defensible claim is **"given a pool of
+independently trained experts, choose rather than average"** — not "this beats our model."
+
+Together with Step 17 this is the project's central finding: **when the combination is
+fitted matters more than how.** Learned during training: four rules, all null. Fitted
+afterwards on held-out data: 6 of 6.
+
+### Step 20 — A trainable sparse layer instead of greedy selection (notebook 21)
+
+Greedy selection is coarse — an expert is in or out. The professor's proposal: fit
+real-valued weights instead. Keep Step 19's **frozen** experts and replace only stage 2:
+
+```
+Stage 1 (unchanged):  x -> expert_1 .. expert_16 -> z_1 .. z_16    independent, then FROZEN
+Stage 2 (new):        s = sum_k w_k * z_k + b                       ONE linear layer, fitted on VALIDATION
+                      minimise Loss(s,y) + lambda * sum_k a_k * w_k  subject to w_k >= 0
+```
+
+`w >= 0` plus an L1 penalty makes the problem **convex with exact zeros** — one global
+optimum, and `w_k = 0` drops the expert, so **sparsity is the selection**. No sum-to-1
+constraint (with one, `sum|w| = 1` always and the penalty would do nothing). `lambda` by
+**5-fold cross-validation inside the validation set**, 1-standard-error rule. Test set
+touched once. Nine combiners (`uniform`, `best_single`, `greedy`, `greedy_online`,
+`caruana`, `layer_l0`, `layer_l1`, `layer_adaptive`, `layer_perf`) x 6 datasets x 5 seeds
+= **270 runs**, all on identical experts so every comparison is exactly paired.
+
+| Dataset | Layer vs averaging | Greedy vs averaging | Layer − greedy |
+|---|---|---|---|
+| California | +9.1% | +9.2% | −0.08% |
+| Covertype | +4.1% | +3.4% | **+0.60%** * |
+| Jannis | +2.2% | +2.1% | **+0.07%** * |
+| YearPrediction | +1.3% | +1.2% | **+0.07%** * |
+| Higgs | +1.2% | +0.7% | **+0.55%** * |
+| Adult | +0.2% | +0.2% | +0.02% |
+
+`*` = significant over 5 seeds; the layer wins on 4 of 6, by at most 0.6%.
+
+**Finding:** both beat plain averaging by a large margin; against each other, almost
+nothing. **The gain comes from fitting on held-out data, not from how finely you weight.**
+A 2004 greedy rule with no inference-time parameters captures nearly all of it.
+
+### Step 21 — Is Muon a better optimizer than AdamW here? (notebook 22_muon_sweep)
+
+Muon (orthogonalised momentum via Newton-Schulz) against AdamW, **each at its own
+validation-selected learning rate**, 4 datasets x 5 seeds.
+
+| Dataset | AdamW | Muon | Gain | Verdict |
+|---|---|---|---|---|
+| California Housing | 0.4796 | 0.4691 | +2.16% | p = 0.092, no real difference |
+| Adult | 0.8597 | 0.8600 | +0.03% | no |
+| Higgs Small | 0.7240 | 0.7260 | +0.28% | **p = 0.019, Muon better** |
+| Jannis | 0.7213 | 0.7246 | +0.46% | **p = 0.045, Muon better** |
+
+Pooled: +0.73% mean, median **+0.30%**, Wilcoxon p = 0.0023, 2 significant wins of 4.
+
+**Verdict: no reason to switch.** The pre-registered rule needed 3 of 4. A +0.30% median
+at **4.3x the time per epoch** is not a trade worth making. `muon.py` stays available.
+
+### Step 22 — A mixed-coupling portfolio (notebook 22_mixed_coupling_portfolio)
+
+Steps 17 and 19 say opposite-looking things: jointly-trained experts resist reweighting,
+independently-trained experts respond strongly to selection. So build **one pool holding
+both kinds** — jointly-trained mean-pool models, an NCL model, and partially-coupled
+models — and run greedy selection over the mixture.
+
+| Dataset | Portfolio | mean-pool | hetero+greedy | Verdict |
+|---|---|---|---|---|
+| California Housing | **0.4469** | 0.4801 | 0.4747 | better than both |
+| Adult | 0.8674 | 0.8591 | 0.8663 | as good as both |
+| Jannis | **0.7253** | 0.7184 | 0.7205 | better than both |
+| Higgs Small | **0.7281** | 0.7242 | 0.7174 | better than both |
+| YearPredictionMSD | **8.7416** | 8.8308 | 8.8409 | better than both |
+
+As good as the better family on **5 of 5**; significantly better than **both** on 4.
+Mean rank: portfolio 1.40, mean-pool×3 1.80, hetero+greedy 3.20, mean-pool 3.60.
+
+**Verdict: the portfolio succeeds.** The two training regimes produce complementary
+errors, and selection over the mixture exploits that.
+
+> **A retraction, recorded deliberately.** An earlier reading of this notebook claimed it
+> showed a *coupling* effect (joint vs independent training as a tunable beta). It does
+> not: the notebook's `pools` dict defines `"joint"` as three v4 mean-pool models plus NCL
+> plus partial models — a mixed portfolio, not a coupled pack. And v4 already trains
+> jointly, so there was no "coupling" axis to vary. The claim was removed from the deck.
+
+### Step 23 — The embedding scale is per-dataset (notebook 23)
+
+Every experiment up to here used **sigma = 0.1** on all eight datasets, inherited from
+notebook 06 and never justified. Sigma is the standard deviation of PLR's frequency
+distribution, so it sets how sharply the embedding varies with the input value: large
+sigma separates nearby values, small sigma stays smooth. There is no reason eight datasets
+should want the same one.
+
+**Setup.** 8 datasets x 9 arms x **10 seeds = 720 runs**, epochs <= 400, patience 20.
+Arms: `none`, `periodic@sigma` for sigma in {0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0}, and
+`tabpack@0.6`. Architecture held at the step-3 defaults; **only the embedding changes**.
+Sigma is selected on validation, then that arm's test score reported.
+
+| Dataset | Chosen sigma | Gain over sigma = 0.1 |
+|---|---|---|
+| California Housing | **0.5** | **+2.59%** |
+| Covertype | **1.0** | **+0.59%** |
+| Jannis | **0.003** | **+0.58%** |
+| Adult | **1.0** | **+0.55%** |
+| YearPrediction | 0.03 | +0.02% |
+| Santander | 0.3 | +0.01% |
+| Higgs Small | 0.1 | search kept the old default |
+| Facebook Comments | 0.1 | search kept the old default |
+
+**Findings:**
+* **4 wins, 0 losses**, pooled +0.73%, p < 1e-6. The chosen values span 0.003 to 1.0 —
+  a factor of **333**.
+* **PLR at its tuned sigma beats no embedding on 7 of 8**, pooled +2.10%. This is what
+  justified dropping `"none"` from the final search space (`--embed-space final`), and it
+  also explains why the joint search had only picked `periodic` on five of eight: with
+  nine other knobs moving it lacks the power to resolve a sub-1% effect.
+* **Caveat (ours, stated):** Covertype's `none` arm hit the 400-epoch cap on 7 of 10 seeds
+  while the PLR arms early-stopped, so part of its +3.88% embedding gain is an unconverged
+  baseline.
+* **Caveat 2 (found later, Step 26):** none of this survives tuning. Forced onto the tuned
+  models the swept sigma gained nothing (p = 0.51) and *hurt* Higgs (−0.30%, p = 0.003)
+  and Jannis (−0.55%, p = 0.002). **Capacity and embeddings substitute** — a wide enough
+  network learns what a well-scaled embedding would have handed it.
+
+### Step 24 — Have we overfitted the validation split? (notebook 24)
+
+Steps 19 and 20 both fit the combination on validation data, and Step 25 then selects
+hyperparameters on the same split. That is three layers of reuse, so it was audited
+rather than assumed. 5 datasets, 5 seeds, measuring optimism (validation minus test) at
+increasing reuse depth, with a cross-fitted variant and PAC-Bayes-style selectivity
+pricing.
+
+**Findings:**
+1. **Optimism does not grow with reuse depth** on any of the 5 datasets (the rule needed 3
+   to call it a problem).
+2. **Cross-fitting does not help** — it reduced |optimism| by −1% where >= 30% was needed,
+   and cost one significant test loss.
+3. **Selectivity pricing** produced non-vacuous bounds on only 2 of 5.
+4. **Flagged by the notebook itself:** on California, Jannis and YearPrediction the
+   *magnitude* of the optimism is comparable to the size of Step 19's selection gain.
+   It does not invalidate those results — they are measured on the test set — but it is
+   the honest reason to want the ensemble inside the search loop rather than bolted on
+   after it.
+
+### Step 25 — Per-dataset tuning, all eight datasets (`tune_all.py`)
+
+Step 8 tuned Covertype only; everything else still used one configuration designed on
+California Housing in notebook 06, while every published number we compare against is
+tuned per dataset. This closes that gap, and answers the interim presentation's promise to
+find the architecture's ceiling.
+
+**Protocol.** One Optuna study per dataset, workers sharing a journal file, MedianPruner.
+**Every trial uses model seed 0**, so trials compare configurations rather than lucky
+initialisations. Objective = best **validation** loss; the test set is never seen during
+search. `wide=True` and `search_shared=True`.
+
+| Parameter | Range |
+|---|---|
+| `num_learners` (K) | 2 – 64, log |
+| `hidden_dim` | 8 – 512, log |
+| `embed_dim` | {16, 32, 64, 128, 256} |
+| `depth` | 1 – 3 |
+| `feature_frac` | 0.3 – 1.0 |
+| `dropout` | 0.0 – 0.3 |
+| `lr` | 3e-4 – 3e-3, log |
+| `weight_decay` | 1e-6 – 1e-3, log |
+| `head_hidden` / `head_depth` | 32 – 512 log / 1 – 2 |
+| `embedding_mode` | {none, linear, periodic} (`default` space) |
+| `d_embedding` / `n_frequencies` | {4, 8, 16} / {8, 16, 32} |
+| `sigma` | 0.01 – 1.0, log (0.003 – 1.0 in the `final` space) |
+| `shared` (TabM-style, Step 16) | {False, True} |
+
+Trials per dataset: CA 120, AD 120, CO 120, JA 102, HI 102, SA 60, FB 60, YE 42.
+**XGBoost was tuned with the same number of trials on the same splits**, so neither side
+of the comparison gets more search effort.
+
+| Dataset | Before | After | Change |
+|---|---|---|---|
+| California Housing (RMSE ↓) | 0.5404 | **0.4634** | +14.25% |
+| Covertype (acc ↑) | 0.9324 | **0.9686** | +3.88% |
+| Facebook Comments (RMSE ↓) | 5.9443 | **5.8053** | +2.34% |
+| Santander | 0.9147 | **0.9239** | +1.01% |
+| Jannis | 0.7195 | **0.7259** | +0.89% |
+| Adult | 0.8589 | **0.8637** | +0.56% |
+| Higgs Small | 0.7215 | **0.7239** | +0.33% |
+| YearPrediction (RMSE ↓) | **8.8293** | 8.8655 | −0.41% |
+
+**7 of 8 improved.** And the structural result: **the search never chose fewer than 6
+experts.** It was free to set K = 2 and collapse to something close to a single MLP, and
+on no dataset did it.
+
+Configurations and trial counts live in `results/tuning/<KEY>/<arm>/summary.json`.
+
+### Step 26 — The final model: a 2x2 factorial (notebook 28)
+
+Two candidate final changes were on the table — the swept sigma from Step 23 and seed
+ensembling. Rather than guess, run both and the interaction.
+
+**Setup.** Arms `tuned`, `tuned_sigma`, `tuned_x3`, `tuned_sigma_x3`; 8 datasets; 5
+reported seeds; `N_ENS = 3`; epochs <= 200, patience 20 (matching `tune_all.py` so `tuned`
+reproduces exactly). **240 networks trained** (8 keys x 2 configs x 15 model seeds), 160
+scores reported. Read the seed structure carefully: each *reported* seed is itself a
+3-model ensemble (model seeds `s*100 + j`), so the reported number is a mean over 5
+independent repetitions each averaging 3 models.
+
+| Dataset | sigma + 3 seeds | 3 seeds alone | sigma alone |
+|---|---|---|---|
+| Facebook Comments | **+6.64%** | +5.63% | +1.21% (ns) |
+| California Housing | **+4.84%** | +3.95% | +0.69% (ns) |
+| YearPrediction | **+1.79%** | +1.79% | +0.08% (ns) |
+| Higgs Small | **+0.58%** | +0.61% | **−0.30%** |
+| Covertype | **+0.50%** | +0.56% | +0.02% (ns) |
+| Jannis | **+0.34%** | +0.80% | **−0.55%** |
+| Adult | +0.21% (ns) | +0.11% (ns) | −0.04% (ns) |
+| Santander | **+0.09%** | +0.07% (ns) | −0.00% (ns) |
+
+* **`tuned_sigma_x3` vs `tuned`: 7 of 8, 0 losses, 40 of 40 runs, +1.87% pooled,
+  p < 1e-5** -> adopted, per the rule written before the run.
+* **sigma alone: 0 wins, 2 losses, p = 0.51.**
+* **Interaction: +0.048%, p = 0.78** — purely additive.
+* Adult is the dataset that misses significance (p = 0.053); that is what "7 of 8" means.
+
+**The ensemble carries everything, and it costs 3x the training, storage and inference.**
+
+### Step 27 — Is Covertype limited by its training budget? (notebook 29)
+
+After tuning, Covertype sat at 0.9686. The obvious follow-up: would a longer budget find
+more? Covertype only, 5 seeds, three budgets — `(200 epochs, patience 20)`, `(1500, 20)`,
+`(1500, 50)` = **15 runs**.
+
+**Findings:**
+* The control reproduced **0.9686 exactly**.
+* Best checkpoints land at epochs **56–98 against a 200-epoch cap** — the cap was never
+  binding.
+* The most generous budget trained 30 epochs longer and found nothing.
+* **Verdict: not budget-limited.** The remaining headroom is in the hyperparameter search,
+  and the evidence is that the best trial was number **120 of 120** — the search was still
+  improving when it stopped.
+
+> This also corrected an earlier inference of ours. The sigma sweep's mean best epoch on
+> Covertype was 212 against a 400 cap, which looked like a binding budget — but that was
+> the *narrow default* architecture. The tuned configuration converges three times sooner.
+
+---
+
 ## 4. PLR embeddings, explained fully
 
 **PLR = Periodic → Linear → ReLU.** Term from Gorishniy, Rubachev & Babenko (2022),
@@ -594,42 +1061,107 @@ comments at the top of `07_v4_vs_v1_gpu.ipynb` for environment-variable override
 **Golden rule:** always copy a finished notebook's results back from the server BEFORE
 syncing new code to it — `--inplace` execution overwrites the notebook file itself.
 
+**Per-dataset tuning** (§3 Step 25). `--embed-space default` reproduces the completed
+run; `final` applies what notebook 23 measured afterwards (sigma down to 0.003, `none`
+dropped):
+
+```
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
+  python3 tune_all.py --embed-space default --out results/tuning
+```
+
+The thread limits are not optional on the 48-core server: without them every worker
+spawns its own BLAS pool and the run slows down by an order of magnitude.
+
+**The presentation's figures** are generated outside this folder, each with a self-check
+that refuses to finish if a drawn number disagrees with its source:
+
+```
+cd ..
+python3 figv2/make_charts.py        # 40 value checks against the notebooks and CSVs
+python3 figv2/make_architecture.py  # 7 constants checked against default_ens()
+```
+
 ---
 
-## 6. Open threads / what's next
+## 6. Final results, as presented
 
-* **Negative Correlation Learning: mixed, not a clean generalization** — notebook 11's
-  California Housing win (beats our XGBoost + published FT-Transformer, §3 Step 10) did not
-  repeat on Higgs Small or Santander (notebook 12); only Facebook Comments improved, and only
-  partially (beats V1, doesn't beat XGBoost/CatBoost). Best remaining lever: a joint λ ×
-  architecture search per dataset (every result so far used notebook 06's fixed config with
-  only λ varied) before concluding whether this is dataset-dependent or needs per-dataset
-  tuning like everything else (Step 8). Multiclass support (for Covertype) is lower priority
-  now that generalization looks uncertain rather than assumed.
-* **Per-dataset tuning, beyond Covertype** — notebook 09 only tuned mean-pool on Covertype
-  (§3 Step 8); feature gating (§3 Step 9) turned out not to close the rest of that gap. The
-  other 7 datasets, and the causal-attention arm, still use ONE fixed config designed on
-  housing (notebook 06), while every published number we compare against is tuned per
-  dataset.
-* **Piecewise-linear feature encoding: concluded, not the YE fix** — implemented in
-  `embeddings.py` (§3 Step 11); notebook 13 found piecewise_linear regresses on YE almost as
-  much as periodic does, so periodic's regression there isn't a periodicity-specific failure —
-  the dataset/arm combination just doesn't want per-feature nonlinear embeddings. Module
-  remains available (`mode="piecewise_linear"`) for future comparisons on other datasets.
-* **Feature gating: concluded, not a promising lever at default settings** — all 5 modes
-  tested on Covertype (§3 Step 9); every gated variant's delta from the ungated tuned
-  baseline was smaller than its own seed noise. Deprioritized unless a future result
-  suggests otherwise; `feature_gating.py`/`tuning.py`'s `gate_mode` override remain
-  available if that changes.
-* **Build PMA / set-attention pooling** — notebook 14 (§3 Step 12) found why causal attention
-  has never clearly beaten mean-pooling: both attention arms overfit to their arbitrary,
-  fixed-at-construction learner order (10-16x more eval-time variance than mean-pool's pure
-  seed noise under a random shuffle). A permutation-invariant aggregator — a learned query
-  cross-attending over the K expert embeddings as an unordered set — keeps "attention" in the
-  architecture without the unjustified causal ordering. Not yet built.
-* **More datasets** — now validated on California Housing, Covertype, Poker Hand, HIGGS
-  (10k diagnostic samples), Higgs Small / Facebook Comments / Santander (full published
-  scale, notebook 07), and Adult / California Housing / Jannis / Covertype /
-  YearPredictionMSD (full published scale, notebook 08). ALOI, Helena, Epsilon, Yahoo,
-  Microsoft are sitting in the already-downloaded `benchmarks_rtdl` archive on the GPU
-  server if ever needed — just not extracted into `data/benchmarks_rtdl/` yet.
+The numbers in `../alternate2_final_presentation.pdf`. "Ours" is the Step 26 model: the
+per-dataset tuned configuration, averaged over 3 seeds.
+
+| Dataset | Ours | Our XGBoost | Best published NN | which |
+|---|---|---|---|---|
+| California Housing (RMSE ↓) | 0.4412 | **0.4328** | 0.4590 | FT-Transformer |
+| Adult (acc ↑) | 0.8657 | **0.8739** | 0.8590 | FT-Transformer |
+| Jannis | **0.7317** | 0.7233 | 0.7320 | FT-Transformer |
+| Higgs Small | 0.7267 | 0.7255 | **0.7290** | FT-Transformer |
+| YearPrediction (RMSE ↓) | **8.7253** | 8.8647 | 8.7840 | NODE |
+| Covertype | **0.9734** | 0.9689 | 0.9700 | FT-Transformer |
+| Facebook Comments (RMSE ↓) | 5.4525 | **5.4016** | 5.5250 | MLP-PLR |
+| Santander | **0.9247** | 0.9235 | 0.9240 | MLP-PLR |
+
+* Ahead on **5 of 8** against our own XGBoost, **6 of 8** against the best published
+  network. Before ensembling it was 2 of 8 on both.
+* The two losses to the published network are Jannis by 0.0003 and Higgs by 0.0023.
+* **Pipeline sanity check:** our XGBoost scores 0.4328 on California where the published
+  XGBoost scores 0.4327, and matches within 0.002 on all eight. The pipelines agree.
+
+**Protocol, read from each paper's own LaTeX source:**
+
+| | Benchmark | Seeds | Tuning trials | Shares our splits |
+|---|---|---|---|---|
+| **Ours** | 8 datasets, RTDL splits | **5** | 40–120 | — |
+| RTDL (2021) | its own 11 | 15 | 100 / 50 | 6 of 8 |
+| TabR (2024) | 10 own + 28 Grinsztajn | 15 | 100 / 50 | 4 of 8 |
+| TabM (2025) | TabR's 38 + 8 TabReD | 15 | 100 / 50 | 4 of 8 |
+| TabPFN-2.5 | TabArena, 51 | — | training-free | none |
+
+* **Our one real protocol weakness is seeds: 5 against 15.**
+* **Not a weakness:** search budget. We ran as many trials or more on five of the six
+  comparable datasets, including 120 against 50 on Covertype. Only YearPrediction got
+  less (42 against 50).
+* **TabPFN is not a fair comparison and is not counted.** TabPFN v1 was built for at most
+  1,000 training rows, 100 purely numerical features and 10 classes, classification only.
+  Our smallest dataset has 13,209 training rows; three of ours are regression.
+
+---
+
+## 7. Open threads / what's next
+
+**Resolved since the last revision of this file** (kept so nobody re-opens them):
+
+| Thread | Outcome |
+|---|---|
+| Per-dataset tuning beyond Covertype | **Done** — all 8, Step 25. 7 of 8 improved. |
+| Causal / bidirectional attention | **Closed** — at matched size it wins 1 of 4 (Step 14). |
+| Build PMA / set-attention pooling | **Superseded** — Step 14 closed the attention line before this was built. Still unbuilt, now a lower priority than the threads below. |
+| Does bagging prevent collapse? | **Measured** — slightly, and the experts never collapse anyway (Step 15). |
+| TabM-style weight sharing | **Resolved as a crossover** — now a searched hyperparameter (Steps 16, 25). |
+| Muon optimizer | **Rejected** — +0.30% median at 4.3x the epoch cost (Step 21). |
+| Is one global sigma right? | **No** — it is per-dataset on the narrow model, and irrelevant once tuned (Steps 23, 26). |
+| Is Covertype budget-limited? | **No** — it is search-limited (Step 27). |
+
+**Still open, in priority order:**
+
+* **Re-tune with the ensemble inside the search loop.** This is the biggest one. The
+  project's best *scientific* result (selection beats averaging, Step 19) lives on an
+  independently-trained pool, and its best *score* (Step 26) lives on a jointly-trained
+  tuned model. They have never been combined. Every hyperparameter was chosen for a
+  single model and then an ensemble was bolted on afterwards.
+* **Separate prediction heads per expert.** The `*_select` arms carry one head each and
+  the jointly-trained arms share one; the two differences have never been isolated from
+  the coupling difference.
+* **Match the published 15-seed protocol.** The only axis on which our comparison to
+  TabM/TabR is genuinely weaker than theirs. Purely a compute question.
+* **Is the greedy subset stable across seeds?** We know it keeps a consistent *number*
+  of experts (typically 3–5 of 16) but never checked whether it keeps the *same* ones.
+  Cheap to run, and it would say whether selection is finding structure or noise.
+* **Covertype's remaining headroom.** Step 27 localised it to the hyperparameter search,
+  and the search's best trial was its last — so the next move is simply more trials, or a
+  better-shaped space, not more epochs.
+* **The validation-reuse flag.** Notebook 24 found no drift with reuse depth, but on three
+  datasets the optimism magnitude is comparable to the selection gain (Step 24). Folding
+  selection into the search loop would resolve this and the first thread together.
+* **More datasets.** ALOI, Helena, Epsilon, Yahoo and Microsoft are already in the
+  downloaded `benchmarks_rtdl` archive on the GPU server, just not extracted into
+  `data/benchmarks_rtdl/`.
